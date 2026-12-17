@@ -1,0 +1,32 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 4,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellReconfigurationRequestTDD: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 0
+      },
+      {
+        id 393,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-ReconfRqst: {
+          n-INSYNC-IND 128,
+          n-OUTSYNC-IND 128,
+          t-RLFAILURE 0
+        }
+      }
+    }
+  }
+}

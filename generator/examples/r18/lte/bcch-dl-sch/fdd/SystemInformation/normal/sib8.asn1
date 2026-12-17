@@ -1,0 +1,13 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib8 : {
+        systemTimeInfo {
+          cdma-EUTRA-Synchronisation TRUE,
+          cdma-SystemTime synchronousSystemTime : '000000000000000000000011110001001000000'B
+        },
+        searchWindowSize 7
+      }
+    }
+  }
+}

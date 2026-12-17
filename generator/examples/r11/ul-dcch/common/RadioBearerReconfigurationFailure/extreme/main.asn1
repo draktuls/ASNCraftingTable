@@ -1,0 +1,14 @@
+example RadioBearerReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageExtensionNotComprehended
+    }
+  },
+  potentiallySuccesfulBearerList {
+    2
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

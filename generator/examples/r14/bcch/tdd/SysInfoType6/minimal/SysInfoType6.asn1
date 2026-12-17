@@ -1,0 +1,11 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType6; minimal; tdd.
+message InformationElements.SysInfoType6 ::= {
+  pich-PowerOffset -10,
+  modeSpecificInfo tdd : {
+    openLoopPowerControl-TDD {
+      primaryCCPCH-TX-Power 6,
+      prach-ConstantValue -35,
+      dpch-ConstantValue -35
+    }
+  }
+}

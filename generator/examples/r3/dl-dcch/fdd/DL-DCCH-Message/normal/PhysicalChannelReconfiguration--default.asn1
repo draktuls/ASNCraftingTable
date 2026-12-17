@@ -1,0 +1,9 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message physicalChannelReconfiguration : r3 : {
+    physicalChannelReconfiguration-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-FACH,
+      modeSpecificInfo fdd : { }
+    }
+  }
+}

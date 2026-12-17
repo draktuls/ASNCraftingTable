@@ -1,0 +1,17 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib32-v1700 : {
+          satelliteInfoList-v1830 {
+            {
+              carrierFreqList-r18 {
+                63000
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

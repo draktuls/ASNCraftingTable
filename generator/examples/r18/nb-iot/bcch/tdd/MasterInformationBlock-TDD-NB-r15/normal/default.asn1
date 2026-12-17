@@ -1,0 +1,14 @@
+value NBIOT-RRC-Definitions.MasterInformationBlock-TDD-NB-r15 ::= {
+  systemFrameNumber-MSB-r15 '0'H,
+  hyperSFN-LSB-r15 '00'B,
+  schedulingInfoSIB1-r15 0,
+  systemInfoValueTag-r15 0,
+  ab-Enabled-r15 FALSE,
+  operationModeInfo-r15 inband-SamePCI-r15 : {
+    eutra-CRS-SequenceInfo-r15 0,
+    sib-InbandLocation-r15 lower
+  },
+  sib1-CarrierInfo-r15 anchor,
+  ab-Enabled-5GC-r16 FALSE,
+  spare '00'H
+}

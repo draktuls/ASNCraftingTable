@@ -1,0 +1,11 @@
+-- PS signalling release indication for UE-requested data-session end.
+example SignallingConnectionReleaseIndication ::= {
+  cn-DomainIdentity ps-domain,
+  laterNonCriticalExtensions {
+    v860nonCriticalExtentions {
+      signallingConnectionReleaseIndication-v860ext {
+        signallingConnectionReleaseIndicationCause uERequestedPSDataSessionEnd
+      }
+    }
+  }
+}

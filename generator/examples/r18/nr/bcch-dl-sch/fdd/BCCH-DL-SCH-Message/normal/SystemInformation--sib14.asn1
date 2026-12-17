@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib14-v1610 : {
+          sl-V2X-ConfigCommonExt-r16 '402000CE40'H
+        }
+      }
+    }
+  }
+}

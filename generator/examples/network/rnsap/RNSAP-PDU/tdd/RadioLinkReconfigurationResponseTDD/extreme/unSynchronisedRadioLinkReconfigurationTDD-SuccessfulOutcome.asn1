@@ -1,0 +1,79 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 24,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationResponseTDD: {
+    protocolIEs {
+      {
+        id 28,
+        criticality ignore,
+        value RL-InformationResponse-RL-ReconfRspTDD: {
+          rL-ID 0,
+          max-UL-SIR 109,
+          min-UL-SIR 173,
+          maximumDLTxPower -350,
+          minimumDLTxPower 25,
+          dCHsInformationResponseList {
+            id 43,
+            criticality ignore,
+            value DCH-InformationResponse: {
+              {
+                dCH-ID 0,
+                bindingID 'FFFFFF'H,
+                transportLayerAddress 'FFFF'H
+              },
+              {
+                dCH-ID 255,
+                bindingID 'FFFF'H,
+                transportLayerAddress '11'B
+              },
+              {
+                dCH-ID 127,
+                bindingID 'FF'H,
+                transportLayerAddress '1111111111111111111111111111111'B
+              },
+              {
+                dCH-ID 1,
+                bindingID 'FFFFFFFF'H,
+                transportLayerAddress '00'H
+              },
+              {
+                dCH-ID 254,
+                bindingID 'FFFF'H,
+                transportLayerAddress 'FFFFFF'H
+              }
+            }
+          }
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 255,
+            ddMode fdd
+          },
+          triggeringMessage successful-outcome,
+          procedureCriticality notify,
+          transactionID shortTransActionId : 1,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 16383,
+              repetitionNumber 255
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 127
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType24-r15 ::= {
+  carrierFreqListNR-r15 {
+    {
+      carrierFreq-r15 640000,
+      subcarrierSpacingSSB-r15 kHz30,
+      cellReselectionPriority-r15 5,
+      threshX-High-r15 0,
+      threshX-Low-r15 0,
+      q-RxLevMin-r15 -46,
+      p-MaxNR-r15 0,
+      deriveSSB-IndexFromCell-r15 FALSE
+    }
+  },
+  t-ReselectionNR-r15 0
+}

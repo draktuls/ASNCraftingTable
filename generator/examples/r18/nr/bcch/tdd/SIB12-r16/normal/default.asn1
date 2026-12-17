@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.SIB12-r16 ::= {
+  segmentNumber-r16 0,
+  segmentType-r16 lastSegment,
+  segmentContainer-r16 '00241540'H
+}

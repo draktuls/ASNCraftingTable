@@ -1,0 +1,5202 @@
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType6; extreme; fdd.
+message InformationElements.SysInfoType6 ::= {
+  pich-PowerOffset -5,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset -16
+  },
+  primaryCCPCH-Info fdd : {
+    tx-DiversityIndicator FALSE
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo fdd : {
+          availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+          availableSF sfpr64,
+          preambleScramblingCodeWordNumber 14,
+          puncturingLimit pl0-84,
+          availableSubChannelNumbers 'FFF'H -- subCh11 | subCh10 | subCh9 | subCh8 | subCh7 | subCh6 | subCh5 | subCh4 | subCh3 | subCh2 | subCh1 | subCh0 --
+        }
+      },
+      transportChannelIdentity 16,
+      rach-TransportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 15,
+              part2 6
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 8,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 7,
+              part2 2
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              }
+            }
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 86,
+          crc-Size crc24
+        }
+      },
+      rach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 1
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 10
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 14
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 3
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 9
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 3,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -2
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 11,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m 6
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 15
+                },
+                gainFactorBetaD 5,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 0
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 7
+                },
+                gainFactorBetaD 0,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -5
+            }
+          }
+        }
+      },
+      prach-Partitioning fdd : {
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 14,
+            availableSignatureEndIndex 1,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 3,
+            availableSignatureEndIndex 14,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 11,
+            availableSignatureEndIndex 3,
+            assignedSubChannelNumber '0'H --  --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 5,
+            availableSignatureEndIndex 11,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 0,
+            availableSignatureEndIndex 5,
+            assignedSubChannelNumber '0'H --  --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 15,
+            availableSignatureEndIndex 0,
+            assignedSubChannelNumber '0'H --  --
+          }
+        }
+      },
+      persistenceScalingFactorList {
+        psf0-2,
+        psf0-6,
+        psf0-8,
+        psf0-3
+      },
+      ac-To-ASC-MappingTable {
+        6,
+        1,
+        5,
+        2,
+        0,
+        7,
+        3
+      },
+      modeSpecificInfo fdd : {
+        primaryCPICH-TX-Power 5,
+        constantValue -29,
+        prach-PowerOffset {
+          powerRampStep 2,
+          preambleRetransMax 16
+        },
+        rach-TransmissionParameters {
+          mmax 24,
+          nb01Min 1,
+          nb01Max 25
+        },
+        aich-Info {
+          channelisationCode256 63,
+          sttd-Indicator FALSE,
+          aich-TransmissionTiming e0
+        }
+      }
+    },
+    {
+      prach-RACH-Info {
+        modeSpecificInfo fdd : {
+          availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+          availableSF sfpr128,
+          preambleScramblingCodeWordNumber 3,
+          puncturingLimit pl0-60,
+          availableSubChannelNumbers 'FFF'H -- subCh11 | subCh10 | subCh9 | subCh8 | subCh7 | subCh6 | subCh5 | subCh4 | subCh3 | subCh2 | subCh1 | subCh0 --
+        }
+      },
+      transportChannelIdentity 2,
+      rach-TransportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 15,
+              part2 6
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 8,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 7,
+              part2 2
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 1,
+              part2 5
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 8,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 24,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 14,
+              part2 3
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 3,
+              part2 1
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9,
+              small : 3
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 8,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 24,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 11,
+              part2 7
+            },
+            numberOfTbSizeList {
+              small : 17
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 0
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 5,
+              part2 4
+            },
+            numberOfTbSizeList {
+              small : 17,
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7,
+              small : 2
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 16,
+                logChOfRb 0
+              }
+            }
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 1,
+          crc-Size crc12
+        }
+      },
+      rach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 1
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 10
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 14
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 3
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 9
+            }
+          }
+        }
+      },
+      prach-Partitioning fdd : {
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 14,
+            availableSignatureEndIndex 1,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 3,
+            availableSignatureEndIndex 14,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        },
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 11,
+            availableSignatureEndIndex 3,
+            assignedSubChannelNumber '0'H --  --
+          }
+        }
+      },
+      persistenceScalingFactorList {
+        psf0-2,
+        psf0-6
+      },
+      ac-To-ASC-MappingTable {
+        6,
+        1,
+        5,
+        2,
+        0,
+        7,
+        3
+      },
+      modeSpecificInfo fdd : {
+        primaryCPICH-TX-Power 35,
+        constantValue -17,
+        prach-PowerOffset {
+          powerRampStep 7,
+          preambleRetransMax 48
+        },
+        rach-TransmissionParameters {
+          mmax 11,
+          nb01Min 49,
+          nb01Max 1
+        },
+        aich-Info {
+          channelisationCode256 191,
+          sttd-Indicator FALSE,
+          aich-TransmissionTiming e0
+        }
+      }
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          secondaryScramblingCode 5,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 0,
+          pilotSymbolExistence FALSE,
+          tfci-Existence TRUE,
+          positionFixedOrFlexible flexible,
+          timingOffset 111
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -4
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 86,
+              crc-Size crc12
+            }
+          },
+          transportChannelIdentity 32,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 1,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 16,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : third,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 2,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 5,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 31,
+          ctch-Indicator TRUE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : third,
+              rateMatchingAttribute 2,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 8,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 255,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 24,
+          ctch-Indicator TRUE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 63,
+        pi-CountPerFrame e18,
+        sttd-Indicator TRUE
+      }
+    },
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          secondaryScramblingCode 1,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 2,
+          pilotSymbolExistence FALSE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed,
+          timingOffset 49
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 9
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 15
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -2
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 7
+                },
+                gainFactorBetaD 3,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m 6
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 1
+                },
+                gainFactorBetaD 11,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m 0
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 86,
+              crc-Size crc12
+            }
+          },
+          transportChannelIdentity 32,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 1,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 16,
+          ctch-Indicator FALSE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 191,
+        pi-CountPerFrame e72,
+        sttd-Indicator FALSE
+      }
+    },
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          secondaryScramblingCode 15,
+          sttd-Indicator TRUE,
+          sf-AndCodeNumber sf4 : 1,
+          pilotSymbolExistence FALSE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed,
+          timingOffset 0
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 9
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 85,
+        pi-CountPerFrame e36,
+        sttd-Indicator FALSE
+      }
+    },
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          secondaryScramblingCode 8,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 0,
+          pilotSymbolExistence TRUE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed,
+          timingOffset 149
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 86,
+              crc-Size crc12
+            }
+          },
+          transportChannelIdentity 32,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 1,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 16,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : third,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 2,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 5,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 31,
+          ctch-Indicator TRUE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : third,
+              rateMatchingAttribute 2,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 8,
+          ctch-Indicator FALSE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 0,
+        pi-CountPerFrame e18,
+        sttd-Indicator FALSE
+      }
+    },
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          secondaryScramblingCode 2,
+          sttd-Indicator TRUE,
+          sf-AndCodeNumber sf4 : 3,
+          pilotSymbolExistence FALSE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed,
+          timingOffset 74
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 9
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 15
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -2
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 7
+                },
+                gainFactorBetaD 3,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m 6
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 1
+                },
+                gainFactorBetaD 11,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m 0
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 14
+                },
+                gainFactorBetaD 5,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -5
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 3
+                },
+                gainFactorBetaD 0,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 10
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 255,
+        pi-CountPerFrame e144,
+        sttd-Indicator FALSE
+      }
+    },
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 shallNotBeUsed,
+          secondaryScramblingCode 14,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 1,
+          pilotSymbolExistence TRUE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed,
+          timingOffset 1
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 11
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 7,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 9
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 15
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -2
+            }
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 64,
+              crc-Size crc0
+            }
+          },
+          transportChannelIdentity 11,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 192,
+              crc-Size crc24
+            }
+          },
+          transportChannelIdentity 1,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 86,
+              crc-Size crc12
+            }
+          },
+          transportChannelIdentity 32,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 1,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 16,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : third,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 2,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 6
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 5
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 1,
+                  part2 3
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 14,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 2
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 3,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16,
+                  small : 5,
+                  small : 13,
+                  small : 7
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 11,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 11,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17,
+                  small : 9,
+                  small : 3
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 5,
+                  part2 2
+                },
+                numberOfTbSizeList {
+                  small : 2,
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 32,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 2,
+                    logChOfRb 1
+                  },
+                  {
+                    rb-Identity 31,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 8,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 24,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc8
+            }
+          },
+          transportChannelIdentity 31,
+          ctch-Indicator TRUE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 127,
+        pi-CountPerFrame e36,
+        sttd-Indicator FALSE
+      }
+    }
+  },
+  cbs-DRX-Level1Information {
+    ctch-AllocationPeriod 192,
+    cbs-FrameOffset 63
+  },
+  nonCriticalExtensions { }
+}

@@ -1,0 +1,19 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= unsuccessfulOutcome : {
+  procedureID {
+    procedureCode 19,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupFailureTDD: {
+    protocolIEs {
+      {
+        id 201,
+        criticality ignore,
+        value CauseLevel-RL-SetupFailureTDD: generalCause : {
+          cause radioNetwork : unknown-C-ID
+        }
+      }
+    }
+  }
+}

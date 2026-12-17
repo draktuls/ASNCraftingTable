@@ -1,0 +1,15 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib25-v1530 : {
+        uac-BarringInfoSetList-r15 {
+          {
+            uac-BarringFactor-r15 p40,
+            uac-BarringTime-r15 s32,
+            uac-BarringForAccessIdentity-r15 '0000000'B
+          }
+        }
+      }
+    }
+  }
+}

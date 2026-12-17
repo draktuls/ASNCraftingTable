@@ -1,0 +1,12 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType9; minimal; fdd.
+message InformationElements.SysInfoType9 ::= {
+  dummy {
+    {
+      cpch-SetID 1,
+      dynamicPersistenceLevelTF-List {
+        1
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib19-v1700 : {
+        ntn-Config-r17 {
+          cellSpecificKoffset-r17 10,
+          kmac-r17 1,
+          ephemerisInfo-r17 positionVelocity-r17 : {
+            positionX-r17 1000,
+            positionY-r17 2000,
+            positionZ-r17 3500,
+            velocityVX-r17 1,
+            velocityVY-r17 -1,
+            velocityVZ-r17 0
+          }
+        }
+      }
+    }
+  }
+}

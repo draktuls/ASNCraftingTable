@@ -1,0 +1,6 @@
+example PhysicalSharedChannelAllocation ::= r3 : {
+  physicalSharedChannelAllocation-r3 {
+    rrc-TransactionIdentifier 0,
+    requestPCCPCHRSCP FALSE
+  }
+}

@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example for SecurityModeFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: SecurityModeFailure.failureCause -> configurationUnsupported.
+example SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

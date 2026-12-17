@@ -1,0 +1,89 @@
+-- Synthetic offline extreme example for UplinkDirectTransfer; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: UplinkDirectTransfer.measuredResultsOnRACH.currentCell.modeSpecificInfo -> fdd.
+-- Selected CHOICE: UplinkDirectTransfer.measuredResultsOnRACH.currentCell.modeSpecificInfo:fdd.measurementQuantity -> cpich-Ec-N0-RSCP.
+-- Selected CHOICE: UplinkDirectTransfer.measuredResultsOnRACH.monitoredCells[0].sfn-SFN-ObsTimeDifference -> type1.
+-- Selected CHOICE: UplinkDirectTransfer.measuredResultsOnRACH.monitoredCells[0].modeSpecificInfo -> fdd.
+-- Selected CHOICE: UplinkDirectTransfer.measuredResultsOnRACH.monitoredCells[0].modeSpecificInfo:fdd.measurementQuantity -> cpich-Ec-N0.
+example UplinkDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  nas-Message 'FFFFFFFFFFFFFFFF'H,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0-RSCP : {
+          cpich-Ec-N0 0,
+          cpich-RSCP 95
+        }
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 1,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 383
+          },
+          measurementQuantity cpich-Ec-N0 : 31
+        }
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v690NonCriticalExtensions {
+      uplinkDirectTransfer-v690ext {
+        measuredResultsOnRACHinterFreq {
+          interFreqCellIndication-SIB11 1,
+          interFreqCellIndication-SIB12 0,
+          interFreqRACHRepCellsList {
+            30,
+            7,
+            23,
+            10,
+            0
+          }
+        }
+      },
+      v7g0NonCriticalExtensions {
+        uplinkDirectTransfer-v7g0ext {
+          measuredResultsOnRACH-v7g0ext {
+            currentCell-DeltaRSCP {
+              deltaRSCP -4
+            },
+            monitoredCellRACH-List-v7g0ext {
+              {
+                deltaRSCP -2
+              },
+              {
+                deltaRSCP -4
+              }
+            }
+          }
+        },
+        vb50NonCriticalExtensions {
+          uplinkDirectTransfer-vb50ext {
+            measuredResultsOnRACHEUTRAFreq {
+              eutraFrequencyIndication-SIB19 0,
+              eutraFrequencyIndicator 'F'H
+            }
+          },
+          vc50NonCriticalExtensions {
+            uplinkDirectTransfer-vc50ext {
+              measuredResultsOnRACH {
+                measuredResultsNonUsedFreq {
+                  interFreqRACHRepCellsList {
+                    19,
+                    59
+                  }
+                },
+                measuredResultsEUTRAFreq {
+                  eutraFrequencyIndicator 'F'H
+                }
+              }
+            },
+            nonCriticalExtensions { }
+          }
+        }
+      }
+    }
+  }
+}

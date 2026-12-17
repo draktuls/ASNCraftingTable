@@ -1,0 +1,94 @@
+example HandoverToUTRANCommand ::= r3 : {
+  handoverToUTRANCommand-r3 {
+    new-U-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI-2 '0000000000'B
+    },
+    specificationMode complete : {
+      srb-InformationSetupList {
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      },
+      ul-CommonTransChInfo { },
+      ul-AddReconfTransChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 16,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      dl-CommonTransChInfo {
+        modeSpecificInfo fdd : { }
+      },
+      dl-AddReconfTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 16,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      ul-DPCH-Info {
+        modeSpecificInfo fdd : {
+          scramblingCodeType shortSC,
+          scramblingCode 0,
+          spreadingFactor sf32,
+          tfci-Existence FALSE,
+          puncturingLimit pl0-68
+        }
+      },
+      modeSpecificInfo fdd : { },
+      dl-CommonInformation {
+        modeSpecificInfo fdd : { }
+      },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 0
+            }
+          }
+        }
+      },
+      frequencyInfo {
+        modeSpecificInfo fdd : {
+          uarfcn-DL 0
+        }
+      }
+    },
+    maxAllowedUL-TX-Power 0
+  }
+}

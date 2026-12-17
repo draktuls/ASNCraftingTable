@@ -1,0 +1,13 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message securityModeFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageNotCompatibleWithReceiverState
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

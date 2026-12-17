@@ -1,0 +1,34 @@
+example RRCConnectionReject ::= r3 : {
+  rrcConnectionReject-r3 {
+    initialUE-Identity tmsi-and-LAI : {
+      tmsi 'AAAAAAAA'H,
+      lai {
+        plmn-Identity {
+          mcc {
+            0,
+            9,
+            4
+          },
+          mnc {
+            2,
+            6,
+            3
+          }
+        },
+        lac 'FFFF'H
+      }
+    },
+    rrc-TransactionIdentifier 3,
+    rejectionCause congestion,
+    waitTime 15,
+    redirectionInfo frequencyInfo : {
+      modeSpecificInfo fdd : {
+        uarfcn-UL 1,
+        uarfcn-DL 16383
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

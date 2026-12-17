@@ -1,0 +1,17 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib25-v1800 : {
+          coverageAreaInfoList-r18 {
+            {
+              tn-AreaId-r18 16,
+              tn-ReferenceLocation-r18 '00'H,
+              tn-DistanceRadius-r18 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

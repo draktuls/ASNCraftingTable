@@ -1,0 +1,9 @@
+value EUTRA-RRC-Definitions.UL-DCCH-Message ::= {
+  message c1 : rrcConnectionSetupComplete : {
+    rrc-TransactionIdentifier 3,
+    criticalExtensions c1 : rrcConnectionSetupComplete-r8 : {
+      selectedPLMN-Identity 1,
+      dedicatedInfoNAS '0741710BF600F1100001AD71A2B3C402E0E000040201D011'H
+    }
+  }
+}

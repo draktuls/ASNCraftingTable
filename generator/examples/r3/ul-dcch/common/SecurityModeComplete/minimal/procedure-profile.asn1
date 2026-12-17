@@ -1,0 +1,7 @@
+-- Successful integrity-only start for the minimal SecurityModeCommand.
+message PDU-definitions.SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 1,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList { 0, 0, 0, 0 }
+  }
+}

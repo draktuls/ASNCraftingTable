@@ -1,0 +1,14 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType2; extreme; tdd.
+message InformationElements.SysInfoType2 ::= {
+  ura-IdentityList {
+    'FFFF'H,
+    'FFFF'H,
+    '0000'H,
+    'FFFF'H,
+    '0000'H,
+    '0000'H,
+    'AAAA'H,
+    'FFFF'H
+  },
+  nonCriticalExtensions { }
+}

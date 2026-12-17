@@ -1,0 +1,6 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType20-r13 ::= {
+  sc-mcch-RepetitionPeriod-r13 rf16,
+  sc-mcch-Offset-r13 0,
+  sc-mcch-FirstSubframe-r13 0,
+  sc-mcch-ModificationPeriod-r13 rf256
+}

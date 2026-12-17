@@ -1,0 +1,43 @@
+example UTRANMobilityInformationConfirm ::= {
+  rrc-TransactionIdentifier 3,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList {
+      11,
+      5,
+      0,
+      15
+    }
+  },
+  count-C-ActivationTime 63,
+  rb-UL-CiphActivationTimeInfo {
+    {
+      rb-Identity 11,
+      rlc-SequenceNumber 4095
+    },
+    {
+      rb-Identity 1,
+      rlc-SequenceNumber 2047
+    }
+  },
+  ul-CounterSynchronisationInfo {
+    rB-WithPDCP-InfoList {
+      {
+        rb-Identity 1,
+        pdcp-SN-Info 65535
+      },
+      {
+        rb-Identity 32,
+        pdcp-SN-Info 32767
+      }
+    },
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value 'FFFFF'H
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

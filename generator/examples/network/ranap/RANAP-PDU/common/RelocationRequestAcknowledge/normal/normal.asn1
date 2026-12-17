@@ -1,0 +1,32 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value RelocationRequestAcknowledge: {
+    protocolIEs {
+      {
+        id 63,
+        criticality ignore,
+        value TargetRNC-ToSourceRNC-TransparentContainer: {
+          rRC-Container '11'H
+        }
+      },
+      {
+        id 50,
+        criticality ignore,
+        value RAB-SetupList-RelocReqAck: {
+          {
+            {
+              id 48,
+              criticality reject,
+              value RAB-SetupItem-RelocReqAck: {
+                rAB-ID '11'H,
+                transportLayerAddress 'C0000201'H,
+                iuTransportAssociation gTP-TEI : '01020304'H
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

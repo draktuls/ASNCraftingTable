@@ -1,0 +1,34 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 14,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestFDD: {
+    protocolIEs {
+      {
+        id 184,
+        criticality reject,
+        value UL-SIR: -82
+      },
+      {
+        id 124,
+        criticality notify,
+        value RL-InformationList-RL-AdditionRqstFDD: {
+          {
+            id 112,
+            criticality notify,
+            value RL-Information-RL-AdditionRqstFDD: {
+              rL-ID 0,
+              c-ID 0,
+              frameOffset 0,
+              chipOffset 0,
+              diversityControlField may
+            }
+          }
+        }
+      }
+    }
+  }
+}

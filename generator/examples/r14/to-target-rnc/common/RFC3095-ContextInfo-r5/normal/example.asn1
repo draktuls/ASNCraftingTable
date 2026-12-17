@@ -1,0 +1,10 @@
+example RFC3095-ContextInfo-r5 ::= r5 : {
+  rFC3095-ContextInfoList-r5 {
+    {
+      rb-Identity 16,
+      rfc3095-Context-List {
+        { }
+      }
+    }
+  }
+}

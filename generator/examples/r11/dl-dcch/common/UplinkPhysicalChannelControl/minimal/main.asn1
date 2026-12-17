@@ -1,0 +1,5 @@
+example UplinkPhysicalChannelControl ::= r3 : {
+  uplinkPhysicalChannelControl-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

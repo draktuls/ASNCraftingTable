@@ -1,0 +1,70 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= begin : {
+  otid '214365'H -- !Ce --,
+  components {
+    basicROS : invoke : {
+      invokeId present : 1,
+      opcode local : 23,
+      argument UpdateGprsLocationArg: {
+        imsi '00010100000000F1'H,
+        sgsn-Number '912120550501F0'H,
+        sgsn-Address '047F000001'H,
+        sgsn-Capability {
+          solsaSupportIndicator NULL,
+          superChargerSupportedInServingNetworkEntity sendSubscriberData : NULL,
+          gprsEnhancementsSupportIndicator NULL,
+          supportedCamelPhases '0'B --  --,
+          supportedLCS-CapabilitySets '00'B --  --,
+          offeredCamel4CSIs '0000000'B --  --,
+          smsCallBarringSupportIndicator NULL,
+          supportedRAT-TypesIndicator '00'B --  --,
+          supportedFeatures '00000000000000000000000000'B --  --,
+          t-adsDataRetrieval NULL,
+          homogeneousSupportOfIMSVoiceOverPSSessions FALSE,
+          cancellationTypeInitialAttach NULL,
+          msisdn-lessOperation-Supported NULL,
+          updateofHomogeneousSupportOfIMSVoiceOverPSSessions NULL,
+          reset-ids-Supported NULL,
+          ext-SupportedFeatures '0'B --  --
+        },
+        informPreviousNetworkEntity NULL,
+        ps-LCS-NotSupportedByUE NULL,
+        v-gmlc-Address '047F000001'H,
+        add-info {
+          imeisv '1111111111111111'H,
+          skipSubscriberDataUpdate NULL
+        },
+        eps-info pdn-gw-update : {
+          apn '1111'H,
+          pdn-gw-Identity {
+            pdn-gw-ipv4-Address '11'H,
+            pdn-gw-ipv6-Address '11'H,
+            pdn-gw-name '111111111111111111'H
+          },
+          contextId 1
+        },
+        servingNodeTypeIndicator NULL,
+        skipSubscriberDataUpdate NULL,
+        usedRAT-Type utran,
+        gprsSubscriptionDataNotNeeded NULL,
+        nodeTypeIndicator NULL,
+        areaRestricted NULL,
+        ue-reachableIndicator NULL,
+        epsSubscriptionDataNotNeeded NULL,
+        ue-srvcc-Capability ue-srvcc-not-supported,
+        eplmn-List {
+          '111111'H
+        },
+        mmeNumberforMTSMS '912120550501F0'H,
+        smsRegisterRequest sms-registration-required,
+        sms-Only NULL,
+        removalofMMERegistrationforSMS NULL,
+        sgsn-Name '111111111111111111'H,
+        sgsn-Realm '111111111111111111'H,
+        lgd-supportIndicator NULL,
+        adjacentPLMN-List {
+          '111111'H
+        }
+      }
+    }
+  }
+}

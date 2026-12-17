@@ -1,0 +1,44 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 14,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseTDD: {
+    protocolIEs {
+      {
+        id 127,
+        criticality ignore,
+        value RL-InformationResponse-RL-AdditionRspTDD: {
+          rL-ID 0,
+          sAI {
+            pLMN-Identity '00F110'H,
+            lAC '0000'H,
+            sAC '0000'H
+          },
+          ul-TimeSlot-ISCP-Info {
+            {
+              timeSlot 0,
+              uL-TimeslotISCP 0
+            }
+          },
+          minUL-SIR 0,
+          maxUL-SIR 0,
+          maximumAllowedULTxPower 0,
+          maximumDLTxPower 0,
+          minimumDLTxPower 0,
+          pCCPCH-Power 0,
+          timingAdvanceApplied yes,
+          alphaValue 0,
+          ul-PhysCH-SF-Variation sf-variation-supported,
+          synchronisationConfiguration {
+            n-INSYNC-IND 128,
+            n-OUTSYNC-IND 128,
+            t-RLFAILURE 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib15-v1700 : {
+          commonPLMNsWithDisasterCondition-r17 {
+            {
+              mcc {
+                0,
+                0,
+                1
+              },
+              mnc {
+                0,
+                1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 34,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationResponse: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 223,
+        criticality ignore,
+        value RL-InformationResponseList-RL-ReconfRsp: {
+          {
+            id 219,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-ReconfRsp: {
+              rL-ID 30,
+              dCH-InformationResponseList-RL-ReconfRsp {
+                id 59,
+                criticality ignore,
+                value DCH-InformationResponse: {
+                  {
+                    dCH-ID 1,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '00000000000'B
+                  },
+                  {
+                    dCH-ID 254,
+                    bindingID 'FF'H,
+                    transportLayerAddress '0'B
+                  },
+                  {
+                    dCH-ID 63,
+                    bindingID 'FFFFFFFF'H,
+                    transportLayerAddress 'AAAAAAAA'H
+                  },
+                  {
+                    dCH-ID 191,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress 'FFFF'H
+                  },
+                  {
+                    dCH-ID 85,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '11'B
+                  },
+                  {
+                    dCH-ID 0,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress '1111111111111111111111111111111'B
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 191,
+            ddMode tdd
+          },
+          triggeringMessage unsuccessfull-outcome,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 1,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

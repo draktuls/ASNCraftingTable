@@ -1,0 +1,10 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message uraUpdateConfirm : later-than-r3 : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI 'FFFFF'H
+    },
+    rrc-TransactionIdentifier 2,
+    criticalExtensions { }
+  }
+}

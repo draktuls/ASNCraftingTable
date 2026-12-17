@@ -1,0 +1,57 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 3,
+  criticality reject,
+  value RelocationRequest: {
+    protocolIEs {
+      {
+        id 23,
+        criticality ignore,
+        value PermanentNAS-UE-ID: iMSI : '00010100000000F1'H
+      },
+      {
+        id 4,
+        criticality ignore,
+        value Cause: radioNetwork : 1 -- rab-pre-empted --
+      },
+      {
+        id 3,
+        criticality reject,
+        value CN-DomainIndicator: cs-domain
+      },
+      {
+        id 61,
+        criticality reject,
+        value SourceRNC-ToTargetRNC-TransparentContainer: {
+          rRC-Container '11'H,
+          numberOfIuInstances 1,
+          relocationType ue-not-involved
+        }
+      },
+      {
+        id 12,
+        criticality ignore,
+        value IntegrityProtectionInformation: {
+          permittedAlgorithms {
+            0 -- standard-UMTS-integrity-algorithm-UIA1 --
+          },
+          key '11111111111111111111111111111111'H
+        }
+      },
+      {
+        id 11,
+        criticality ignore,
+        value EncryptionInformation: {
+          permittedAlgorithms {
+            0 -- no-encryption --
+          },
+          key '11111111111111111111111111111111'H
+        }
+      },
+      {
+        id 79,
+        criticality ignore,
+        value IuSignallingConnectionIdentifier: '111111'H
+      }
+    }
+  }
+}

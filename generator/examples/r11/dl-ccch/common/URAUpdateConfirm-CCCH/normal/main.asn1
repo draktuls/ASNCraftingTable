@@ -1,0 +1,12 @@
+example URAUpdateConfirm-CCCH ::= r3 : {
+  uraUpdateConfirm-CCCH-r3 {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    uraUpdateConfirm {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-FACH
+    }
+  }
+}

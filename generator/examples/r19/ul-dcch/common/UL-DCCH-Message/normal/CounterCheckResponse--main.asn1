@@ -1,0 +1,12 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message counterCheckResponse : {
+    rrc-TransactionIdentifier 1,
+    rb-COUNT-C-InformationList {
+      {
+        rb-Identity 5,
+        count-C-UL 2345,
+        count-C-DL 3456
+      }
+    }
+  }
+}

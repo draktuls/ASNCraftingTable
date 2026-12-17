@@ -1,0 +1,18 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 9,
+  criticality reject,
+  value ResetAcknowledge: {
+    protocolIEs {
+      {
+        id 3,
+        criticality reject,
+        value CN-DomainIndicator: ps-domain
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CriticalityDiagnostics: { }
+      }
+    }
+  }
+}

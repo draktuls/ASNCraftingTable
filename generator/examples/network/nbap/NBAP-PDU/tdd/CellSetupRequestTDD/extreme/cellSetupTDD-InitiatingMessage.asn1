@@ -1,0 +1,126 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 5,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellSetupRequestTDD: {
+    protocolIEs {
+      {
+        id 124,
+        criticality reject,
+        value Local-Cell-ID: 1
+      },
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 127
+      },
+      {
+        id 280,
+        criticality reject,
+        value UARFCN: 5461
+      },
+      {
+        id 23,
+        criticality reject,
+        value CellParameterID: 95
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 250
+      },
+      {
+        id 279,
+        criticality reject,
+        value TransmissionDiversityApplied: FALSE
+      },
+      {
+        id 274,
+        criticality reject,
+        value SyncCase: 2
+      },
+      {
+        id 394,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-SetupRqst: {
+          n-INSYNC-IND 192,
+          n-OUTSYNC-IND 1,
+          t-RLFAILURE 127
+        }
+      },
+      {
+        id 359,
+        criticality reject,
+        value ConstantValue: 5
+      },
+      {
+        id 384,
+        criticality reject,
+        value ConstantValue: -4
+      },
+      {
+        id 381,
+        criticality reject,
+        value ConstantValue: 9
+      },
+      {
+        id 287,
+        criticality reject,
+        value TimingAdvanceApplied: yes
+      },
+      {
+        id 184,
+        criticality reject,
+        value SCH-Information-Cell-SetupRqstTDD: {
+          commonPhysicalChannelID 63,
+          syncCaseIndicator {
+            id 275,
+            criticality reject,
+            value SyncCaseIndicatorItem-Cell-SetupRqstTDD-PSCH: case1 : {
+              timeSlot 0
+            }
+          },
+          sCH-Power -349,
+          tSTD-Indicator active
+        }
+      },
+      {
+        id 151,
+        criticality reject,
+        value PCCPCH-Information-Cell-SetupRqstTDD: {
+          commonPhysicalChannelID 254,
+          tdd-PhysicalChannelOffset 47,
+          repetitionPeriod v2,
+          repetitionLength 32,
+          pCCPCH-Power -149,
+          sCTD-Indicator active
+        }
+      },
+      {
+        id 278,
+        criticality reject,
+        value TimeSlotConfigurationList-Cell-SetupRqstTDD: {
+          {
+            timeSlot 10,
+            timeSlotStatus not-active,
+            timeSlotDirection ul
+          },
+          {
+            timeSlot 4,
+            timeSlotStatus active,
+            timeSlotDirection dl
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+value NBIOT-RRC-Definitions.ULInformationTransfer-NB ::= {
+  criticalExtensions ulInformationTransfer-r13 : {
+    dedicatedInfoNAS-r13 '075605F471A2B3C4'H
+  }
+}

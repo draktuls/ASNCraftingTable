@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.SIB10-r16 ::= {
+  hrnn-List-r16 {
+    {
+      hrnn-r16 '4E5231'H -- NR1 --
+    }
+  }
+}

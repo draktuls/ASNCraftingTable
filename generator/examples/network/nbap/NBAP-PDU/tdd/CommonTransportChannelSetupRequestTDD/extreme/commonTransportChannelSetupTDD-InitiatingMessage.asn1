@@ -1,0 +1,729 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 12,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CommonTransportChannelSetupRequestTDD: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 65534
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 191
+      },
+      {
+        id 37,
+        criticality ignore,
+        value CommonPhysicalChannelType-CTCH-SetupRqstTDD: secondary-CCPCH-parameters : {
+          sCCPCH-CCTrCH-ID 3,
+          tFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 5,
+                  refTFCNumber 0
+                }
+              },
+              {
+                cTFC ctfc2bit : 2,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 0,
+                  refTFCNumber 3
+                }
+              },
+              {
+                cTFC ctfc2bit : 1,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 15,
+                  refTFCNumber 1
+                }
+              },
+              {
+                cTFC ctfc2bit : 0,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 7,
+                  refTFCNumber 1
+                }
+              },
+              {
+                cTFC ctfc2bit : 3,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 1,
+                  refTFCNumber 2
+                }
+              },
+              {
+                cTFC ctfc2bit : 1,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 14,
+                  refTFCNumber 0
+                }
+              },
+              {
+                cTFC ctfc2bit : 1,
+                tFC-Beta signalledGainFactors : {
+                  gainFactor tdd : 3,
+                  refTFCNumber 2
+                }
+              }
+            }
+          },
+          tFCI-Coding v16,
+          punctureLimit 1,
+          secondaryCCPCH-parameterList {
+            id 258,
+            criticality reject,
+            value Secondary-CCPCH-parameterListIE-CTCH-SetupRqstTDD: {
+              {
+                commonPhysicalChannelID 127,
+                tdd-ChannelisationCode chCode8div1,
+                timeslot 3,
+                midambleShiftandBurstType type1 : {
+                  midambleConfigurationBurstType1And3 v8,
+                  midambleAllocationMode ueSpecificMidamble : 0
+                },
+                tdd-PhysicalChannelOffset 47,
+                repetitionPeriod v8,
+                repetitionLength 2,
+                s-CCPCH-Power -100
+              },
+              {
+                commonPhysicalChannelID 1,
+                tdd-ChannelisationCode chCode16div8,
+                timeslot 10,
+                midambleShiftandBurstType type1 : {
+                  midambleConfigurationBurstType1And3 v8,
+                  midambleAllocationMode ueSpecificMidamble : 15
+                },
+                tdd-PhysicalChannelOffset 21,
+                repetitionPeriod v2,
+                repetitionLength 62,
+                s-CCPCH-Power -349
+              },
+              {
+                commonPhysicalChannelID 254,
+                tdd-ChannelisationCode chCode8div4,
+                timeslot 4,
+                midambleShiftandBurstType type1 : {
+                  midambleConfigurationBurstType1And3 v4,
+                  midambleAllocationMode ueSpecificMidamble : 7
+                },
+                tdd-PhysicalChannelOffset 0,
+                repetitionPeriod v32,
+                repetitionLength 16,
+                s-CCPCH-Power 149
+              },
+              {
+                commonPhysicalChannelID 63,
+                tdd-ChannelisationCode chCode1div1,
+                timeslot 0,
+                midambleShiftandBurstType type1 : {
+                  midambleConfigurationBurstType1And3 v8,
+                  midambleAllocationMode ueSpecificMidamble : 1
+                },
+                tdd-PhysicalChannelOffset 63,
+                repetitionPeriod v2,
+                repetitionLength 47,
+                s-CCPCH-Power -225
+              }
+            }
+          },
+          fACH-ParametersList {
+            id 122,
+            criticality reject,
+            value FACH-ParametersListIE-CTCH-SetupRqstTDD: {
+              {
+                commonTransportChannelID 191,
+                fACH-CCTrCH-ID 7,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 512,
+                      transportBlockSize 1,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 256,
+                      transportBlockSize 4999,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 1,
+                      transportBlockSize 1250,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-20
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 511,
+                      transportBlockSize 3750,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 128,
+                      transportBlockSize 1666,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 384,
+                      transportBlockSize 0,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-40,
+                    channelCoding convolutional-coding,
+                    codingRate third,
+                    rateMatchingAttribute 64,
+                    cRC-Size v0,
+                    mode tdd : frame-related
+                  }
+                },
+                toAWS 319,
+                toAWE 2558
+              },
+              {
+                commonTransportChannelID 85,
+                fACH-CCTrCH-ID 1,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 512,
+                      transportBlockSize 1,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 256,
+                      transportBlockSize 4999,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-20,
+                    channelCoding convolutional-coding,
+                    codingRate half,
+                    rateMatchingAttribute 192,
+                    cRC-Size v24,
+                    mode tdd : timeSlot-related
+                  }
+                },
+                toAWS 959,
+                toAWE 639
+              },
+              {
+                commonTransportChannelID 0,
+                fACH-CCTrCH-ID 14,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-80,
+                    channelCoding no-codingTDD,
+                    codingRate half,
+                    rateMatchingAttribute 86,
+                    cRC-Size v12,
+                    mode tdd : frame-related
+                  }
+                },
+                toAWS 426,
+                toAWE 1919
+              },
+              {
+                commonTransportChannelID 255,
+                fACH-CCTrCH-ID 3,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 512,
+                      transportBlockSize 1,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 256,
+                      transportBlockSize 4999,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 1,
+                      transportBlockSize 1250,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-20
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 511,
+                      transportBlockSize 3750,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 128,
+                      transportBlockSize 1666,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-20,
+                    channelCoding convolutional-coding,
+                    codingRate half,
+                    rateMatchingAttribute 1,
+                    cRC-Size v8,
+                    mode tdd : frame-related
+                  }
+                },
+                toAWS 0,
+                toAWE 853
+              },
+              {
+                commonTransportChannelID 127,
+                fACH-CCTrCH-ID 11,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-80,
+                    channelCoding no-codingTDD,
+                    codingRate half,
+                    rateMatchingAttribute 256,
+                    cRC-Size v16,
+                    mode tdd : frame-related
+                  }
+                },
+                toAWS 1279,
+                toAWE 0
+              },
+              {
+                commonTransportChannelID 1,
+                fACH-CCTrCH-ID 5,
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 170,
+                      transportBlockSize 5000,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 0,
+                      transportBlockSize 2500,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 512,
+                      transportBlockSize 1,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 256,
+                      transportBlockSize 4999,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 1,
+                      transportBlockSize 1250,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          },
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-20
+                          }
+                        }
+                      }
+                    },
+                    {
+                      nrOfTransportBlocks 511,
+                      transportBlockSize 3750,
+                      mode tdd : {
+                        transmissionTimeIntervalInformation {
+                          {
+                            transmissionTimeInterval msec-40
+                          },
+                          {
+                            transmissionTimeInterval msec-10
+                          }
+                        }
+                      }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-20,
+                    channelCoding no-codingTDD,
+                    codingRate half,
+                    rateMatchingAttribute 128,
+                    cRC-Size v8,
+                    mode tdd : frame-related
+                  }
+                },
+                toAWS 639,
+                toAWE 2559
+              }
+            }
+          },
+          pCH-Parameters {
+            id 157,
+            criticality reject,
+            value PCH-ParametersItem-CTCH-SetupRqstTDD: {
+              commonTransportChannelID 255,
+              pCH-CCTrCH-ID 0,
+              dl-TransportFormatSet {
+                dynamicParts {
+                  {
+                    nrOfTransportBlocks 511,
+                    transportBlockSize 3750,
+                    mode tdd : {
+                      transmissionTimeIntervalInformation {
+                        {
+                          transmissionTimeInterval msec-10
+                        },
+                        {
+                          transmissionTimeInterval msec-80
+                        },
+                        {
+                          transmissionTimeInterval msec-20
+                        }
+                      }
+                    }
+                  }
+                },
+                semi-staticPart {
+                  transmissionTimeInterval dynamic,
+                  channelCoding turbo-coding,
+                  codingRate third,
+                  rateMatchingAttribute 64,
+                  cRC-Size v12,
+                  mode tdd : frame-related
+                }
+              },
+              toAWS 1278,
+              toAWE 2558,
+              pICH-Parameters {
+                id 167,
+                criticality reject,
+                value PICH-ParametersItem-CTCH-SetupRqstTDD: {
+                  commonPhysicalChannelID 85,
+                  tdd-ChannelisationCode chCode2div1,
+                  timeSlot 3,
+                  midambleshiftAndBurstType type1 : {
+                    midambleConfigurationBurstType1And3 v8,
+                    midambleAllocationMode ueSpecificMidamble : 11
+                  },
+                  tdd-PhysicalChannelOffset 15,
+                  repetitionPeriod v16,
+                  repetitionLength 2,
+                  pagingIndicatorLength v4,
+                  pICH-Power 5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

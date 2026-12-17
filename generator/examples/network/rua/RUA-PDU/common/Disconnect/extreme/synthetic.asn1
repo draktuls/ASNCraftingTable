@@ -1,0 +1,28 @@
+value RUA-PDU-Descriptions.RUA-PDU ::= initiatingMessage : {
+  procedureCode 3,
+  criticality ignore,
+  value Disconnect: {
+    protocolIEs {
+      {
+        id 7,
+        criticality reject,
+        value CN-DomainIndicator: ps-domain
+      },
+      {
+        id 3,
+        criticality reject,
+        value Context-ID: '000000'H
+      },
+      {
+        id 1,
+        criticality reject,
+        value Cause: radioNetwork : unspecified
+      },
+      {
+        id 4,
+        criticality reject,
+        value RANAP-Message: '000B4009000001000440020000'H
+      }
+    }
+  }
+}

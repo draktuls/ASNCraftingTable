@@ -1,0 +1,34 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message securityModeComplete : {
+    rrc-TransactionIdentifier 0,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        5,
+        0,
+        15,
+        7
+      }
+    },
+    rb-UL-CiphActivationTimeInfo {
+      {
+        rb-Identity 24,
+        rlc-SequenceNumber 4094
+      },
+      {
+        rb-Identity 11,
+        rlc-SequenceNumber 1023
+      },
+      {
+        rb-Identity 1,
+        rlc-SequenceNumber 3071
+      },
+      {
+        rb-Identity 32,
+        rlc-SequenceNumber 1365
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example for MeasurementControlFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: MeasurementControlFailure.failureCause -> configurationUnsupported.
+example MeasurementControlFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

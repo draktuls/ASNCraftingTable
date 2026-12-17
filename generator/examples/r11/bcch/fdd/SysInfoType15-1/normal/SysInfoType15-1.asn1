@@ -1,0 +1,18 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-1; normal; fdd.
+message InformationElements.SysInfoType15-1 ::= {
+  ue-positioning-GPS-DGPS-Corrections {
+    gps-TOW 0,
+    statusHealth udre-0-3,
+    dgps-CorrectionSatInfoList {
+      {
+        satID 0,
+        iode 0,
+        udre between1-and-4,
+        prc 0,
+        rrc 0,
+        dummy1 0,
+        dummy2 0
+      }
+    }
+  }
+}

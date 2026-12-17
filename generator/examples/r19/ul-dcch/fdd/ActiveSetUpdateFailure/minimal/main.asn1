@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example for ActiveSetUpdateFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: ActiveSetUpdateFailure.failureCause -> configurationUnsupported.
+example ActiveSetUpdateFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

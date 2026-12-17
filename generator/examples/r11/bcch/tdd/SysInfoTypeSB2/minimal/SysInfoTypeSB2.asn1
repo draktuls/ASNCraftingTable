@@ -1,0 +1,13 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoTypeSB2; minimal; tdd.
+message InformationElements.SysInfoTypeSB2 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep4 : 0
+        }
+      }
+    }
+  }
+}

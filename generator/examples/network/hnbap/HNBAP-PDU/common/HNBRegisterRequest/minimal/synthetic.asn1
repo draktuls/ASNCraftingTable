@@ -1,0 +1,45 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= initiatingMessage : {
+  procedureCode 1,
+  criticality reject,
+  value HNBRegisterRequest: {
+    protocolIEs {
+      {
+        id 3,
+        criticality reject,
+        value HNB-Identity: {
+          hNB-Identity-Info '00'H
+        }
+      },
+      {
+        id 8,
+        criticality reject,
+        value HNB-Location-Information: { }
+      },
+      {
+        id 9,
+        criticality reject,
+        value PLMNidentity: '00F110'H
+      },
+      {
+        id 11,
+        criticality reject,
+        value CellIdentity: '0000000'H
+      },
+      {
+        id 6,
+        criticality reject,
+        value LAC: '0000'H
+      },
+      {
+        id 7,
+        criticality reject,
+        value RAC: '00'H
+      },
+      {
+        id 10,
+        criticality reject,
+        value SAC: '0000'H
+      }
+    }
+  }
+}

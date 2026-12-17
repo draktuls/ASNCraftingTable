@@ -1,0 +1,153 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-7; extreme; fdd.
+message InformationElements.SysInfoType15-7 ::= {
+  ue-positioning-GANSS-DataBitAssistance {
+    ganss-tod 44,
+    dataBitAssistanceList {
+      {
+        satID 31,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          }
+        }
+      },
+      {
+        satID 1,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          }
+        }
+      },
+      {
+        satID 62,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          },
+          {
+            ganss-signal-id 1,
+            data-bits '1111111111111111111111111111111'B
+          },
+          {
+            ganss-signal-id 5,
+            data-bits '00'H
+          },
+          {
+            ganss-signal-id 2,
+            data-bits 'FFFFFF'H
+          },
+          {
+            ganss-signal-id 0,
+            data-bits '00000000000'B
+          }
+        }
+      },
+      {
+        satID 15,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          }
+        }
+      },
+      {
+        satID 47,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          }
+        }
+      },
+      {
+        satID 21,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          },
+          {
+            ganss-signal-id 1,
+            data-bits '1111111111111111111111111111111'B
+          },
+          {
+            ganss-signal-id 5,
+            data-bits '00'H
+          },
+          {
+            ganss-signal-id 2,
+            data-bits 'FFFFFF'H
+          }
+        }
+      },
+      {
+        satID 0,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

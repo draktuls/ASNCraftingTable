@@ -1,0 +1,8 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message pagingType2 : {
+    rrc-TransactionIdentifier 0,
+    pagingCause terminatingBackgroundCall,
+    cn-DomainIdentity cs-domain,
+    pagingRecordTypeID tmsi-GSM-MAP-P-TMSI
+  }
+}

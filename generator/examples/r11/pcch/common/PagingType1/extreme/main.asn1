@@ -1,0 +1,94 @@
+example PagingType1 ::= {
+  pagingRecordList {
+    cn-Identity : {
+      pagingCause terminatingStreamingCall,
+      cn-DomainIdentity ps-domain,
+      cn-pagedUE-Identity imsi-GSM-MAP : {
+        6,
+        3,
+        0,
+        9,
+        4,
+        1,
+        8
+      }
+    },
+    cn-Identity : {
+      pagingCause terminatingLowPrioritySignalling,
+      cn-DomainIdentity cs-domain,
+      cn-pagedUE-Identity imsi-GSM-MAP : {
+        6,
+        3,
+        0,
+        9,
+        4,
+        1,
+        8
+      }
+    }
+  },
+  bcch-ModificationInfo {
+    mib-ValueTag 2,
+    bcch-ModificationTime 255
+  },
+  laterNonCriticalExtensions {
+    v590NonCriticalExtensions {
+      pagingType1-v590ext {
+        pagingRecord2List {
+          utran-SingleUE-Identity : {
+            u-RNTI {
+              srnc-Identity 'FFF'H,
+              s-RNTI '00000'H
+            },
+            cn-OriginatedPage-connectedMode-UE {
+              pagingCause terminatingStreamingCall,
+              cn-DomainIdentity cs-domain,
+              pagingRecordTypeID tmsi-GSM-MAP-P-TMSI
+            },
+            rrc-ConnectionReleaseInformation release : {
+              releaseCause pre-emptiveRelease
+            }
+          },
+          utran-SingleUE-Identity : {
+            u-RNTI {
+              srnc-Identity 'FFF'H,
+              s-RNTI 'FFFFF'H
+            },
+            cn-OriginatedPage-connectedMode-UE {
+              pagingCause terminatingHighPrioritySignalling,
+              cn-DomainIdentity ps-domain,
+              pagingRecordTypeID imsi-DS-41
+            },
+            rrc-ConnectionReleaseInformation release : {
+              releaseCause normalEvent
+            }
+          },
+          utran-SingleUE-Identity : {
+            u-RNTI {
+              srnc-Identity 'FFF'H,
+              s-RNTI '00000'H
+            },
+            cn-OriginatedPage-connectedMode-UE {
+              pagingCause terminatingInteractiveCall,
+              cn-DomainIdentity cs-domain,
+              pagingRecordTypeID imsi-GSM-MAP
+            },
+            rrc-ConnectionReleaseInformation release : {
+              releaseCause userInactivity
+            }
+          }
+        }
+      },
+      v860NonCriticalExtensions {
+        pagingType1-v860ext {
+          etws-Information {
+            warningType 'FF'H,
+            messageIdentifier 'FFFF'H,
+            serialNumber 'FFFF'H
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

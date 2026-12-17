@@ -1,0 +1,5 @@
+-- Synthetic offline minimal example for UplinkDirectTransfer; opaque NAS/integrity fields are placeholders where applicable.
+example UplinkDirectTransfer ::= {
+  cn-DomainIdentity cs-domain,
+  nas-Message '00'H
+}

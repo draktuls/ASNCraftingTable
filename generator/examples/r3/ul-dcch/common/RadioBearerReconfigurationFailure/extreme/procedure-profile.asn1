@@ -1,0 +1,9 @@
+-- Reject a reconfiguration of RB5, RB6 and RB7 in which RB5 and RB6 could have been reconfigured.
+message PDU-definitions.RadioBearerReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause configurationUnsupported : NULL,
+  potentiallySuccesfulBearerList {
+    5,
+    6
+  }
+}

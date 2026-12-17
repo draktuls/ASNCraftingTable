@@ -1,0 +1,49 @@
+example InitialDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  intraDomainNasNodeSelector {
+    version release99 : {
+      cn-Type gsm-Map-IDNNS : {
+        routingbasis localPTMSI : {
+          routingparameter '0000000000'B
+        },
+        dummy FALSE
+      }
+    }
+  },
+  nas-Message 'FFFF'H,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0 : 21
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 12582911,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          },
+          measurementQuantity cpich-Ec-N0 : 1
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 5592405,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          },
+          measurementQuantity cpich-Ec-N0 : 62
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    initialDirectTransfer-v3a0ext {
+      start-Value 'FFFFF'H
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

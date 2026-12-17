@@ -1,0 +1,67 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1
+      },
+      {
+        id 221,
+        criticality ignore,
+        value RL-InformationResponseList-RL-AdditionRspFDD: {
+          {
+            id 217,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-AdditionRspFDD: {
+              rL-ID 31,
+              rL-Set-ID 31,
+              received-total-wide-band-power 620,
+              diversityIndication combining : {
+                rL-ID 7
+              },
+              sSDT-SupportIndicator not-Used-sSDT-Supported
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 0,
+            ddMode fdd
+          },
+          triggeringMessage successful-outcome,
+          procedureCriticality notify,
+          transactionID shortTransActionId : 126,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 63
+            },
+            {
+              iECriticality reject,
+              iE-ID 32767,
+              repetitionNumber 191
+            },
+            {
+              iECriticality ignore,
+              iE-ID 1,
+              repetitionNumber 85
+            }
+          }
+        }
+      }
+    }
+  }
+}

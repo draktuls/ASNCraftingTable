@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light"><title>ASN Crafting Table</title>
+  <link rel="icon" type="image/svg+xml" href="/crafting-table.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="ASN Crafting Table home"><img class="brand-mark" src="/crafting-table.svg" alt="" width="42" height="42"><span><strong>ASN Crafting Table</strong><small>Local ASN.1 codec</small></span></a><div class="top-actions"><span id="service-status" class="service-status checking" role="status" aria-live="polite" aria-atomic="true">Checking backend…</span></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">LIVE ENCODER / DECODER</p><h1>Trace values through the wire format.</h1><p class="lede">Edit either session, inspect each parsed field, and follow its exact bits.</p></div><div class="intro-note"><span class="keycap">TIP</span><span>Choose multiple fields to compare their ranges together.</span></div></section>
+    <section id="sessions" class="sessions" aria-label="Codec sessions"></section>
+    <div class="field-diff-slot" aria-live="polite"><section id="field-diff" class="field-diff" aria-label="Automatic field comparison" hidden></section></div>
+    <footer><span>UPER · ASN.1 value notation</span><span>Edits update after a short pause</span></footer>
+  </main>
+  <template id="session-template"><article class="session-card">
+    <div class="session-head"><div class="session-title"><span class="session-dot"></span><div><h2 class="session-name"></h2><p>Independent schema and codec session</p></div></div><div class="session-tools"><button class="button tertiary local-examples">Local examples</button><button class="button tertiary sample-large">Sample A</button><button class="button tertiary sample-small">Sample B</button><button class="button tertiary import-text">Import ASN.1</button><button class="button tertiary import-bytes">Import bytes</button><input class="file-text" type="file" accept=".asn,.asn1,.txt,text/plain" hidden><input class="file-bytes" type="file" accept=".bin,.hex,.uper,application/octet-stream,text/plain" hidden></div></div>
+    <div class="config-row"><label>Standard<select class="standard"><option value="umts">UMTS</option><option value="lte">LTE</option><option value="nb-iot">NB-IoT</option><option value="nr">5G NR</option></select></label><label>Release<select class="release"></select></label><label>ASN.1 type<input class="type" list="type-list" value="" spellcheck="false" placeholder="Search type or enter a value"><datalist class="type-list" id="type-list"></datalist></label><label>Module<input class="module" value="" spellcheck="false" placeholder="Optional"></label><div class="mode-switch" role="group" aria-label="Codec direction"><button class="mode active" data-mode="encode" aria-pressed="true">Encode</button><button class="mode" data-mode="decode" aria-pressed="false">Decode</button></div></div>
+    <div class="work-grid">
+      <section class="editor-panel"><div class="panel-heading"><div><span class="panel-kicker input-kicker">ASN.1 INPUT</span><h3 class="input-title">ASN.1 value</h3></div><span class="format-hint input-hint">ASN.1 value notation</span></div><textarea class="input-editor" spellcheck="false" aria-label="Input value"></textarea><div class="editor-foot"><span class="input-foot">Edit a value to encode it</span><span class="input-count"></span></div></section>
+      <section class="tree-panel">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">PARSED STRUCTURE</span><h3>Field tree</h3></div>
+          <span class="format-hint">Select · hover · inspect</span>
+        </div>
+        <div class="tree-toolbar" role="group" aria-label="Parsed field tree controls">
+          <label class="tree-filter-label">
+            <span class="visually-hidden">Search field name, path, or value</span>
+            <input class="tree-filter" type="search" placeholder="Find name, path, or value" aria-label="Search fields by name, path, or value" autocomplete="off">
+          </label>
+          <span class="tree-match-count" aria-live="polite">All fields</span>
+          <div class="tree-toolbar-actions">
+            <button class="button tertiary tree-search-prev" type="button" aria-label="Previous matching field" title="Previous matching field">↑</button>
+            <button class="button tertiary tree-search-next" type="button" aria-label="Next matching field" title="Next matching field">↓</button>
+            <button class="button tertiary tree-expand-all" type="button" aria-label="Expand all fields" title="Expand all fields">Expand</button>
+            <button class="button tertiary tree-collapse-all" type="button" aria-label="Collapse all fields" title="Collapse all fields">Collapse</button>
+          </div>
+        </div>
+        <div class="tree-columns"><span aria-hidden="true"></span><span>FIELD / VALUE</span><span>ZERO-BASED · END EXCLUSIVE</span><span>EDIT</span><span aria-hidden="true"></span></div>
+        <div class="tree-scroll-shell">
+          <div class="parsed-tree" aria-label="Parsed ASN.1 fields"></div>
+          <div class="tree-selection-markers" aria-label="Selected field markers"></div>
+        </div>
+        <div class="tree-virtual-status" aria-live="off"></div>
+        <div class="tree-foot">
+          <span>Ranges are start inclusive, end exclusive; empty fields may have no bits.</span>
+          <span class="selection-count">Multiple selections allowed</span>
+        </div>
+      </section>
+      <section class="result-panel"><div class="panel-heading"><div><span class="panel-kicker output-kicker">WIRE OUTPUT</span><h3 class="output-title">Encoded bytes</h3></div><div class="result-actions"><button class="button tertiary copy" disabled>Copy</button><button class="button tertiary download" disabled>Download</button></div></div><pre class="result-view" aria-live="polite" tabindex="0"></pre><section class="wire-panel"><div class="wire-heading"><span>BYTE</span><span>HEX</span><span>BIT VIEW</span></div><div class="parsed-wire byte-inspector" aria-label="Bytes and bits"></div></section><section class="c-output-panel" hidden aria-label="C uint8 array output"><div class="c-output-heading"><div><span class="panel-kicker">C OUTPUT</span><h3>uint8_t array</h3></div><button class="button tertiary copy-c" disabled>Copy C</button></div><pre class="c-output-view"></pre></section><div class="result-foot"><span class="result-status">Waiting for input</span><span class="result-meta"></span></div></section>
+    </div>
+    <button class="resize-grip" type="button" aria-label="Resize all output panes" title="Drag or use arrow keys to resize output panes"><span></span></button>
+  </article></template>
+  <template id="field-edit-template"><dialog class="field-edit-dialog"><form method="dialog" class="field-edit-form"><div class="field-edit-heading"><div><span class="panel-kicker">FIELD EDITOR</span><h2 class="field-edit-title"></h2><p class="field-edit-path"></p></div><button class="dialog-close" value="cancel" aria-label="Close editor">×</button></div><div class="field-edit-field"><label class="field-edit-label">Value</label><div class="field-edit-control"></div></div><p class="field-edit-help"></p><div class="field-edit-error" role="alert"></div><div class="field-edit-actions"><button class="button tertiary" value="cancel">Cancel</button><button class="button primary field-edit-apply" type="button">Apply</button></div></form></dialog></template>
+  <template id="examples-template"><dialog class="examples-dialog"><div class="examples-heading"><div><span class="panel-kicker">LOCAL EXAMPLES</span><h2>Choose an example</h2></div><button class="dialog-close examples-close" aria-label="Close examples">×</button></div><label class="examples-search-label">Search examples<input class="examples-search" type="search" placeholder="Name, type, module, or category"></label><div class="examples-list" role="listbox" aria-label="Local examples"></div><button class="button tertiary examples-more" type="button" hidden>Load more</button><p class="examples-empty" hidden>No matching examples.</p></dialog></template>
+  <script src="/app.js" defer></script>
+</body>
+</html>

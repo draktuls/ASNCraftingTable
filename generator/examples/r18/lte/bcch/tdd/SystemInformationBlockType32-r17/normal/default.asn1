@@ -1,0 +1,9 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType32-r17 ::= {
+  satelliteInfoList-v1830 {
+    {
+      carrierFreqList-r18 {
+        63000
+      }
+    }
+  }
+}

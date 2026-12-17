@@ -1,0 +1,10 @@
+example CounterCheckResponse ::= {
+  rrc-TransactionIdentifier 2,
+  rb-COUNT-C-InformationList {
+    {
+      rb-Identity 7,
+      count-C-UL 5595,
+      count-C-DL 10775
+    }
+  }
+}

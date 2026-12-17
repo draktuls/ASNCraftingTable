@@ -1,0 +1,10 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '778899AA'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message radioBearerReconfigurationComplete : {
+    rrc-TransactionIdentifier 1,
+    ul-TimingAdvance 12
+  }
+}

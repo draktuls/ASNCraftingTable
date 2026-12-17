@@ -1,0 +1,7 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType8 ::= {
+  systemTimeInfo {
+    cdma-EUTRA-Synchronisation TRUE,
+    cdma-SystemTime synchronousSystemTime : '000000000000000000000011110001001000000'B
+  },
+  searchWindowSize 7
+}

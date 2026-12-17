@@ -1,0 +1,15 @@
+value NBIOT-RRC-Definitions.BCCH-DL-SCH-Message-NB ::= {
+  message c1 : systemInformation-r13 : {
+    criticalExtensions systemInformation-r13 : {
+      sib-TypeAndInfo-r13 {
+        sib27-v1610 : {
+          carrierFreqListEUTRA-r16 {
+            {
+              carrierFreq-r16 6300
+            }
+          }
+        }
+      }
+    }
+  }
+}

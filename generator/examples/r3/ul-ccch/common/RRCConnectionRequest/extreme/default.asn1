@@ -1,0 +1,54 @@
+example RRCConnectionRequest ::= {
+  initialUE-Identity tmsi-and-LAI : {
+    tmsi 'FFFFFFFF'H,
+    lai {
+      plmn-Identity {
+        mcc {
+          0,
+          9,
+          4
+        },
+        mnc {
+          1,
+          8
+        }
+      },
+      lac 'AAAA'H
+    }
+  },
+  establishmentCause terminatingCauseUnknown,
+  protocolErrorIndicator errorOccurred,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0 : 0
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 16777214,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          },
+          measurementQuantity cpich-Ec-N0 : 31
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 4194303,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          },
+          measurementQuantity cpich-Ec-N0 : 1
+        }
+      }
+    }
+  },
+  v3d0NonCriticalExtensions {
+    rRCConnectionRequest-v3d0ext {
+      uESpecificBehaviourInformation1idle 'F'H
+    },
+    nonCriticalExtensions { }
+  }
+}

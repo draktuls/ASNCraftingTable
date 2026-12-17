@@ -1,0 +1,19 @@
+-- Start integrity protection on a test PS signalling connection.
+message PDU-definitions.SecurityModeCommand ::= later-than-r3 : {
+  rrc-TransactionIdentifier 1,
+  criticalExtensions r7 : {
+    securityModeCommand-r7 {
+      securityCapability {
+        cipheringAlgorithmCap '0007'H,
+        integrityProtectionAlgorithmCap '0006'H
+      },
+      integrityProtectionModeInfo {
+        integrityProtectionModeCommand startIntegrityProtection : {
+          integrityProtInitNumber '10203040'H
+        },
+        integrityProtectionAlgorithm uia2
+      },
+      cn-DomainIdentity ps-domain
+    }
+  }
+}

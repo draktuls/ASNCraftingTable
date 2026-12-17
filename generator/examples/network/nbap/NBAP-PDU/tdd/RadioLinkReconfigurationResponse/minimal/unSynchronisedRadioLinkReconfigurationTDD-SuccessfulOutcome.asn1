@@ -1,0 +1,18 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 34,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationResponse: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+value Internode-definitions.ToTargetRNC-Container ::= interRAThandover : r3 : {
+  interRAThandoverInfo-r3 {
+    interRATHandoverInfo '00'H
+  }
+}

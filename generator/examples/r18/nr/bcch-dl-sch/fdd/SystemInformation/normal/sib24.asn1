@@ -1,0 +1,13 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib24-v1800 : {
+        multicastMCCH-Config-r18 {
+          mcch-RepetitionPeriodAndOffset-r17 rf1-r17 : 0,
+          mcch-WindowStartSlot-r17 0,
+          mcch-ModificationPeriod-r17 rf256
+        }
+      }
+    }
+  }
+}

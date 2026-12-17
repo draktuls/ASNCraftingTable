@@ -1,0 +1,467 @@
+example PhysicalChannelReconfiguration ::= r3 : {
+  physicalChannelReconfiguration-r3 {
+    rrc-TransactionIdentifier 1,
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber 'FFFFFFFF'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea0,
+      activationTimeForDPCH 254,
+      rb-DL-CiphActivationTimeInfo {
+        {
+          rb-Identity 2,
+          rlc-SequenceNumber 4094
+        },
+        {
+          rb-Identity 31,
+          rlc-SequenceNumber 1023
+        }
+      }
+    },
+    activationTime 255,
+    new-U-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI '00000'H
+    },
+    new-C-RNTI '0000'H,
+    rrc-StateIndicator cell-FACH,
+    utran-DRX-CycleLengthCoeff 4,
+    cn-InformationInfo {
+      plmn-Identity {
+        mcc {
+          2,
+          6,
+          3
+        },
+        mnc {
+          6,
+          3
+        }
+      },
+      cn-CommonGSM-MAP-NAS-SysInfo 'FFFF'H,
+      cn-DomainInformationList {
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FFFFFFFFFFFFFFFF'H
+        }
+      }
+    },
+    ura-Identity 'AAAA'H,
+    dl-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 2,
+          pdcp-SN-Info 65534
+        },
+        {
+          rb-Identity 31,
+          pdcp-SN-Info 16383
+        },
+        {
+          rb-Identity 8,
+          pdcp-SN-Info 49151
+        }
+      }
+    },
+    frequencyInfo {
+      modeSpecificInfo fdd : {
+        uarfcn-UL 8191,
+        uarfcn-DL 4095
+      }
+    },
+    maxAllowedUL-TX-Power -9,
+    ul-ChannelRequirement ul-DPCH-Info : {
+      ul-DPCH-PowerControlInfo fdd : {
+        dpcch-PowerOffset -23,
+        pc-Preamble 6,
+        sRB-delay 5,
+        powerControlAlgorithm algorithm1 : 1
+      },
+      modeSpecificInfo fdd : {
+        scramblingCodeType longSC,
+        scramblingCode 5592405,
+        numberOfDPDCH 5,
+        spreadingFactor sf8,
+        tfci-Existence FALSE,
+        numberOfFBI-Bits 1,
+        puncturingLimit pl0-44
+      }
+    },
+    modeSpecificInfo fdd : { },
+    dl-CommonInformation {
+      dl-DPCH-InfoCommon {
+        cfnHandling initialise : { },
+        modeSpecificInfo fdd : {
+          dl-DPCH-PowerControlInfo {
+            modeSpecificInfo fdd : {
+              dpc-Mode singleTPC
+            }
+          },
+          powerOffsetPilot-pdpdch 6,
+          dl-rate-matching-restriction {
+            restrictedTrCH-InfoList {
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 24,
+                allowedTFIList {
+                  0,
+                  31,
+                  15,
+                  1,
+                  30,
+                  7
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 11,
+                allowedTFIList {
+                  0,
+                  31,
+                  15
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 1,
+                allowedTFIList {
+                  0
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 32,
+                allowedTFIList {
+                  0,
+                  31,
+                  15,
+                  1,
+                  30,
+                  7,
+                  23,
+                  10
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 16,
+                allowedTFIList {
+                  0,
+                  31,
+                  15,
+                  1
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dsch,
+                restrictedDL-TrCH-Identity 2,
+                allowedTFIList {
+                  0,
+                  31
+                }
+              },
+              {
+                dl-restrictedTrCh-Type dch,
+                restrictedDL-TrCH-Identity 31,
+                allowedTFIList {
+                  0,
+                  31,
+                  15,
+                  1,
+                  30,
+                  7,
+                  23
+                }
+              }
+            }
+          },
+          spreadingFactorAndPilot sfd128 : pb4,
+          positionFixedOrFlexible fixed,
+          tfci-Existence FALSE
+        }
+      },
+      modeSpecificInfo fdd : {
+        defaultDPCH-OffsetValue 598,
+        dpch-CompressedModeInfo {
+          tgp-SequenceList {
+            {
+              tgpsi 1,
+              tgps-Status activate : {
+                tgcfn 0
+              },
+              tgps-ConfigurationParams {
+                tgmp gsm-CarrierRSSIMeasurement,
+                tgprc 255,
+                tgsn 4,
+                tgl1 5,
+                tgl2 5,
+                tgd 15,
+                tgpl1 108,
+                rpp mode0,
+                itp mode0,
+                ul-DL-Mode ul-and-dl : {
+                  ul sf-2,
+                  dl sf-2
+                },
+                dl-FrameType dl-FrameTypeA,
+                deltaSIR1 0,
+                deltaSIRAfter1 10,
+                deltaSIR2 22,
+                deltaSIRAfter2 0,
+                nidentifyAbort 96,
+                treconfirmAbort 2
+              }
+            },
+            {
+              tgpsi 6,
+              tgps-Status activate : {
+                tgcfn 255
+              },
+              tgps-ConfigurationParams {
+                tgmp fdd-Measurement,
+                tgprc 1,
+                tgsn 0,
+                tgl1 1,
+                tgl2 1,
+                tgd 270,
+                tgpl1 48,
+                rpp mode1,
+                itp mode1,
+                ul-DL-Mode ul-and-dl : {
+                  ul sf-2,
+                  dl sf-2
+                },
+                dl-FrameType dl-FrameTypeA,
+                deltaSIR1 30,
+                deltaSIRAfter1 0,
+                deltaSIR2 10,
+                deltaSIRAfter2 30,
+                nidentifyAbort 43,
+                treconfirmAbort 19
+              }
+            }
+          }
+        },
+        tx-DiversityMode noDiversity
+      }
+    },
+    dl-InformationPerRL-List {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          }
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 149,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 2,
+            channelisationCode 191
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 3,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 1,
+          closedLoopTimingAdjMode slot1
+        }
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 510
+          }
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst shallNotBeUsed,
+          dpch-FrameOffset 74,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 14,
+            channelisationCode 85
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 4,
+          closedLoopTimingAdjMode slot1
+        }
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 127
+          }
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 1,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 4,
+            channelisationCode 0
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 3,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 2,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 14,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange noCodeChange
+            }
+          },
+          tpc-CombinationIndex 1,
+          closedLoopTimingAdjMode slot2
+        }
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 383
+          }
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 148,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 11,
+            channelisationCode 255
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 3,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 2,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 3,
+          closedLoopTimingAdjMode slot1
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    physicalChannelReconfiguration-v3a0ext {
+      new-DSCH-RNTI 'AAAA'H
+    },
+    laterNonCriticalExtensions {
+      v4b0NonCriticalExtenstions {
+        physicalChannelReconfiguration-v4b0ext {
+          cell-id-PerRL-List {
+            'FFFFFFF'H
+          }
+        },
+        v590NonCriticalExtenstions {
+          physicalChannelReconfiguration-v590ext {
+            dl-TPC-PowerOffsetPerRL-List {
+              {
+                powerOffsetTPC-pdpdch 24
+              },
+              {
+                powerOffsetTPC-pdpdch 12
+              },
+              {
+                powerOffsetTPC-pdpdch 1
+              }
+            }
+          },
+          v690NonCriticalExtensions {
+            physicalChannelReconfiguration-v690ext {
+              delayRestrictionFlag true,
+              primary-plmn-Identity {
+                mcc {
+                  3,
+                  0,
+                  9
+                },
+                mnc {
+                  2,
+                  6
+                }
+              },
+              harq-Preamble-Mode 0,
+              beaconPLEst true,
+              postVerificationPeriod true,
+              dhs-sync -10,
+              timingMaintainedSynchInd false,
+              mbms-PL-ServiceRestrictInfo true
+            },
+            v770NonCriticalExtensions {
+              physicalChannelReconfiguration-v770ext {
+                ueMobilityStateIndicator high-MobilityDetected
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

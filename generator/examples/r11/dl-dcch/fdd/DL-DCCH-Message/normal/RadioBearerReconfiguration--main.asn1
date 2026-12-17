@@ -1,0 +1,23 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message radioBearerReconfiguration : r3 : {
+    radioBearerReconfiguration-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-FACH,
+      rb-InformationReconfigList {
+        {
+          rb-Identity 16
+        }
+      },
+      modeSpecificPhysChInfo fdd : { },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

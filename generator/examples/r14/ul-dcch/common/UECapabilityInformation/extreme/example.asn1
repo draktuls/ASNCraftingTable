@@ -1,0 +1,680 @@
+example UECapabilityInformation ::= {
+  rrc-TransactionIdentifier 1,
+  ue-RadioAccessCapability {
+    pdcp-Capability {
+      losslessSRNS-RelocationSupport FALSE,
+      supportForRfc2507 supported : by8192
+    },
+    rlc-Capability {
+      totalRLC-AM-BufferSize kb10,
+      maximumRLC-WindowSize mws4095,
+      maximumAM-EntityNumber am8
+    },
+    transportChannelCapability {
+      dl-TransChCapability {
+        maxNoBitsReceived b3840,
+        maxConvCodeBitsReceived b1280,
+        turboDecodingSupport supported : b163840,
+        maxSimultaneousTransChs e16,
+        maxSimultaneousCCTrCH-Count 1,
+        maxReceivedTransportBlocks tb4,
+        maxNumberOfTFC tfc32,
+        maxNumberOfTF tf128
+      },
+      ul-TransChCapability {
+        maxNoBitsTransmitted b163840,
+        maxConvCodeBitsTransmitted b163840,
+        turboEncodingSupport supported : b163840,
+        maxSimultaneousTransChs e8,
+        modeSpecificInfo fdd : NULL,
+        maxTransmittedBlocks tb4,
+        maxNumberOfTFC tfc48,
+        maxNumberOfTF tf256
+      }
+    },
+    rf-Capability {
+      fddRF-Capability {
+        ue-PowerClass 4,
+        txRxFrequencySeparation default-TxRx-separation
+      },
+      tddRF-Capability {
+        ue-PowerClass 2,
+        radioFrequencyTDDBandList abc,
+        chipRateCapability mcps3-84
+      }
+    },
+    physicalChannelCapability {
+      fddPhysChCapability {
+        downlinkPhysChCapability {
+          maxNoDPCH-PDSCH-Codes 6,
+          maxNoPhysChBitsReceived b14400,
+          supportForSF-512 FALSE,
+          dummy FALSE,
+          dummy2 supported : {
+            maxNoSCCPCH-RL rl1,
+            simultaneousSCCPCH-DPCH-DPDCH-Reception FALSE
+          }
+        },
+        uplinkPhysChCapability {
+          maxNoDPDCH-BitsTransmitted b2400,
+          dummy TRUE
+        }
+      },
+      tddPhysChCapability {
+        downlinkPhysChCapability {
+          maxTS-PerFrame 7,
+          maxPhysChPerFrame 56,
+          minimumSF sf1,
+          supportOfPDSCH FALSE,
+          maxPhysChPerTS 12
+        },
+        uplinkPhysChCapability {
+          maxTS-PerFrame 1,
+          maxPhysChPerTimeslot ts1,
+          minimumSF sf4,
+          supportOfPUSCH TRUE
+        }
+      }
+    },
+    ue-MultiModeRAT-Capability {
+      multiRAT-CapabilityList {
+        supportOfGSM FALSE,
+        supportOfMulticarrier FALSE
+      },
+      multiModeCapability tdd
+    },
+    securityCapability {
+      cipheringAlgorithmCap '0000'H --  --,
+      integrityProtectionAlgorithmCap 'FFFF'H -- spare15 | spare14 | spare13 | spare12 | spare11 | spare10 | spare9 | spare8 | spare7 | spare6 | spare5 | spare4 | spare3 | uia2 | uia1 | spare0 --
+    },
+    ue-positioning-Capability {
+      standaloneLocMethodsSupported TRUE,
+      ue-BasedOTDOA-Supported FALSE,
+      networkAssistedGPS-Supported bothNetworkAndUE-Based,
+      supportForUE-GPS-TimingOfCellFrames FALSE,
+      supportForIPDL FALSE
+    },
+    measurementCapability {
+      downlinkCompressedMode {
+        fdd-Measurements FALSE,
+        tdd-Measurements FALSE,
+        gsm-Measurements {
+          gsm900 FALSE,
+          dcs1800 FALSE,
+          gsm1900 TRUE
+        },
+        multiCarrierMeasurements FALSE
+      },
+      uplinkCompressedMode {
+        fdd-Measurements FALSE,
+        tdd-Measurements TRUE,
+        gsm-Measurements {
+          gsm900 FALSE,
+          dcs1800 FALSE,
+          gsm1900 TRUE
+        },
+        multiCarrierMeasurements FALSE
+      }
+    }
+  },
+  ue-RATSpecificCapability {
+    gsm : {
+      gsm-Classmark2 'FFFFFFFFFF'H,
+      gsm-Classmark3 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+    },
+    gsm : {
+      gsm-Classmark2 'FFFFFFFFFF'H,
+      gsm-Classmark3 'FFFF'H
+    },
+    gsm : {
+      gsm-Classmark2 'FFFFFFFFFF'H,
+      gsm-Classmark3 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+    }
+  },
+  v370NonCriticalExtensions {
+    ueCapabilityInformation-v370ext {
+      ue-RadioAccessCapability-v370ext {
+        ue-RadioAccessCapabBandFDDList {
+          {
+            radioFrequencyBandFDD extension-indicator,
+            fddRF-Capability {
+              ue-PowerClass class1,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVII,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                },
+                {
+                  radioFrequencyBandFDD bandV,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1800,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                },
+                {
+                  radioFrequencyBandFDD fdd2100,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC TRUE,
+                ul-MeasurementsMC FALSE
+              }
+            }
+          },
+          {
+            radioFrequencyBandFDD bandVI,
+            fddRF-Capability {
+              ue-PowerClass class3,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVII,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                },
+                {
+                  radioFrequencyBandTDD c,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD FALSE
+                },
+                {
+                  radioFrequencyBandTDD a,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD TRUE
+                },
+                {
+                  radioFrequencyBandTDD c,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD FALSE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm850,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm450,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                },
+                {
+                  radioFrequencyBandGSM gsm1900,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm900P,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                },
+                {
+                  radioFrequencyBandGSM gsm480,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm1800,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm480,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC FALSE,
+                ul-MeasurementsMC FALSE
+              }
+            }
+          },
+          {
+            radioFrequencyBandFDD fdd1900,
+            fddRF-Capability {
+              ue-PowerClass class2,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                },
+                {
+                  radioFrequencyBandTDD c,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD FALSE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm850,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm450,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                },
+                {
+                  radioFrequencyBandGSM gsm1900,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC FALSE,
+                ul-MeasurementsMC FALSE
+              }
+            }
+          },
+          {
+            radioFrequencyBandFDD bandVII,
+            fddRF-Capability {
+              ue-PowerClass class1,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVII,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                },
+                {
+                  radioFrequencyBandFDD bandV,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1800,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                },
+                {
+                  radioFrequencyBandFDD fdd2100,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD extension-indicator,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVI,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                },
+                {
+                  radioFrequencyBandTDD c,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD FALSE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm850,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC FALSE,
+                ul-MeasurementsMC TRUE
+              }
+            }
+          },
+          {
+            radioFrequencyBandFDD fdd1900,
+            fddRF-Capability {
+              ue-PowerClass class4,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVII,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD TRUE
+                },
+                {
+                  radioFrequencyBandFDD bandV,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                },
+                {
+                  radioFrequencyBandTDD c,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD FALSE
+                },
+                {
+                  radioFrequencyBandTDD a,
+                  dl-MeasurementsTDD FALSE,
+                  ul-MeasurementsTDD TRUE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm850,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm450,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                },
+                {
+                  radioFrequencyBandGSM gsm1900,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm900P,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                },
+                {
+                  radioFrequencyBandGSM gsm480,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm1800,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC FALSE,
+                ul-MeasurementsMC FALSE
+              }
+            }
+          },
+          {
+            radioFrequencyBandFDD bandV,
+            fddRF-Capability {
+              ue-PowerClass class2,
+              txRxFrequencySeparation default-TxRx-separation
+            },
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  radioFrequencyBandFDD fdd1900,
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD FALSE
+                },
+                {
+                  radioFrequencyBandFDD bandVII,
+                  dl-MeasurementsFDD FALSE,
+                  ul-MeasurementsFDD FALSE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD b,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900E,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                },
+                {
+                  radioFrequencyBandGSM gsm850,
+                  dl-MeasurementsGSM FALSE,
+                  ul-MeasurementsGSM FALSE
+                }
+              },
+              compressedModeMeasCapabMC {
+                dl-MeasurementsMC FALSE,
+                ul-MeasurementsMC TRUE
+              }
+            }
+          }
+        }
+      }
+    },
+    v380NonCriticalExtensions {
+      ueCapabilityInformation-v380ext {
+        ue-RadioAccessCapability-v380ext {
+          ue-PositioningCapabilityExt-v380 {
+            rx-tx-TimeDifferenceType2Capable FALSE
+          }
+        },
+        dl-PhysChCapabilityFDD-v380ext { }
+      },
+      v3a0NonCriticalExtensions {
+        ueCapabilityInformation-v3a0ext {
+          ue-RadioAccessCapability-v3a0ext {
+            ue-PositioningCapabilityExt-v3a0 {
+              validity-CellPCH-UraPCH true
+            }
+          }
+        },
+        laterNonCriticalExtensions {
+          v4b0NonCriticalExtensions {
+            ueCapabilityInformation-v4b0ext {
+              ue-RadioAccessCapability-v4b0ext {
+                pdcp-Capability-r4-ext {
+                  supportForRfc3095 supported : {
+                    maxROHC-ContextSessions s4,
+                    reverseCompressionDepth 32767
+                  }
+                },
+                tdd-CapabilityExt {
+                  rf-Capability {
+                    tddRF-Capability {
+                      ue-PowerClass 1,
+                      radioFrequencyBandTDDList c,
+                      chipRateCapability mcps3-84
+                    }
+                  },
+                  physicalChannelCapability-LCR {
+                    tdd128-PhysChCapability {
+                      downlinkPhysChCapability {
+                        maxTS-PerSubFrame 5,
+                        maxPhysChPerFrame 1,
+                        minimumSF sf1,
+                        supportOfPDSCH FALSE,
+                        maxPhysChPerTS 1,
+                        supportOf8PSK FALSE
+                      },
+                      uplinkPhysChCapability {
+                        maxTS-PerSubFrame 5,
+                        maxPhysChPerTimeslot ts1,
+                        minimumSF sf4,
+                        supportOfPUSCH FALSE,
+                        supportOf8PSK TRUE
+                      }
+                    }
+                  },
+                  measurementCapability-r4-ext {
+                    downlinkCompressedMode-LCR {
+                      tdd128-Measurements FALSE
+                    },
+                    uplinkCompressedMode-LCR {
+                      tdd128-Measurements FALSE
+                    }
+                  }
+                },
+                accessStratumReleaseIndicator rel-11
+              }
+            },
+            v590NonCriticalExtensions {
+              ueCapabilityInformation-v590ext {
+                ue-RadioAccessCapability-v3g0ext {
+                  ue-PositioningCapabilityExt-v3g0 {
+                    sfn-sfnType2Capability true
+                  }
+                },
+                ue-RadioAccessCapability-v590ext {
+                  dl-CapabilityWithSimultaneousHS-DSCHConfig kbps128,
+                  pdcp-Capability-r5-ext {
+                    supportForRfc3095ContextRelocation FALSE,
+                    maxHcContextSpace by65536
+                  },
+                  rlc-Capability-r5-ext {
+                    totalRLC-AM-BufferSize kb400
+                  },
+                  physicalChannelCapability {
+                    fdd-hspdsch supported : {
+                      hsdsch-physical-layer-category 48,
+                      dummy FALSE,
+                      dummy2 FALSE
+                    },
+                    tdd384-hspdsch supported : 22,
+                    tdd128-hspdsch supported : 2
+                  },
+                  multiModeRAT-Capability-v590ext {
+                    supportOfUTRAN-ToGERAN-NACC FALSE
+                  }
+                },
+                ue-RATSpecificCapability-v590ext {
+                  geranIu-RadioAccessCapability '0'B
+                }
+              },
+              v5c0NonCriticalExtensions {
+                ueCapabilityInformation-v5c0ext {
+                  ue-RadioAccessCapability-v5c0ext {
+                    pdcp-Capability-r5-ext2 {
+                      losslessDLRLC-PDUSizeChange true
+                    }
+                  }
+                },
+                v690NonCriticalExtensions {
+                  ueCapabilityInformation-v690ext {
+                    ueCapabilityContainer '00'H
+                  },
+                  nonCriticalExtensions { }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

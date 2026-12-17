@@ -1,0 +1,5 @@
+-- Report the applied timing advance after a synchronous 3.84 Mcps TDD handover.
+message PDU-definitions.RadioBearerReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 1,
+  ul-TimingAdvance 12
+}

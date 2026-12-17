@@ -1,0 +1,13 @@
+example UECapabilityInformationConfirm ::= r3 : {
+  ueCapabilityInformationConfirm-r3 {
+    rrc-TransactionIdentifier 1
+  },
+  laterNonCriticalExtensions {
+    v770NonCriticalExtensions {
+      ueCapabilityInformationConfirm-v770ext {
+        acceptanceOfChangeOfCapability acceptedWithReconfigurationToFollow
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

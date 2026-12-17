@@ -1,0 +1,522 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= begin : {
+  otid '214365'H -- !Ce --,
+  components {
+    basicROS : invoke : {
+      invokeId present : 1,
+      opcode local : 7,
+      argument InsertSubscriberDataArg: {
+        imsi '00010100000000F1'H,
+        msisdn '912120550501F0'H,
+        category '11'H,
+        subscriberStatus serviceGranted,
+        bearerServiceList {
+          '11'H
+        },
+        teleserviceList {
+          '11'H
+        },
+        provisionedSS {
+          forwardingInfo : {
+            ss-Code '11'H,
+            forwardingFeatureList {
+              {
+                basicService ext-BearerService : '11'H,
+                ss-Status '11'H,
+                forwardedToNumber '912120550501F0'H,
+                forwardedToSubaddress '11'H,
+                forwardingOptions '11'H,
+                noReplyConditionTime 1,
+                longForwardedToNumber '11'H
+              }
+            }
+          }
+        },
+        odb-Data {
+          odb-GeneralData '000000000000000'B --  --,
+          odb-HPLMN-Data '0'H --  --
+        },
+        roamingRestrictionDueToUnsupportedFeature NULL,
+        regionalSubscriptionData {
+          '1111'H
+        },
+        vbsSubscriptionData {
+          {
+            groupid '111111'H,
+            broadcastInitEntitlement NULL,
+            longGroupId '11111111'H
+          }
+        },
+        vgcsSubscriptionData {
+          {
+            groupId '111111'H,
+            additionalSubscriptions '000'B --  --,
+            additionalInfo '0'B,
+            longGroupId '11111111'H
+          }
+        },
+        vlrCamelSubscriptionInfo {
+          o-CSI {
+            o-BcsmCamelTDPDataList {
+              {
+                o-BcsmTriggerDetectionPoint collectedInfo,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultCallHandling continueCall
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csiActive NULL
+          },
+          ss-CSI {
+            ss-CamelData {
+              ss-EventList {
+                '11'H
+              },
+              gsmSCF-Address '912120550501F0'H
+            },
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          o-BcsmCamelTDP-CriteriaList {
+            {
+              o-BcsmTriggerDetectionPoint collectedInfo,
+              destinationNumberCriteria {
+                matchType inhibiting,
+                destinationNumberList {
+                  '912120550501F0'H
+                },
+                destinationNumberLengthList {
+                  1
+                }
+              },
+              basicServiceCriteria {
+                ext-BearerService : '11'H
+              },
+              callTypeCriteria forwarded,
+              o-CauseValueCriteria {
+                '11'H
+              }
+            }
+          },
+          tif-CSI NULL,
+          m-CSI {
+            mobilityTriggers {
+              '11'H
+            },
+            serviceKey 0,
+            gsmSCF-Address '912120550501F0'H,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mo-sms-CSI {
+            sms-CAMEL-TDP-DataList {
+              {
+                sms-TriggerDetectionPoint sms-CollectedInfo,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultSMS-Handling continueTransaction
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          vt-CSI {
+            t-BcsmCamelTDPDataList {
+              {
+                t-BcsmTriggerDetectionPoint termAttemptAuthorized,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultCallHandling continueCall
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          t-BCSM-CAMEL-TDP-CriteriaList {
+            {
+              t-BCSM-TriggerDetectionPoint termAttemptAuthorized,
+              basicServiceCriteria {
+                ext-BearerService : '11'H
+              },
+              t-CauseValueCriteria {
+                '11'H
+              }
+            }
+          },
+          d-CSI {
+            dp-AnalysedInfoCriteriaList {
+              {
+                dialledNumber '912120550501F0'H,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultCallHandling continueCall
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mt-sms-CSI {
+            sms-CAMEL-TDP-DataList {
+              {
+                sms-TriggerDetectionPoint sms-CollectedInfo,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultSMS-Handling continueTransaction
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mt-smsCAMELTDP-CriteriaList {
+            {
+              sms-TriggerDetectionPoint sms-CollectedInfo,
+              tpdu-TypeCriterion {
+                sms-DELIVER
+              }
+            }
+          }
+        },
+        naea-PreferredCI {
+          naea-PreferredCIC '111111'H
+        },
+        gprsSubscriptionData {
+          completeDataListIncluded NULL,
+          gprsDataList {
+            {
+              pdp-ContextId 1,
+              pdp-Type '1111'H,
+              pdp-Address '11'H,
+              qos-Subscribed '111111'H,
+              vplmnAddressAllowed NULL,
+              apn '1111'H,
+              ext-QoS-Subscribed '11'H,
+              pdp-ChargingCharacteristics '1111'H,
+              ext2-QoS-Subscribed '11'H,
+              ext3-QoS-Subscribed '11'H,
+              ext4-QoS-Subscribed '11'H,
+              apn-oi-Replacement '111111111111111111'H,
+              ext-pdp-Type '1111'H,
+              ext-pdp-Address '11'H,
+              ambr {
+                max-RequestedBandwidth-UL 0,
+                max-RequestedBandwidth-DL 0,
+                extended-Max-RequestedBandwidth-UL 0,
+                extended-Max-RequestedBandwidth-DL 0
+              },
+              sipto-Permission siptoAboveRanAllowed,
+              lipa-Permission lipaProhibited,
+              restoration-Priority '11'H,
+              sipto-local-network-Permission siptoAtLocalNetworkAllowed,
+              nIDD-Mechanism sGi-based-data-delivery,
+              sCEF-ID '111111111111111111'H
+            }
+          },
+          apn-oi-Replacement '111111111111111111'H
+        },
+        roamingRestrictedInSgsnDueToUnsupportedFeature NULL,
+        networkAccessMode packetAndCircuit,
+        lsaInformation {
+          completeDataListIncluded NULL,
+          lsaOnlyAccessIndicator accessOutsideLSAsAllowed,
+          lsaDataList {
+            {
+              lsaIdentity '111111'H,
+              lsaAttributes '11'H,
+              lsaActiveModeIndicator NULL
+            }
+          }
+        },
+        lmu-Indicator NULL,
+        lcsInformation {
+          gmlc-List {
+            '912120550501F0'H
+          },
+          lcs-PrivacyExceptionList {
+            {
+              ss-Code '11'H,
+              ss-Status '11'H,
+              notificationToMSUser notifyLocationAllowed,
+              externalClientList {
+                {
+                  clientIdentity {
+                    externalAddress '912120550501F0'H
+                  },
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              },
+              plmnClientList {
+                broadcastService
+              },
+              ext-externalClientList {
+                {
+                  clientIdentity {
+                    externalAddress '912120550501F0'H
+                  },
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              },
+              serviceTypeList {
+                {
+                  serviceTypeIdentity 0,
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              }
+            }
+          },
+          molr-List {
+            {
+              ss-Code '11'H,
+              ss-Status '11'H
+            }
+          },
+          add-lcs-PrivacyExceptionList {
+            {
+              ss-Code '11'H,
+              ss-Status '11'H,
+              notificationToMSUser notifyLocationAllowed,
+              externalClientList {
+                {
+                  clientIdentity {
+                    externalAddress '912120550501F0'H
+                  },
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              },
+              plmnClientList {
+                broadcastService
+              },
+              ext-externalClientList {
+                {
+                  clientIdentity {
+                    externalAddress '912120550501F0'H
+                  },
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              },
+              serviceTypeList {
+                {
+                  serviceTypeIdentity 0,
+                  gmlc-Restriction gmlc-List,
+                  notificationToMSUser notifyLocationAllowed
+                }
+              }
+            }
+          }
+        },
+        istAlertTimer 15,
+        superChargerSupportedInHLR '11'H,
+        mc-SS-Info {
+          ss-Code '11'H,
+          ss-Status '11'H,
+          nbrSB 2,
+          nbrUser 1
+        },
+        cs-AllocationRetentionPriority '11'H,
+        sgsn-CAMEL-SubscriptionInfo {
+          gprs-CSI {
+            gprs-CamelTDPDataList {
+              {
+                gprs-TriggerDetectionPoint attach,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultSessionHandling continueTransaction
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mo-sms-CSI {
+            sms-CAMEL-TDP-DataList {
+              {
+                sms-TriggerDetectionPoint sms-CollectedInfo,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultSMS-Handling continueTransaction
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mt-sms-CSI {
+            sms-CAMEL-TDP-DataList {
+              {
+                sms-TriggerDetectionPoint sms-CollectedInfo,
+                serviceKey 0,
+                gsmSCF-Address '912120550501F0'H,
+                defaultSMS-Handling continueTransaction
+              }
+            },
+            camelCapabilityHandling 1,
+            notificationToCSE NULL,
+            csi-Active NULL
+          },
+          mt-smsCAMELTDP-CriteriaList {
+            {
+              sms-TriggerDetectionPoint sms-CollectedInfo,
+              tpdu-TypeCriterion {
+                sms-DELIVER
+              }
+            }
+          },
+          mg-csi {
+            mobilityTriggers {
+              '11'H
+            },
+            serviceKey 0,
+            gsmSCF-Address '912120550501F0'H,
+            notificationToCSE NULL,
+            csi-Active NULL
+          }
+        },
+        chargingCharacteristics '1111'H,
+        accessRestrictionData '00'B --  --,
+        ics-Indicator FALSE,
+        eps-SubscriptionData {
+          apn-oi-Replacement '111111111111111111'H,
+          rfsp-id 1,
+          ambr {
+            max-RequestedBandwidth-UL 0,
+            max-RequestedBandwidth-DL 0,
+            extended-Max-RequestedBandwidth-UL 0,
+            extended-Max-RequestedBandwidth-DL 0
+          },
+          apn-ConfigurationProfile {
+            defaultContext 1,
+            completeDataListIncluded NULL,
+            epsDataList {
+              {
+                contextId 1,
+                pdn-Type '11'H,
+                servedPartyIP-IPv4-Address '11'H,
+                apn '1111'H,
+                eps-qos-Subscribed {
+                  qos-Class-Identifier 1,
+                  allocation-Retention-Priority {
+                    priority-level 0,
+                    pre-emption-capability FALSE,
+                    pre-emption-vulnerability FALSE
+                  }
+                },
+                pdn-gw-Identity {
+                  pdn-gw-ipv4-Address '11'H,
+                  pdn-gw-ipv6-Address '11'H,
+                  pdn-gw-name '111111111111111111'H
+                },
+                pdn-gw-AllocationType static,
+                vplmnAddressAllowed NULL,
+                chargingCharacteristics '1111'H,
+                ambr {
+                  max-RequestedBandwidth-UL 0,
+                  max-RequestedBandwidth-DL 0,
+                  extended-Max-RequestedBandwidth-UL 0,
+                  extended-Max-RequestedBandwidth-DL 0
+                },
+                specificAPNInfoList {
+                  {
+                    apn '1111'H,
+                    pdn-gw-Identity {
+                      pdn-gw-ipv4-Address '11'H,
+                      pdn-gw-ipv6-Address '11'H,
+                      pdn-gw-name '111111111111111111'H
+                    }
+                  }
+                },
+                servedPartyIP-IPv6-Address '11'H,
+                apn-oi-Replacement '111111111111111111'H,
+                sipto-Permission siptoAboveRanAllowed,
+                lipa-Permission lipaProhibited,
+                restoration-Priority '11'H,
+                sipto-local-network-Permission siptoAtLocalNetworkAllowed,
+                wlan-offloadability {
+                  wlan-offloadability-EUTRAN notAllowed,
+                  wlan-offloadability-UTRAN notAllowed
+                },
+                non-IP-PDN-Type-Indicator NULL,
+                nIDD-Mechanism sGi-based-data-delivery,
+                sCEF-ID '111111111111111111'H,
+                pdn-ConnectionContinuity maintainPDN-Connection
+              }
+            },
+            additionalDefaultContext 1
+          },
+          stn-sr '912120550501F0'H,
+          mps-CSPriority NULL,
+          mps-EPSPriority NULL,
+          subscribed-vsrvcc NULL
+        },
+        csg-SubscriptionDataList {
+          {
+            csg-Id '000000000000000000000000000'B,
+            expirationDate '11111111'H,
+            lipa-AllowedAPNList {
+              '1111'H
+            },
+            plmn-Id '111111'H
+          }
+        },
+        ue-ReachabilityRequestIndicator NULL,
+        sgsn-Number '912120550501F0'H,
+        mme-Name '111111111111111111'H,
+        subscribedPeriodicRAUTAUtimer 0,
+        vplmnLIPAAllowed NULL,
+        mdtUserConsent FALSE,
+        subscribedPeriodicLAUtimer 0,
+        vplmn-Csg-SubscriptionDataList {
+          {
+            csg-Id '000000000000000000000000000'B,
+            expirationDate '11111111'H,
+            lipa-AllowedAPNList {
+              '1111'H
+            },
+            plmn-Id '111111'H
+          }
+        },
+        additionalMSISDN '912120550501F0'H,
+        psAndSMS-OnlyServiceProvision NULL,
+        smsInSGSNAllowed NULL,
+        cs-to-ps-SRVCC-Allowed-Indicator NULL,
+        pcscf-Restoration-Request NULL,
+        adjacentAccessRestrictionDataList {
+          {
+            plmnId '111111'H,
+            accessRestrictionData '00'B --  --,
+            ext-AccessRestrictionData '0'B --  --
+          }
+        },
+        imsi-Group-Id-List {
+          {
+            group-Service-Id 0,
+            plmnId '111111'H,
+            local-Group-ID '11'H
+          }
+        },
+        ueUsageType '11111111'H,
+        userPlaneIntegrityProtectionIndicator NULL,
+        dl-Buffering-Suggested-Packet-Count -1,
+        reset-Id-List {
+          '11'H
+        },
+        eDRX-Cycle-Length-List {
+          {
+            rat-Type utran,
+            eDRX-Cycle-Length-Value '11'H
+          }
+        },
+        ext-AccessRestrictionData '0'B --  --,
+        iab-Operation-Allowed-Indicator NULL
+      }
+    }
+  }
+}

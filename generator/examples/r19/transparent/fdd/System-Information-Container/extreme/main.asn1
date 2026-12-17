@@ -1,0 +1,24 @@
+-- Synthetic offline broadcast snapshot; all present OCTET STRING fields contain valid normal-profile UPER MIB/SIB values.
+example System-Information-Container ::= {
+  mib '10004027000100A08402C4100E18403C8E30120028405AA6300200B18C018000'H,
+  sysInfoTypeSB1 '9CC405D4101A58407D8102268408DC102678409E0102A48080DA1205C9481F26207E9C821200'H,
+  sysInfoTypeSB2 '9E4102BA840BEC01940C840AE0040DF0103AD040EE600410F21046B1410474441291904B4841393104F4E41490844101E030414C00'H,
+  sysInfoType1 '00000002'H,
+  sysInfoType3 '000000000185800641E0'H,
+  sysInfoType5 '0A583AFFFF43FFFC1001208ABFD820080210FF000003F4648E300A020381084080600886600241117FB0A00241117FB10080'H,
+  sysInfoType7 '050180'H,
+  sysInfoType11 '0000'H,
+  sysInfoType11bis '00'H,
+  sysInfoType12 '0000'H,
+  vb50NonCriticalExtensions {
+    system-Information-Container-vb50ext {
+      sysInfoType22 '0000'H
+    },
+    vc50NonCriticalExtensions {
+      system-Information-Container-vc50ext {
+        sysInfoType11ter '00'H
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

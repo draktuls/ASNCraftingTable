@@ -1,0 +1,98 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 5,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellSetupRequestTDD: {
+    protocolIEs {
+      {
+        id 124,
+        criticality reject,
+        value Local-Cell-ID: 1
+      },
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 100
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 1
+      },
+      {
+        id 280,
+        criticality reject,
+        value UARFCN: 10075
+      },
+      {
+        id 23,
+        criticality reject,
+        value CellParameterID: 1
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 100
+      },
+      {
+        id 279,
+        criticality reject,
+        value TransmissionDiversityApplied: FALSE
+      },
+      {
+        id 274,
+        criticality reject,
+        value SyncCase: 1
+      },
+      {
+        id 394,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-SetupRqst: {
+          n-INSYNC-IND 128,
+          n-OUTSYNC-IND 128,
+          t-RLFAILURE 0
+        }
+      },
+      {
+        id 359,
+        criticality reject,
+        value ConstantValue: 0
+      },
+      {
+        id 384,
+        criticality reject,
+        value ConstantValue: 0
+      },
+      {
+        id 381,
+        criticality reject,
+        value ConstantValue: 0
+      },
+      {
+        id 287,
+        criticality reject,
+        value TimingAdvanceApplied: yes
+      },
+      {
+        id 184,
+        criticality reject,
+        value SCH-Information-Cell-SetupRqstTDD: {
+          commonPhysicalChannelID 0,
+          syncCaseIndicator {
+            id 275,
+            criticality reject,
+            value SyncCaseIndicatorItem-Cell-SetupRqstTDD-PSCH: case1 : {
+              timeSlot 0
+            }
+          },
+          sCH-Power 0,
+          tSTD-Indicator active
+        }
+      }
+    }
+  }
+}

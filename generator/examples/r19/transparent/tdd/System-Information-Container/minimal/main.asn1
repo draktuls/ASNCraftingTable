@@ -1,0 +1,8 @@
+-- Synthetic offline broadcast snapshot; embedded OCTET STRING values are encoded MIB/SIB payloads for this duplex profile.
+example System-Information-Container ::= {
+  mib '00000000000000'H,
+  sysInfoType1 '00000000'H,
+  sysInfoType3 '00000000200000000C'H,
+  sysInfoType5 '008000000080002020000000'H,
+  sysInfoType7 '1000'H
+}

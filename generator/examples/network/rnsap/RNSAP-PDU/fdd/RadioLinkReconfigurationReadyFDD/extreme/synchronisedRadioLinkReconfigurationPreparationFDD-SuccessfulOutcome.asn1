@@ -1,0 +1,118 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationReadyFDD: {
+    protocolIEs {
+      {
+        id 135,
+        criticality ignore,
+        value RL-InformationResponseList-RL-ReconfReadyFDD: {
+          {
+            id 131,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-ReconfReadyFDD: {
+              rL-ID 15,
+              max-UL-SIR -19,
+              min-UL-SIR 109,
+              maximumDLTxPower -184,
+              minimumDLTxPower -225,
+              not-Used-secondary-CCPCH-Info NULL,
+              dl-CodeInformationList {
+                id 54,
+                criticality ignore,
+                value FDD-DL-CodeInformation: {
+                  {
+                    dl-ScramblingCode 1,
+                    fDD-DL-ChannelisationCodeNumber 383,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information code-change
+                  },
+                  {
+                    dl-ScramblingCode 14,
+                    fDD-DL-ChannelisationCodeNumber 170,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information nocode-change
+                  }
+                }
+              },
+              dCHInformationResponse {
+                id 43,
+                criticality ignore,
+                value DCH-InformationResponse: {
+                  {
+                    dCH-ID 1,
+                    bindingID 'FFFFFFFF'H,
+                    transportLayerAddress '00'H
+                  },
+                  {
+                    dCH-ID 254,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress 'FFFFFF'H
+                  },
+                  {
+                    dCH-ID 63,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '00000000000'B
+                  },
+                  {
+                    dCH-ID 191,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress '0'B
+                  },
+                  {
+                    dCH-ID 85,
+                    bindingID 'FF'H,
+                    transportLayerAddress 'AAAAAAAA'H
+                  },
+                  {
+                    dCH-ID 0,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress 'FFFF'H
+                  }
+                }
+              },
+              not-Used-dSCHsToBeAddedOrModified NULL
+            }
+          }
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 255,
+            ddMode tdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 95,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 32767,
+              repetitionNumber 1
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 254
+            },
+            {
+              iECriticality notify,
+              iE-ID 65534,
+              repetitionNumber 63
+            },
+            {
+              iECriticality ignore,
+              iE-ID 16383,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

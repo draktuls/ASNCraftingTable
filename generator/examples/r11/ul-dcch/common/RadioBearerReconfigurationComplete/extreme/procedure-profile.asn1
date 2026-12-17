@@ -1,0 +1,23 @@
+-- Report extended timing advance and a PS-domain START after a TDD handover with an AM RLC PDU size change.
+message PDU-definitions.RadioBearerReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 2,
+  ul-CounterSynchronisationInfo {
+    startList {
+      {
+        cn-DomainIdentity ps-domain,
+        start-Value '01234'H
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v770NonCriticalExtensions {
+      radioBearerReconfigurationComplete-v770ext {
+        ext-UL-TimingAdvance {
+          modeSpecificInfo tdd384 : {
+            ex-ul-TimingAdvance 80
+          }
+        }
+      }
+    }
+  }
+}

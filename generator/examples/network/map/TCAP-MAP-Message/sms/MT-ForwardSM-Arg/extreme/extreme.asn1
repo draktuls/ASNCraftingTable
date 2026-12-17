@@ -1,0 +1,29 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= begin : {
+  otid '214365'H -- !Ce --,
+  components {
+    basicROS : invoke : {
+      invokeId present : 1,
+      opcode local : 44,
+      argument MT-ForwardSM-Arg: {
+        sm-RP-DA imsi : '00010100000000F1'H,
+        sm-RP-OA msisdn : '912120550501F0'H,
+        sm-RP-UI '11'H,
+        moreMessagesToSend NULL,
+        smDeliveryTimer 30,
+        smDeliveryStartTime '11111111'H,
+        smsOverIP-OnlyIndicator NULL,
+        correlationID {
+          hlr-id '111111'H,
+          sip-uri-A '11'H,
+          sip-uri-B '11'H
+        },
+        maximumRetransmissionTime '11111111'H,
+        smsGmscAddress '912120550501F0'H,
+        smsGmscDiameterAddress {
+          diameter-Name '111111111111111111'H,
+          diameter-Realm '111111111111111111'H
+        }
+      }
+    }
+  }
+}

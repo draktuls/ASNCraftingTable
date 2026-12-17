@@ -1,0 +1,16 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message initialDirectTransfer : {
+    cn-DomainIdentity cs-domain,
+    intraDomainNasNodeSelector {
+      version release99 : {
+        cn-Type gsm-Map-IDNNS : {
+          routingbasis localPTMSI : {
+            routingparameter '0000000000'B
+          },
+          dummy FALSE
+        }
+      }
+    },
+    nas-Message '00'H
+  }
+}

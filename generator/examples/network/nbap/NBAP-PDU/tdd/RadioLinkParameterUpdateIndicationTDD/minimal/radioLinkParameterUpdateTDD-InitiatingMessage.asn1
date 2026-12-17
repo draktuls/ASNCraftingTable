@@ -1,0 +1,18 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 52,
+    ddMode tdd
+  },
+  criticality ignore,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkParameterUpdateIndicationTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      }
+    }
+  }
+}

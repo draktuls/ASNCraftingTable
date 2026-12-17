@@ -1,0 +1,16 @@
+-- Synthetic offline normal example; selected schema choices: r3, gsm
+example CellChangeOrderFromUTRAN ::= r3 : {
+  cellChangeOrderFromUTRAN-IEs {
+    rrc-TransactionIdentifier 0,
+    interRAT-TargetCellDescription {
+      technologySpecificInfo gsm : {
+        bsic {
+          ncc 0,
+          bcc 0
+        },
+        frequency-band dcs1800BandUsed,
+        bcch-ARFCN 0
+      }
+    }
+  }
+}

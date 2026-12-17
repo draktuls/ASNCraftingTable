@@ -1,0 +1,18 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= unsuccessfulOutcome : {
+  procedureCode 2,
+  criticality reject,
+  value RelocationPreparationFailure: {
+    protocolIEs {
+      {
+        id 4,
+        criticality ignore,
+        value Cause: radioNetwork : 1 -- rab-pre-empted --
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CriticalityDiagnostics: { }
+      }
+    }
+  }
+}

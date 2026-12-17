@@ -1,0 +1,31 @@
+-- Refresh the security keys for an established CS connection with a transparent-mode bearer.
+message PDU-definitions.SecurityModeCommand ::= r3 : {
+  securityModeCommand-r3 {
+    rrc-TransactionIdentifier 1,
+    securityCapability {
+      cipheringAlgorithmCap '0003'H,
+      integrityProtectionAlgorithmCap '0002'H
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea1,
+      activationTimeForDPCH 64,
+      rb-DL-CiphActivationTimeInfo {
+        { rb-Identity 1, rlc-SequenceNumber 12 },
+        { rb-Identity 2, rlc-SequenceNumber 16 },
+        { rb-Identity 3, rlc-SequenceNumber 12 },
+        { rb-Identity 4, rlc-SequenceNumber 12 }
+      }
+    },
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand modify : {
+        dl-IntegrityProtActivationInfo {
+          rrc-MessageSequenceNumberList { 2, 3, 4, 5 }
+        }
+      }
+    },
+    cn-DomainIdentity cs-domain,
+    ue-SystemSpecificSecurityCap {
+      gsm : { gsmSecurityCapability '0000101'B }
+    }
+  }
+}

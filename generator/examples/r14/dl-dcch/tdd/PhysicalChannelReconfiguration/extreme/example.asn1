@@ -1,0 +1,3552 @@
+example PhysicalChannelReconfiguration ::= r3 : {
+  physicalChannelReconfiguration-r3 {
+    rrc-TransactionIdentifier 1,
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber 'FFFFFFFF'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea0,
+      activationTimeForDPCH 254,
+      rb-DL-CiphActivationTimeInfo {
+        {
+          rb-Identity 2,
+          rlc-SequenceNumber 4094
+        },
+        {
+          rb-Identity 31,
+          rlc-SequenceNumber 1023
+        }
+      }
+    },
+    activationTime 255,
+    new-U-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI '00000'H
+    },
+    new-C-RNTI '0000'H,
+    rrc-StateIndicator cell-FACH,
+    utran-DRX-CycleLengthCoeff 4,
+    cn-InformationInfo {
+      plmn-Identity {
+        mcc {
+          2,
+          6,
+          3
+        },
+        mnc {
+          6,
+          3
+        }
+      },
+      cn-CommonGSM-MAP-NAS-SysInfo 'FFFF'H,
+      cn-DomainInformationList {
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FFFFFFFFFFFFFFFF'H
+        }
+      }
+    },
+    ura-Identity 'AAAA'H,
+    dl-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 2,
+          pdcp-SN-Info 65534
+        },
+        {
+          rb-Identity 31,
+          pdcp-SN-Info 16383
+        },
+        {
+          rb-Identity 8,
+          pdcp-SN-Info 49151
+        }
+      }
+    },
+    frequencyInfo {
+      modeSpecificInfo tdd : {
+        uarfcn-Nt 0
+      }
+    },
+    maxAllowedUL-TX-Power -9,
+    ul-ChannelRequirement ul-DPCH-Info : {
+      ul-DPCH-PowerControlInfo tdd : {
+        ul-TargetSIR 46,
+        ul-OL-PC-Signalling individuallySignalled : {
+          individualTS-InterferenceList {
+            {
+              timeslot 13,
+              ul-TimeslotInterference -91
+            },
+            {
+              timeslot 3,
+              ul-TimeslotInterference -110
+            },
+            {
+              timeslot 10,
+              ul-TimeslotInterference -52
+            },
+            {
+              timeslot 4,
+              ul-TimeslotInterference -81
+            },
+            {
+              timeslot 0,
+              ul-TimeslotInterference -109
+            },
+            {
+              timeslot 14,
+              ul-TimeslotInterference -53
+            },
+            {
+              timeslot 7,
+              ul-TimeslotInterference -96
+            }
+          },
+          dpch-ConstantValue 10,
+          primaryCCPCH-TX-Power 15
+        }
+      },
+      modeSpecificInfo tdd : {
+        ul-TimingAdvance enabled : {
+          ul-TimingAdvance 31,
+          activationTime 63
+        },
+        ul-CCTrCHList {
+          {
+            tfcs-ID 4,
+            ul-TargetSIR 62,
+            timeInfo {
+              activationTime 191,
+              durationTimeInfo 2048
+            },
+            commonTimeslotInfo {
+              secondInterleavingMode frameRelated,
+              tfci-Coding tfci-bits-16,
+              puncturingLimit pl1,
+              repetitionPeriodAndLength repetitionPeriod2 : 1
+            },
+            ul-CCTrCH-TimeslotsCodes {
+              dynamicSFusage FALSE,
+              firstIndividualTimeslotInfo {
+                timeslotNumber 3,
+                tfci-Existence TRUE,
+                midambleShiftAndBurstType {
+                  burstType type1 : {
+                    midambleConfigurationBurstType1and3 ms4,
+                    midambleAllocationMode ueSpecificMidamble : {
+                      midambleShift 1
+                    }
+                  }
+                }
+              },
+              ul-TS-ChannelisationCodeList {
+                cc2-1
+              },
+              moreTimeslots additionalTimeslots : consecutive : {
+                numAdditionalTimeslots 10
+              }
+            }
+          }
+        },
+        ul-CCTrCHListToRemove {
+          1,
+          8,
+          4
+        }
+      }
+    },
+    modeSpecificInfo tdd : NULL,
+    dl-CommonInformation {
+      dl-DPCH-InfoCommon {
+        cfnHandling initialise : { },
+        modeSpecificInfo tdd : {
+          dl-DPCH-PowerControlInfo {
+            modeSpecificInfo tdd : {
+              tpc-StepSizeTDD 1
+            }
+          }
+        }
+      },
+      modeSpecificInfo tdd : {
+        defaultDPCH-OffsetValue 2
+      }
+    },
+    dl-InformationPerRL-List {
+      {
+        modeSpecificInfo tdd : tdd : {
+          syncCase syncCase1 : {
+            timeslot 0
+          },
+          cellParametersID 95,
+          sctd-Indicator FALSE
+        },
+        dl-DPCH-InfoPerRL tdd : {
+          dl-CCTrChListToEstablish {
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 63,
+                durationTimeInfo 4096
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl1,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 0,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 3
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-12,
+                    lastChannelisationCode cc16-12
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 3,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms16,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 1
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-1,
+                          lastChannelisationCode cc16-6
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList { }
+            },
+            {
+              tfcs-ID 7,
+              timeInfo {
+                activationTime 191,
+                durationTimeInfo 2048
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-32,
+                puncturingLimit pl0-68,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 14,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 11
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-6,
+                    lastChannelisationCode cc16-6
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 8,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 85,
+                durationTimeInfo 2
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-44,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 7,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms16,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 5
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-1,
+                    lastChannelisationCode cc16-1
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 6,
+              timeInfo {
+                activationTime 0,
+                durationTimeInfo 4095
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-96,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 1,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 0
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-16,
+                    lastChannelisationCode cc16-16
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 3,
+              timeInfo {
+                activationTime 255,
+                durationTimeInfo 1024
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-16,
+                puncturingLimit pl0-52,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 13,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 15
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-8,
+                    lastChannelisationCode cc16-8
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                }
+              }
+            },
+            {
+              timeInfo {
+                activationTime 127,
+                durationTimeInfo 3072
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl0-84,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 3,
+                  tfci-Existence TRUE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 7
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-2,
+                    lastChannelisationCode cc16-2
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 8,
+              timeInfo {
+                activationTime 1,
+                durationTimeInfo 1366
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-16,
+                puncturingLimit pl0-60,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 10,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 1
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-15,
+                    lastChannelisationCode cc16-15
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 4,
+              timeInfo {
+                activationTime 254,
+                durationTimeInfo 1
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-40,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 4,
+                  tfci-Existence TRUE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 14
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-4,
+                    lastChannelisationCode cc16-4
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            }
+          },
+          dl-CCTrChListToRemove {
+            4,
+            2
+          }
+        }
+      },
+      {
+        modeSpecificInfo tdd : tdd : {
+          syncCase syncCase1 : {
+            timeslot 14
+          },
+          cellParametersID 42,
+          sctd-Indicator FALSE
+        },
+        dl-DPCH-InfoPerRL tdd : {
+          dl-CCTrChListToEstablish {
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 63,
+                durationTimeInfo 4096
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl1,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 0,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 3
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-12,
+                    lastChannelisationCode cc16-12
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 3,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms16,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 1
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-1,
+                          lastChannelisationCode cc16-6
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList { }
+            },
+            {
+              tfcs-ID 7,
+              timeInfo {
+                activationTime 191,
+                durationTimeInfo 2048
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-32,
+                puncturingLimit pl0-68,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 14,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 11
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-6,
+                    lastChannelisationCode cc16-6
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 8,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 85,
+                durationTimeInfo 2
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-44,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 7,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms16,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 5
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-1,
+                    lastChannelisationCode cc16-1
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 6,
+              timeInfo {
+                activationTime 0,
+                durationTimeInfo 4095
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-96,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 1,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 0
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-16,
+                    lastChannelisationCode cc16-16
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            }
+          },
+          dl-CCTrChListToRemove {
+            4,
+            2,
+            7,
+            2,
+            6,
+            3,
+            1
+          }
+        }
+      },
+      {
+        modeSpecificInfo tdd : tdd : {
+          syncCase syncCase1 : {
+            timeslot 7
+          },
+          cellParametersID 0,
+          sctd-Indicator FALSE
+        },
+        dl-DPCH-InfoPerRL tdd : {
+          dl-CCTrChListToEstablish {
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 63,
+                durationTimeInfo 4096
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl1,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 0,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 3
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-12,
+                    lastChannelisationCode cc16-12
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 3,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms16,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 1
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-1,
+                          lastChannelisationCode cc16-6
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList { }
+            },
+            {
+              tfcs-ID 7,
+              timeInfo {
+                activationTime 191,
+                durationTimeInfo 2048
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-32,
+                puncturingLimit pl0-68,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 14,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 11
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-6,
+                    lastChannelisationCode cc16-6
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 8,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            }
+          },
+          dl-CCTrChListToRemove {
+            4,
+            2
+          }
+        }
+      },
+      {
+        modeSpecificInfo tdd : tdd : {
+          syncCase syncCase1 : {
+            timeslot 1
+          },
+          cellParametersID 127,
+          sctd-Indicator FALSE
+        },
+        dl-DPCH-InfoPerRL tdd : {
+          dl-CCTrChListToEstablish {
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 63,
+                durationTimeInfo 4096
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl1,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 0,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 3
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-12,
+                    lastChannelisationCode cc16-12
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 3,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms16,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 1
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-1,
+                          lastChannelisationCode cc16-6
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList { }
+            },
+            {
+              tfcs-ID 7,
+              timeInfo {
+                activationTime 191,
+                durationTimeInfo 2048
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-32,
+                puncturingLimit pl0-68,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 14,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 11
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-6,
+                    lastChannelisationCode cc16-6
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 8,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 2,
+              timeInfo {
+                activationTime 85,
+                durationTimeInfo 2
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-44,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 7,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms16,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 5
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-1,
+                    lastChannelisationCode cc16-1
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 6,
+              timeInfo {
+                activationTime 0,
+                durationTimeInfo 4095
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-8,
+                puncturingLimit pl0-96,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 1,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 0
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-16,
+                    lastChannelisationCode cc16-16
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 13,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 7
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-6,
+                          lastChannelisationCode cc16-12
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 3,
+              timeInfo {
+                activationTime 255,
+                durationTimeInfo 1024
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-16,
+                puncturingLimit pl0-52,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 13,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 15
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-8,
+                    lastChannelisationCode cc16-8
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  sharedChannelIndicator TRUE
+                }
+              }
+            },
+            {
+              timeInfo {
+                activationTime 127,
+                durationTimeInfo 3072
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                tfci-Coding tfci-bits-4,
+                puncturingLimit pl0-84,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 3,
+                  tfci-Existence TRUE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 7
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-2,
+                    lastChannelisationCode cc16-2
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 14,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 5
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-15,
+                          lastChannelisationCode cc16-2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 7,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 0
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-4,
+                          lastChannelisationCode cc16-15
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 1,
+                        tfci-Existence TRUE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms4,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 15
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-12,
+                          lastChannelisationCode cc16-4
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            },
+            {
+              tfcs-ID 8,
+              timeInfo {
+                activationTime 1,
+                durationTimeInfo 1366
+              },
+              commonTimeslotInfo {
+                secondInterleavingMode timeslotRelated,
+                tfci-Coding tfci-bits-16,
+                puncturingLimit pl0-60,
+                repetitionPeriodAndLength repetitionPeriod2 : 1
+              },
+              dl-CCTrCH-TimeslotsCodes {
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 10,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms4,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 1
+                      }
+                    }
+                  }
+                },
+                dl-TS-ChannelisationCodesShort {
+                  codesRepresentation consecutive : {
+                    firstChannelisationCode cc16-15,
+                    lastChannelisationCode cc16-15
+                  }
+                },
+                moreTimeslots additionalTimeslots : timeslotList : {
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 10,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 14
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-16,
+                          lastChannelisationCode cc16-1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 4,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 3
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-8,
+                          lastChannelisationCode cc16-16
+                        }
+                      }
+                    }
+                  },
+                  {
+                    parameters newParameters : {
+                      individualTimeslotInfo {
+                        timeslotNumber 0,
+                        tfci-Existence FALSE,
+                        midambleShiftAndBurstType {
+                          burstType type1 : {
+                            midambleConfigurationBurstType1and3 ms8,
+                            midambleAllocationMode ueSpecificMidamble : {
+                              midambleShift 11
+                            }
+                          }
+                        }
+                      },
+                      dl-TS-ChannelisationCodesShort {
+                        codesRepresentation consecutive : {
+                          firstChannelisationCode cc16-2,
+                          lastChannelisationCode cc16-8
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ul-CCTrChTPCList {
+                {
+                  tfcs-ID 4,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 7,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 2,
+                  sharedChannelIndicator FALSE
+                },
+                {
+                  tfcs-ID 6,
+                  sharedChannelIndicator TRUE
+                },
+                {
+                  tfcs-ID 3,
+                  sharedChannelIndicator FALSE
+                }
+              }
+            }
+          },
+          dl-CCTrChListToRemove {
+            4,
+            2,
+            7,
+            2,
+            6,
+            3
+          }
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    physicalChannelReconfiguration-v3a0ext {
+      new-DSCH-RNTI 'AAAA'H
+    },
+    laterNonCriticalExtensions {
+      v4b0NonCriticalExtenstions {
+        physicalChannelReconfiguration-v4b0ext {
+          cell-id-PerRL-List {
+            'FFFFFFF'H
+          }
+        },
+        v590NonCriticalExtenstions {
+          physicalChannelReconfiguration-v590ext {
+            dl-TPC-PowerOffsetPerRL-List {
+              {
+                powerOffsetTPC-pdpdch 24
+              },
+              {
+                powerOffsetTPC-pdpdch 12
+              },
+              {
+                powerOffsetTPC-pdpdch 1
+              }
+            }
+          },
+          v690NonCriticalExtensions {
+            physicalChannelReconfiguration-v690ext {
+              delayRestrictionFlag true,
+              primary-plmn-Identity {
+                mcc {
+                  3,
+                  0,
+                  9
+                },
+                mnc {
+                  2,
+                  6
+                }
+              },
+              harq-Preamble-Mode 0,
+              beaconPLEst true,
+              postVerificationPeriod true,
+              dhs-sync -10,
+              timingMaintainedSynchInd false,
+              mbms-PL-ServiceRestrictInfo true
+            },
+            v770NonCriticalExtensions {
+              physicalChannelReconfiguration-v770ext {
+                ueMobilityStateIndicator high-MobilityDetected
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

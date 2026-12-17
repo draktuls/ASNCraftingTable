@@ -1,0 +1,7 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message rrcStatus : {
+    protocolErrorInformation {
+      diagnosticsType type1 : asn1-ViolationOrEncodingError : NULL
+    }
+  }
+}

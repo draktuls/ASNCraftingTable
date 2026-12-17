@@ -1,0 +1,11 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType19; minimal; fdd.
+message InformationElements.SysInfoType19 ::= {
+  utra-PriorityInfoList {
+    utra-ServingCell {
+      priority 0,
+      s-PrioritySearch1 0,
+      threshServingLow 0
+    }
+  }
+}

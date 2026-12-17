@@ -1,0 +1,9 @@
+value NR-RRC-Definitions.PCCH-Message ::= {
+  message c1 : paging : {
+    pagingRecordList {
+      {
+        ue-Identity ng-5G-S-TMSI : '123456789ABC'H
+      }
+    }
+  }
+}

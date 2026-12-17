@@ -1,0 +1,62 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 23,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestFDD: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 0
+      },
+      {
+        id 212,
+        criticality notify,
+        value RL-InformationList-RL-AdditionRqstFDD: {
+          {
+            id 205,
+            criticality notify,
+            value RL-InformationItem-RL-AdditionRqstFDD: {
+              rL-ID 7,
+              c-ID 21845,
+              frameOffset 255,
+              chipOffset 12799,
+              diversityControlField must,
+              dl-CodeInformation {
+                {
+                  dl-ScramblingCode 11,
+                  fdd-DL-ChannelisationCodeNumber 1,
+                  transmissionGapPatternSequenceCodeInformation code-change
+                },
+                {
+                  dl-ScramblingCode 5,
+                  fdd-DL-ChannelisationCodeNumber 510,
+                  transmissionGapPatternSequenceCodeInformation nocode-change
+                },
+                {
+                  dl-ScramblingCode 0,
+                  fdd-DL-ChannelisationCodeNumber 127,
+                  transmissionGapPatternSequenceCodeInformation code-change
+                }
+              },
+              initialDL-TransmissionPower 25,
+              maximumDL-Power -349,
+              minimumDL-Power -350,
+              not-Used-sSDT-CellIdentity NULL,
+              transmitDiversityIndicator active
+            }
+          }
+        }
+      },
+      {
+        id 335,
+        criticality reject,
+        value Compressed-Mode-Deactivation-Flag: deactivate
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionFailureTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 326,
+        criticality ignore,
+        value CauseLevel-RL-AdditionFailureTDD: generalCause : {
+          cause radioNetwork : unknown-C-ID
+        }
+      }
+    }
+  }
+}

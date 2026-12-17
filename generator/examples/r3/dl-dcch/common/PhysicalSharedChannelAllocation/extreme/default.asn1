@@ -1,0 +1,62 @@
+example PhysicalSharedChannelAllocation ::= r3 : {
+  physicalSharedChannelAllocation-r3 {
+    dsch-RNTI 'FFFF'H,
+    rrc-TransactionIdentifier 1,
+    ul-TimingAdvance enabled : {
+      ul-TimingAdvance 63,
+      activationTime 255
+    },
+    pusch-CapacityAllocationInfo {
+      pusch-Allocation pusch-AllocationAssignment : {
+        pusch-AllocationPeriodInfo {
+          allocationActivationTime 63,
+          allocationDuration 255
+        },
+        pusch-PowerControlInfo 62,
+        configuration old-Configuration : {
+          tfcs-ID 4,
+          pusch-Identity 22
+        }
+      }
+    },
+    pdsch-CapacityAllocationInfo {
+      pdsch-PowerControlInfo {
+        tpc-StepSizeTDD 2,
+        ul-CCTrChTPCList {
+          {
+            tfcs-ID 8,
+            sharedChannelIndicator TRUE
+          },
+          {
+            tfcs-ID 4,
+            sharedChannelIndicator FALSE
+          },
+          {
+            tfcs-ID 2,
+            sharedChannelIndicator TRUE
+          }
+        }
+      },
+      pdsch-AllocationPeriodInfo {
+        allocationActivationTime 191,
+        allocationDuration 256
+      },
+      configuration old-Configuration : {
+        tfcs-ID 8,
+        pdsch-Identity 2
+      }
+    },
+    confirmRequest confirmPDSCH,
+    trafficVolumeReportRequest 254,
+    iscpTimeslotList {
+      4,
+      0,
+      14,
+      7
+    },
+    requestPCCPCHRSCP FALSE
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

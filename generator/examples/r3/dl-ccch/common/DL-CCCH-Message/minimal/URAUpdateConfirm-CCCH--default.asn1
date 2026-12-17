@@ -1,0 +1,14 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message uraUpdateConfirm : r3 : {
+    uraUpdateConfirm-CCCH-r3 {
+      u-RNTI {
+        srnc-Identity '000'H,
+        s-RNTI '00000'H
+      },
+      uraUpdateConfirm {
+        rrc-TransactionIdentifier 0,
+        rrc-StateIndicator cell-DCH
+      }
+    }
+  }
+}

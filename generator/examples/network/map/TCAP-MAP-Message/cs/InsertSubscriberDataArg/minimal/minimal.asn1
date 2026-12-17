@@ -1,0 +1,10 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= begin : {
+  otid '214365'H -- !Ce --,
+  components {
+    basicROS : invoke : {
+      invokeId present : 1,
+      opcode local : 7,
+      argument InsertSubscriberDataArg: { }
+    }
+  }
+}

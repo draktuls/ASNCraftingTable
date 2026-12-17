@@ -1,0 +1,13 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType32-NB-r17 ::= {
+  satelliteInfoList-r17 {
+    {
+      satelliteId-r17 12,
+      serviceInfo-r17 {
+        t-ServiceStart-r17 1
+      },
+      footprintInfo-r17 {
+        radius-r17 1
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+-- Synthetic offline extreme example for InitialDirectTransfer; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version -> release99.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version:release99.cn-Type -> gsm-Map-IDNNS.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version:release99.cn-Type:gsm-Map-IDNNS.routingbasis -> localPTMSI.
+-- Selected CHOICE: InitialDirectTransfer.measuredResultsOnRACH.currentCell.modeSpecificInfo -> fdd.
+-- Selected CHOICE: InitialDirectTransfer.measuredResultsOnRACH.currentCell.modeSpecificInfo:fdd.measurementQuantity -> cpich-Ec-N0-RSCP.
+-- Selected CHOICE: InitialDirectTransfer.measuredResultsOnRACH.monitoredCells[0].sfn-SFN-ObsTimeDifference -> type1.
+-- Selected CHOICE: InitialDirectTransfer.measuredResultsOnRACH.monitoredCells[0].modeSpecificInfo -> fdd.
+-- Additional selected CHOICE branches: 7.
+example InitialDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  intraDomainNasNodeSelector {
+    version release99 : {
+      cn-Type gsm-Map-IDNNS : {
+        routingbasis localPTMSI : {
+          routingparameter '0000000000'B
+        },
+        dummy FALSE
+      }
+    }
+  },
+  nas-Message 'FFFF'H,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0-RSCP : {
+          cpich-Ec-N0 21,
+          cpich-RSCP 31
+        }
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 12582911,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          },
+          measurementQuantity cpich-Ec-N0 : 1
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 5592405,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          },
+          measurementQuantity cpich-Ec-N0 : 62
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 0,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 510
+          },
+          measurementQuantity cpich-Ec-N0 : 15
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    initialDirectTransfer-v3a0ext {
+      start-Value 'FFFFF'H
+    },
+    laterNonCriticalExtensions {
+      v590NonCriticalExtensions {
+        initialDirectTransfer-v590ext {
+          establishmentCause terminatingInteractiveCall
+        },
+        v690NonCriticalExtensions {
+          initialDirectTransfer-v690ext {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                6,
+                3,
+                0
+              }
+            },
+            measuredResultsOnRACHinterFreq {
+              interFreqCellIndication-SIB11 0,
+              interFreqCellIndication-SIB12 0,
+              interFreqRACHRepCellsList {
+                7,
+                23,
+                10,
+                0
+              }
+            },
+            mbms-JoinedInformation {
+              p-TMSI '00000000'H
+            }
+          },
+          v770NonCriticalExtensions {
+            initialDirectTransfer-v770ext {
+              csCallType speech
+            },
+            v860NonCriticalExtensions {
+              initialDirectTransfer-v860ext {
+                supportOfCSG true
+              },
+              vb50NonCriticalExtensions {
+                initialDirectTransfer-vb50ext {
+                  measuredResultsOnRACHEUTRAFreq {
+                    eutraFrequencyIndication-SIB19 0,
+                    eutraFrequencyIndicator '0'H
+                  }
+                },
+                vc50NonCriticalExtensions {
+                  initialDirectTransfer-vc50ext {
+                    measuredResultsOnRACH {
+                      measuredResultsNonUsedFreq {
+                        interFreqRACHRepCellsList {
+                          1,
+                          78,
+                          19
+                        }
+                      },
+                      measuredResultsEUTRAFreq {
+                        eutraFrequencyIndicator '0'H
+                      }
+                    }
+                  },
+                  ve30NonCriticalExtensions {
+                    dcnIdentity 0,
+                    nonCriticalExtensions { }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+-- Shared FDD/TDD encoding.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoTypeSB2; extreme; fdd.
+message InformationElements.SysInfoTypeSB2 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 3,
+        predefinedConfigValueTag 1
+      },
+      scheduling {
+        scheduling {
+          segCount 2,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so2,
+            so32,
+            so16,
+            so4,
+            so30,
+            so8
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 11,
+        predefinedConfigValueTag 14
+      },
+      scheduling {
+        scheduling {
+          segCount 15,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so2,
+            so32,
+            so16
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 5,
+        predefinedConfigValueTag 3
+      },
+      scheduling {
+        scheduling {
+          segCount 4,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so2
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 0,
+        predefinedConfigValueTag 11
+      },
+      scheduling {
+        scheduling {
+          segCount 12,
+          sib-Pos rep4 : 1,
+          sib-PosOffsetInfo {
+            so2,
+            so32,
+            so16,
+            so4,
+            so30,
+            so8,
+            so24,
+            so12
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

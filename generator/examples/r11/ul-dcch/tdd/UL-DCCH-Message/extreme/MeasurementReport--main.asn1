@@ -1,0 +1,1230 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message measurementReport : {
+    measurementIdentity 12,
+    measuredResults ue-positioning-MeasuredResults : {
+      ue-positioning-OTDOA-Measurement {
+        sfn 4095,
+        modeSpecificInfo tdd : {
+          referenceCellIdentity 63
+        },
+        neighbourList {
+          {
+            modeSpecificInfo tdd : {
+              neighbourAndChannelIdentity {
+                burstType type1,
+                midambleShift 3,
+                timeslot 0,
+                cellParametersID 126
+              }
+            },
+            neighbourQuality {
+              ue-Positioning-OTDOA-Quality {
+                stdResolution '00'B,
+                numberOfOTDOA-Measurements '000'B,
+                stdOfOTDOA-Measurements '01010'B
+              }
+            },
+            sfn-SFN-ObsTimeDifference2 65535
+          }
+        }
+      },
+      ue-positioning-PositionEstimateInfo {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 4095,
+            ls-part 1431655765
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 31
+          },
+          sfn 4094
+        },
+        positionEstimate ellipsoidPointAltitudeEllipse : {
+          latitudeSign south,
+          latitude 2796202,
+          longitude -8388607,
+          altitudeDirection depth,
+          altitude 32766,
+          uncertaintySemiMajor 1,
+          uncertaintySemiMinor 0,
+          orientationMajorAxis 44,
+          uncertaintyAltitude 95,
+          confidence 25
+        }
+      },
+      ue-positioning-GPS-Measurement {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 16382,
+            ls-part 3221225471
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 95
+          },
+          sfn 4095
+        },
+        gps-MeasurementParamList {
+          {
+            satelliteID 63,
+            c-N0 47,
+            doppler 32767,
+            wholeGPS-Chips 0,
+            fractionalGPS-Chips 255,
+            multipathIndicator low,
+            pseudorangeRMS-Error 1
+          },
+          {
+            satelliteID 31,
+            c-N0 21,
+            doppler -16384,
+            wholeGPS-Chips 1022,
+            fractionalGPS-Chips 767,
+            multipathIndicator medium,
+            pseudorangeRMS-Error 62
+          }
+        }
+      },
+      ue-positioning-Error {
+        errorReason notEnoughOTDOA-Cells,
+        ue-positioning-GPS-additionalAssistanceDataRequest {
+          almanacRequest FALSE,
+          utcModelRequest FALSE,
+          ionosphericModelRequest FALSE,
+          navigationModelRequest FALSE,
+          dgpsCorrectionsRequest FALSE,
+          referenceLocationRequest TRUE,
+          referenceTimeRequest FALSE,
+          aquisitionAssistanceRequest FALSE,
+          realTimeIntegrityRequest TRUE,
+          navModelAddDataRequest {
+            gps-Week 767,
+            gps-Toe 1,
+            tToeLimit 7,
+            satDataList {
+              {
+                satID 63,
+                iode 1
+              }
+            }
+          }
+        }
+      }
+    },
+    measuredResultsOnRACH {
+      currentCell {
+        modeSpecificInfo tdd : {
+          timeslotISCP {
+            0
+          },
+          primaryCCPCH-RSCP 63
+        }
+      },
+      monitoredCells {
+        {
+          sfn-SFN-ObsTimeDifference type1 : 16777215,
+          modeSpecificInfo tdd : {
+            cellParametersID 42,
+            primaryCCPCH-RSCP 1
+          }
+        }
+      }
+    },
+    additionalMeasuredResults {
+      ue-positioning-MeasuredResults : {
+        ue-positioning-OTDOA-Measurement {
+          sfn 2047,
+          modeSpecificInfo tdd : {
+            referenceCellIdentity 63
+          },
+          neighbourList {
+            {
+              modeSpecificInfo tdd : {
+                neighbourAndChannelIdentity {
+                  burstType type2,
+                  midambleShift 7,
+                  timeslot 3,
+                  cellParametersID 127
+                }
+              },
+              neighbourQuality {
+                ue-Positioning-OTDOA-Quality {
+                  stdResolution '11'B,
+                  numberOfOTDOA-Measurements '010'B,
+                  stdOfOTDOA-Measurements '00000'B
+                }
+              },
+              sfn-SFN-ObsTimeDifference2 0
+            }
+          }
+        },
+        ue-positioning-PositionEstimateInfo {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 4095,
+              ls-part 1
+            },
+            modeSpecificInfo tdd : {
+              referenceIdentity 1
+            },
+            sfn 4094
+          },
+          positionEstimate ellipsoidPointAltitudeEllipse : {
+            latitudeSign north,
+            latitude 8388607,
+            longitude 8388606,
+            altitudeDirection depth,
+            altitude 10922,
+            uncertaintySemiMajor 126,
+            uncertaintySemiMinor 95,
+            orientationMajorAxis 29,
+            uncertaintyAltitude 42,
+            confidence 50
+          }
+        },
+        ue-positioning-GPS-Measurement {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 4095,
+              ls-part 1073741823
+            },
+            modeSpecificInfo tdd : {
+              referenceIdentity 42
+            },
+            sfn 1023
+          },
+          gps-MeasurementParamList {
+            {
+              satelliteID 15,
+              c-N0 15,
+              doppler 16384,
+              wholeGPS-Chips 511,
+              fractionalGPS-Chips 0,
+              multipathIndicator medium,
+              pseudorangeRMS-Error 21
+            }
+          }
+        },
+        ue-positioning-Error {
+          errorReason notEnoughGPS-Satellites,
+          ue-positioning-GPS-additionalAssistanceDataRequest {
+            almanacRequest FALSE,
+            utcModelRequest FALSE,
+            ionosphericModelRequest FALSE,
+            navigationModelRequest FALSE,
+            dgpsCorrectionsRequest FALSE,
+            referenceLocationRequest FALSE,
+            referenceTimeRequest FALSE,
+            aquisitionAssistanceRequest FALSE,
+            realTimeIntegrityRequest TRUE,
+            navModelAddDataRequest {
+              gps-Week 341,
+              gps-Toe 255,
+              tToeLimit 1,
+              satDataList {
+                {
+                  satID 1,
+                  iode 63
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    eventResults intraFreqEventResults : {
+      eventID e1j,
+      cellMeasurementEventResults tdd : {
+        tdd : {
+          syncCase syncCase1 : {
+            timeslot 13
+          },
+          cellParametersID 31,
+          sctd-Indicator FALSE
+        },
+        tdd : {
+          syncCase syncCase1 : {
+            timeslot 3
+          },
+          cellParametersID 95,
+          sctd-Indicator FALSE
+        }
+      }
+    },
+    v390nonCriticalExtensions {
+      measurementReport-v390ext {
+        measuredResults-v390ext {
+          ue-positioning-MeasuredResults-v390ext {
+            ue-Positioning-OTDOA-Measurement-v390ext {
+              neighbourList-v390ext {
+                {
+                  modeSpecificInfo tdd : NULL
+                }
+              }
+            }
+          }
+        }
+      },
+      laterNonCriticalExtensions {
+        v4b0NonCriticalExtensions {
+          measurementReport-v4b0ext {
+            interFreqEventResults-LCR {
+              eventID e2b,
+              interFreqCellList {
+                {
+                  frequencyInfo {
+                    modeSpecificInfo tdd : {
+                      uarfcn-Nt 16383
+                    }
+                  },
+                  nonFreqRelatedEventResults {
+                    {
+                      tstd-Indicator FALSE,
+                      cellParametersID 1,
+                      sctd-Indicator TRUE
+                    }
+                  }
+                }
+              }
+            },
+            additionalMeasuredResults-LCR {
+              ue-positioniing-MeasuredResults : {
+                ue-positioning-OTDOA-Measurement {
+                  sfn 0,
+                  modeSpecificInfo tdd : {
+                    referenceCellIdentity 31
+                  },
+                  neighbourList {
+                    {
+                      modeSpecificInfo tdd : {
+                        neighbourAndChannelIdentity {
+                          burstType type2,
+                          midambleShift 0,
+                          timeslot 3,
+                          cellParametersID 0
+                        }
+                      },
+                      neighbourQuality {
+                        ue-Positioning-OTDOA-Quality {
+                          stdResolution '11'B,
+                          numberOfOTDOA-Measurements '111'B,
+                          stdOfOTDOA-Measurements '00000'B
+                        }
+                      },
+                      sfn-SFN-ObsTimeDifference2 49151
+                    }
+                  }
+                },
+                ue-positioning-PositionEstimateInfo {
+                  referenceTime utran-GPSReferenceTimeResult : {
+                    ue-GPSTimingOfCell {
+                      ms-part 12287,
+                      ls-part 4294967295
+                    },
+                    modeSpecificInfo tdd : {
+                      referenceIdentity 126
+                    },
+                    sfn 4094
+                  },
+                  positionEstimate ellipsoidPointAltitudeEllipse : {
+                    latitudeSign north,
+                    latitude 6291455,
+                    longitude 8388606,
+                    altitudeDirection height,
+                    altitude 0,
+                    uncertaintySemiMajor 63,
+                    uncertaintySemiMinor 31,
+                    orientationMajorAxis 22,
+                    uncertaintyAltitude 95,
+                    confidence 50
+                  }
+                },
+                ue-positioning-GPS-Measurement {
+                  referenceTime utran-GPSReferenceTimeResult : {
+                    ue-GPSTimingOfCell {
+                      ms-part 8191,
+                      ls-part 4294967294
+                    },
+                    modeSpecificInfo tdd : {
+                      referenceIdentity 1
+                    },
+                    sfn 1365
+                  },
+                  gps-MeasurementParamList {
+                    {
+                      satelliteID 31,
+                      c-N0 15,
+                      doppler 0,
+                      wholeGPS-Chips 1021,
+                      fractionalGPS-Chips 255,
+                      multipathIndicator medium,
+                      pseudorangeRMS-Error 21
+                    }
+                  }
+                },
+                ue-positioning-Error {
+                  errorReason notEnoughGPS-Satellites,
+                  ue-positioning-GPS-additionalAssistanceDataRequest {
+                    almanacRequest FALSE,
+                    utcModelRequest FALSE,
+                    ionosphericModelRequest FALSE,
+                    navigationModelRequest FALSE,
+                    dgpsCorrectionsRequest FALSE,
+                    referenceLocationRequest FALSE,
+                    referenceTimeRequest FALSE,
+                    aquisitionAssistanceRequest FALSE,
+                    realTimeIntegrityRequest FALSE,
+                    navModelAddDataRequest {
+                      gps-Week 1022,
+                      gps-Toe 127,
+                      tToeLimit 0,
+                      satDataList {
+                        {
+                          satID 62,
+                          iode 191
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              ue-positioniing-MeasuredResults : {
+                ue-positioning-OTDOA-Measurement {
+                  sfn 4095,
+                  modeSpecificInfo tdd : {
+                    referenceCellIdentity 95
+                  },
+                  neighbourList {
+                    {
+                      modeSpecificInfo tdd : {
+                        neighbourAndChannelIdentity {
+                          burstType type2,
+                          midambleShift 0,
+                          timeslot 3,
+                          cellParametersID 0
+                        }
+                      },
+                      neighbourQuality {
+                        ue-Positioning-OTDOA-Quality {
+                          stdResolution '11'B,
+                          numberOfOTDOA-Measurements '111'B,
+                          stdOfOTDOA-Measurements '00000'B
+                        }
+                      },
+                      sfn-SFN-ObsTimeDifference2 49151
+                    }
+                  }
+                },
+                ue-positioning-PositionEstimateInfo {
+                  referenceTime utran-GPSReferenceTimeResult : {
+                    ue-GPSTimingOfCell {
+                      ms-part 5461,
+                      ls-part 2147483647
+                    },
+                    modeSpecificInfo tdd : {
+                      referenceIdentity 31
+                    },
+                    sfn 1023
+                  },
+                  positionEstimate ellipsoidPointAltitudeEllipse : {
+                    latitudeSign south,
+                    latitude 2796202,
+                    longitude -4194305,
+                    altitudeDirection depth,
+                    altitude 32767,
+                    uncertaintySemiMajor 1,
+                    uncertaintySemiMinor 95,
+                    orientationMajorAxis 66,
+                    uncertaintyAltitude 42,
+                    confidence 1
+                  }
+                },
+                ue-positioning-GPS-Measurement {
+                  referenceTime utran-GPSReferenceTimeResult : {
+                    ue-GPSTimingOfCell {
+                      ms-part 1,
+                      ls-part 1073741823
+                    },
+                    modeSpecificInfo tdd : {
+                      referenceIdentity 126
+                    },
+                    sfn 0
+                  },
+                  gps-MeasurementParamList {
+                    {
+                      satelliteID 31,
+                      c-N0 15,
+                      doppler 0,
+                      wholeGPS-Chips 1021,
+                      fractionalGPS-Chips 255,
+                      multipathIndicator medium,
+                      pseudorangeRMS-Error 21
+                    },
+                    {
+                      satelliteID 1,
+                      c-N0 47,
+                      doppler -32767,
+                      wholeGPS-Chips 255,
+                      fractionalGPS-Chips 767,
+                      multipathIndicator nm,
+                      pseudorangeRMS-Error 0
+                    }
+                  }
+                },
+                ue-positioning-Error {
+                  errorReason notProcessedAndTimeout,
+                  ue-positioning-GPS-additionalAssistanceDataRequest {
+                    almanacRequest FALSE,
+                    utcModelRequest TRUE,
+                    ionosphericModelRequest TRUE,
+                    navigationModelRequest TRUE,
+                    dgpsCorrectionsRequest FALSE,
+                    referenceLocationRequest TRUE,
+                    referenceTimeRequest TRUE,
+                    aquisitionAssistanceRequest TRUE,
+                    realTimeIntegrityRequest FALSE,
+                    navModelAddDataRequest {
+                      gps-Week 255,
+                      gps-Toe 1,
+                      tToeLimit 15,
+                      satDataList {
+                        {
+                          satID 62,
+                          iode 191
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          v590NonCriticalExtensions {
+            measurementReport-v590ext {
+              measuredResults-v590ext intraFrequencyMeasuredResultsList : {
+                {
+                  deltaRSCP -4
+                }
+              }
+            },
+            v5b0NonCriticalExtensions {
+              measurementReport-v5b0ext {
+                interRATCellInfoIndication 1
+              },
+              v690NonCriticalExtensions {
+                measurementReport-v690ext {
+                  measuredResultsOnRACHinterFreq {
+                    interFreqCellIndication-SIB11 0,
+                    interFreqCellIndication-SIB12 0,
+                    interFreqRACHRepCellsList {
+                      23
+                    }
+                  }
+                },
+                v770NonCriticalExtensions {
+                  measurementReport-v770ext {
+                    measuredResults ue-positioning-MeasuredResults : {
+                      ue-positioning-PositionEstimateInfo {
+                        referenceTimeOptions r7 : {
+                          referenceTime utran-GANSSReferenceTimeResult : {
+                            ue-GANSSTimingOfCellFrames {
+                              ms-Part 60,
+                              ls-Part 3221225471
+                            },
+                            gANSS-TimeId 0,
+                            gANSS-TimeUncertainty 126,
+                            mode tdd : {
+                              cellParameters 31
+                            },
+                            referenceSfn 1365
+                          },
+                          positionEstimate ellipsoidPointAltitudeEllipse : {
+                            latitudeSign south,
+                            latitude 4194303,
+                            longitude -8388608,
+                            altitudeDirection depth,
+                            altitude 24575,
+                            uncertaintySemiMajor 63,
+                            uncertaintySemiMinor 126,
+                            orientationMajorAxis 0,
+                            uncertaintyAltitude 127,
+                            confidence 0
+                          }
+                        },
+                        positionData '0000'H,
+                        velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                          verticalSpeedDirection downward,
+                          bearing 1,
+                          horizontalSpeed 1023,
+                          verticalSpeed 63,
+                          horizontalUncertaintySpeed 0,
+                          verticalUncertaintySpeed 254
+                        },
+                        ue-Positioning-GPS-ReferenceTimeUncertainty 31
+                      },
+                      ue-positioning-GPS-Measurement {
+                        ue-Positioning-GPS-ReferenceTimeUncertainty 126
+                      },
+                      ue-positioning-Error {
+                        errorReason notProcessedAndTimeout,
+                        ue-positioning-GPS-additionalAssistanceDataRequest {
+                          almanacRequest FALSE,
+                          utcModelRequest FALSE,
+                          ionosphericModelRequest FALSE,
+                          navigationModelRequest TRUE,
+                          dgpsCorrectionsRequest TRUE,
+                          referenceLocationRequest FALSE,
+                          referenceTimeRequest FALSE,
+                          aquisitionAssistanceRequest FALSE,
+                          realTimeIntegrityRequest FALSE,
+                          navModelAddDataRequest {
+                            gps-Week 341,
+                            gps-Toe 1,
+                            tToeLimit 14,
+                            satDataList { }
+                          }
+                        },
+                        ue-positioning-GANSS-additionalAssistanceDataRequest {
+                          ganssReferenceTime FALSE,
+                          ganssreferenceLocation FALSE,
+                          ganssIonosphericModel FALSE,
+                          ganssRequestedGenericAssistanceDataList {
+                            {
+                              ganssId 7,
+                              ganssRealTimeIntegrity FALSE,
+                              ganssDifferentialCorrection 'AA'H,
+                              ganssAlmanac TRUE,
+                              ganssNavigationModel TRUE,
+                              ganssTimeModelGNSS-GNSS 'FF'H,
+                              ganssReferenceMeasurementInfo FALSE,
+                              ganssDataBits {
+                                ganssTod 0,
+                                dataBitAssistance {
+                                  ganssSignalID '00'H,
+                                  ganssDataBitInterval 5,
+                                  ganssSatelliteInfo {
+                                    63
+                                  }
+                                }
+                              },
+                              ganssUTCModel FALSE,
+                              ganssNavigationModelAdditionalData {
+                                ganssWeek 0,
+                                ganssToe 83,
+                                t-toeLimit 9,
+                                satellitesListRelatedDataList {
+                                  {
+                                    satId 15,
+                                    iod 767
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      ue-positioning-Ganss-MeasuredResults {
+                        referenceTime utran-GANSSReferenceTimeResult : {
+                          ue-GANSSTimingOfCellFrames {
+                            ms-Part 40,
+                            ls-Part 2147483647
+                          },
+                          gANSS-TimeId 7,
+                          gANSS-TimeUncertainty 31,
+                          mode tdd : {
+                            cellParameters 42
+                          },
+                          referenceSfn 3071
+                        },
+                        ganssGenericMeasurementInfo {
+                          {
+                            ganssId 5,
+                            ganssMeasurementSignalList {
+                              {
+                                ganssSignalId 6,
+                                ganssCodePhaseAmbiguity 23,
+                                ganssMeasurementParameters {
+                                  {
+                                    satId 1,
+                                    cSurNzero 31,
+                                    multipathIndicator medium,
+                                    carrierQualityIndication '00'B,
+                                    ganssCodePhase 1048575,
+                                    ganssIntegerCodePhase 21,
+                                    codePhaseRmsError 63,
+                                    doppler -10923,
+                                    adr 0
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    additionalMeasuredResults {
+                      {
+                        measuredResults ue-positioning-MeasuredResults : {
+                          ue-positioning-PositionEstimateInfo {
+                            referenceTimeOptions r7 : {
+                              referenceTime utran-GANSSReferenceTimeResult : {
+                                ue-GANSSTimingOfCellFrames {
+                                  ms-Part 40,
+                                  ls-Part 4294967294
+                                },
+                                gANSS-TimeId 1,
+                                gANSS-TimeUncertainty 42,
+                                mode tdd : {
+                                  cellParameters 1
+                                },
+                                referenceSfn 4095
+                              },
+                              positionEstimate ellipsoidPointAltitudeEllipse : {
+                                latitudeSign north,
+                                latitude 1,
+                                longitude 8388607,
+                                altitudeDirection height,
+                                altitude 32767,
+                                uncertaintySemiMajor 42,
+                                uncertaintySemiMinor 127,
+                                orientationMajorAxis 22,
+                                uncertaintyAltitude 0,
+                                confidence 100
+                              }
+                            },
+                            positionData 'FFFF'H,
+                            velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                              verticalSpeedDirection downward,
+                              bearing 179,
+                              horizontalSpeed 1535,
+                              verticalSpeed 1,
+                              horizontalUncertaintySpeed 255,
+                              verticalUncertaintySpeed 127
+                            },
+                            ue-Positioning-GPS-ReferenceTimeUncertainty 0
+                          },
+                          ue-positioning-GPS-Measurement {
+                            ue-Positioning-GPS-ReferenceTimeUncertainty 95
+                          },
+                          ue-positioning-Error {
+                            errorReason notEnoughGANSS-Satellites,
+                            ue-positioning-GPS-additionalAssistanceDataRequest {
+                              almanacRequest FALSE,
+                              utcModelRequest FALSE,
+                              ionosphericModelRequest FALSE,
+                              navigationModelRequest TRUE,
+                              dgpsCorrectionsRequest FALSE,
+                              referenceLocationRequest FALSE,
+                              referenceTimeRequest FALSE,
+                              aquisitionAssistanceRequest FALSE,
+                              realTimeIntegrityRequest FALSE,
+                              navModelAddDataRequest {
+                                gps-Week 255,
+                                gps-Toe 191,
+                                tToeLimit 5,
+                                satDataList {
+                                  {
+                                    satID 63,
+                                    iode 0
+                                  }
+                                }
+                              }
+                            },
+                            ue-positioning-GANSS-additionalAssistanceDataRequest {
+                              ganssReferenceTime FALSE,
+                              ganssreferenceLocation FALSE,
+                              ganssIonosphericModel FALSE,
+                              ganssRequestedGenericAssistanceDataList {
+                                {
+                                  ganssId 3,
+                                  ganssRealTimeIntegrity FALSE,
+                                  ganssDifferentialCorrection 'FF'H,
+                                  ganssAlmanac FALSE,
+                                  ganssNavigationModel FALSE,
+                                  ganssTimeModelGNSS-GNSS 'FF'H,
+                                  ganssReferenceMeasurementInfo FALSE,
+                                  ganssDataBits {
+                                    ganssTod 64799,
+                                    dataBitAssistance {
+                                      ganssSignalID '00'H,
+                                      ganssDataBitInterval 14,
+                                      ganssSatelliteInfo {
+                                        21
+                                      }
+                                    }
+                                  },
+                                  ganssUTCModel FALSE,
+                                  ganssNavigationModelAdditionalData {
+                                    ganssWeek 0,
+                                    ganssToe 167,
+                                    t-toeLimit 0,
+                                    satellitesListRelatedDataList {
+                                      {
+                                        satId 1,
+                                        iod 1
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          ue-positioning-Ganss-MeasuredResults {
+                            referenceTime utran-GANSSReferenceTimeResult : {
+                              ue-GANSSTimingOfCellFrames {
+                                ms-Part 60,
+                                ls-Part 3221225471
+                              },
+                              gANSS-TimeId 7,
+                              gANSS-TimeUncertainty 31,
+                              mode tdd : {
+                                cellParameters 42
+                              },
+                              referenceSfn 3071
+                            },
+                            ganssGenericMeasurementInfo {
+                              {
+                                ganssId 6,
+                                ganssMeasurementSignalList {
+                                  {
+                                    ganssSignalId 5,
+                                    ganssCodePhaseAmbiguity 15,
+                                    ganssMeasurementParameters {
+                                      {
+                                        satId 1,
+                                        cSurNzero 15,
+                                        multipathIndicator medium,
+                                        carrierQualityIndication '11'B,
+                                        ganssCodePhase 2097150,
+                                        ganssIntegerCodePhase 47,
+                                        codePhaseRmsError 0,
+                                        doppler 16383,
+                                        adr 1
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    eventResults ue-positioning-MeasurementEventResults : event7a : {
+                      referenceTimeOptions r7 : {
+                        referenceTime utran-GANSSReferenceTimeResult : {
+                          ue-GANSSTimingOfCellFrames {
+                            ms-Part 26,
+                            ls-Part 1073741823
+                          },
+                          gANSS-TimeId 2,
+                          gANSS-TimeUncertainty 63,
+                          mode tdd : {
+                            cellParameters 42
+                          },
+                          referenceSfn 1023
+                        },
+                        positionEstimate ellipsoidPointAltitudeEllipse : {
+                          latitudeSign north,
+                          latitude 0,
+                          longitude 8388607,
+                          altitudeDirection height,
+                          altitude 32767,
+                          uncertaintySemiMajor 0,
+                          uncertaintySemiMinor 63,
+                          orientationMajorAxis 1,
+                          uncertaintyAltitude 1,
+                          confidence 33
+                        }
+                      },
+                      positionData 'FFFF'H,
+                      velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                        verticalSpeedDirection upward,
+                        bearing 89,
+                        horizontalSpeed 1023,
+                        verticalSpeed 63,
+                        horizontalUncertaintySpeed 255,
+                        verticalUncertaintySpeed 85
+                      },
+                      ue-Positioning-GPS-ReferenceTimeUncertainty 1
+                    },
+                    ue-Positioning-OTDOA-MeasuredResults {
+                      neighbourList {
+                        {
+                          uarfcn 5461
+                        }
+                      }
+                    }
+                  },
+                  v860NonCriticalExtensions {
+                    measurementReport-v860ext {
+                      activationTime 255,
+                      measuredResults ue-positioning-MeasuredResults : {
+                        ue-positioning-Error {
+                          ue-positioning-GANSS-additionalAssistanceDataRequest {
+                            ganssAddIonoModelReq '00'B,
+                            ganssEOPreq true,
+                            ganssRequestedGenericAssistanceDataList {
+                              {
+                                sbasId waas,
+                                ganssAddNavigationModel true,
+                                ganssAddUTCmodel true,
+                                ganssAuxInfo true,
+                                ganssAddADchoices {
+                                  orbitModelID 2,
+                                  clockModelID 2,
+                                  utcModelID 7,
+                                  almanacModelID 0
+                                }
+                              }
+                            }
+                          }
+                        },
+                        ue-positioning-Ganss-MeasurementResults {
+                          ganssGenericMeasurementInfo {
+                            {
+                              ganssMeasurementSignalList {
+                                {
+                                  ganssCodePhaseAmbiguityExt 32,
+                                  ganssMeasurementParameters {
+                                    {
+                                      ganssIntegerCodePhaseExt 126
+                                    },
+                                    {
+                                      ganssIntegerCodePhaseExt 79
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      additionalMeasuredResults {
+                        {
+                          measuredResults ue-positioning-MeasuredResults : {
+                            ue-positioning-Error {
+                              ue-positioning-GANSS-additionalAssistanceDataRequest {
+                                ganssAddIonoModelReq '11'B,
+                                ganssEOPreq true,
+                                ganssRequestedGenericAssistanceDataList {
+                                  {
+                                    sbasId msas,
+                                    ganssAddNavigationModel true,
+                                    ganssAddUTCmodel true,
+                                    ganssAuxInfo true,
+                                    ganssAddADchoices {
+                                      orbitModelID 5,
+                                      clockModelID 1,
+                                      utcModelID 1,
+                                      almanacModelID 0
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            ue-positioning-Ganss-MeasurementResults {
+                              ganssGenericMeasurementInfo {
+                                {
+                                  ganssMeasurementSignalList {
+                                    {
+                                      ganssCodePhaseAmbiguityExt 126,
+                                      ganssMeasurementParameters {
+                                        {
+                                          ganssIntegerCodePhaseExt 127
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      eventResults ue-positioning-MeasurementEventResults : event7d : {
+                        ganssGenericMeasurementInfo {
+                          {
+                            ganssMeasurementSignalList {
+                              {
+                                ganssCodePhaseAmbiguityExt 103,
+                                ganssMeasurementParameters {
+                                  {
+                                    ganssIntegerCodePhaseExt 79
+                                  },
+                                  {
+                                    ganssIntegerCodePhaseExt 111
+                                  }
+                                }
+                              },
+                              {
+                                ganssCodePhaseAmbiguityExt 63,
+                                ganssMeasurementParameters {
+                                  {
+                                    ganssIntegerCodePhaseExt 79
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      eutra-MeasuredResults {
+                        eutraMeasuredResultList {
+                          {
+                            earfcn 65534,
+                            measuredEUTRACells {
+                              {
+                                physicalCellIdentity 0,
+                                rSRP 97,
+                                rSRQ 24
+                              },
+                              {
+                                physicalCellIdentity 503,
+                                rSRP 48,
+                                rSRQ 11
+                              }
+                            }
+                          }
+                        }
+                      },
+                      eutra-EventResults {
+                        eventID e3b,
+                        eutra-EventResultsList {
+                          {
+                            earfcn 32767,
+                            reportedCells {
+                              251
+                            }
+                          }
+                        }
+                      }
+                    },
+                    v920NonCriticalExtensions {
+                      measurementReport-v920ext {
+                        cSGProximityIndication {
+                          cSGproximityInd leaving,
+                          radioAccessTechnology uTRA : {
+                            cSGFrequencyInfoUTRA {
+                              modeSpecificInfo tdd : {
+                                uarfcn-Nt 16382
+                              }
+                            }
+                          }
+                        },
+                        measuredResults intraFreqMeasuredResultsList : {
+                          {
+                            csgIdentity '010101010101010101010101010'B,
+                            csgMemberIndication member
+                          },
+                          {
+                            csgIdentity '111111111111111111111111111'B,
+                            csgMemberIndication member
+                          }
+                        },
+                        measuredResultsOnSecUlFreq {
+                          intraFreqMeasuredResultsList {
+                            {
+                              cellIdentity '0000000'H,
+                              cellSynchronisationInfo {
+                                modeSpecificInfo tdd : {
+                                  countC-SFN-Frame-difference {
+                                    countC-SFN-High 11,
+                                    off 191
+                                  }
+                                }
+                              },
+                              modeSpecificInfo tdd : {
+                                cellParametersID 95,
+                                proposedTGSN 13,
+                                primaryCCPCH-RSCP 126,
+                                pathloss 173,
+                                timeslotISCP-List {
+                                  42
+                                }
+                              }
+                            }
+                          }
+                        },
+                        additionalMeasuredResults {
+                          intraFreqMeasuredResultsList : {
+                            {
+                              csgIdentity '010101010101010101010101010'B,
+                              csgMemberIndication member
+                            },
+                            {
+                              csgIdentity '111111111111111111111111111'B,
+                              csgMemberIndication member
+                            }
+                          }
+                        },
+                        additionalMeasuredResultsOnSecUlFreq {
+                          {
+                            intraFreqMeasuredResultsList {
+                              {
+                                cellIdentity 'FFFFFFF'H,
+                                cellSynchronisationInfo {
+                                  modeSpecificInfo tdd : {
+                                    countC-SFN-Frame-difference {
+                                      countC-SFN-High 11,
+                                      off 191
+                                    }
+                                  }
+                                },
+                                modeSpecificInfo tdd : {
+                                  cellParametersID 127,
+                                  proposedTGSN 1,
+                                  primaryCCPCH-RSCP 126,
+                                  pathloss 109,
+                                  timeslotISCP-List {
+                                    95
+                                  }
+                                }
+                              },
+                              {
+                                cellIdentity '0000000'H,
+                                cellSynchronisationInfo {
+                                  modeSpecificInfo tdd : {
+                                    countC-SFN-Frame-difference {
+                                      countC-SFN-High 5,
+                                      off 85
+                                    }
+                                  }
+                                },
+                                modeSpecificInfo tdd : {
+                                  cellParametersID 63,
+                                  proposedTGSN 13,
+                                  primaryCCPCH-RSCP 31,
+                                  pathloss 47,
+                                  timeslotISCP-List {
+                                    95
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        eventResultsOnSecUlFreq {
+                          intraFreqEventResults {
+                            eventID e1e,
+                            cellMeasurementEventResultsOnSecUlFreq fdd : {
+                              {
+                                primaryScramblingCode 510
+                              }
+                            }
+                          }
+                        },
+                        eutra-MeasuredResults {
+                          eutraMeasuredResultList-v920ext {
+                            {
+                              measuredEUTRACells-v920ext {
+                                {
+                                  eutraSIacquisitionResults {
+                                    cgiInfo {
+                                      plmn-Identity {
+                                        mcc {
+                                          8,
+                                          2,
+                                          6
+                                        },
+                                        mnc {
+                                          1,
+                                          8
+                                        }
+                                      },
+                                      cellIdentity 'AAAAAAA'H,
+                                      trackingAreaCode 'FFFF'H
+                                    },
+                                    csgIdentity '000000000000000000000000000'B,
+                                    csgMemberIndication member
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              measuredEUTRACells-v920ext {
+                                {
+                                  eutraSIacquisitionResults {
+                                    cgiInfo {
+                                      plmn-Identity {
+                                        mcc {
+                                          8,
+                                          2,
+                                          6
+                                        },
+                                        mnc {
+                                          1,
+                                          8
+                                        }
+                                      },
+                                      cellIdentity 'AAAAAAA'H,
+                                      trackingAreaCode 'FFFF'H
+                                    },
+                                    csgIdentity '000000000000000000000000000'B,
+                                    csgMemberIndication member
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      v970NonCriticalExtensions {
+                        measurementReport-v970ext-IE {
+                          measurementIdentity 20
+                        },
+                        va40NonCriticalExtensions {
+                          measurementReport-va40ext {
+                            eventResults interFreqEventResults : {
+                              detectedSetTrigger true
+                            },
+                            loggedMeasAvailable true,
+                            loggedANRResultsAvailable true
+                          },
+                          vb50NonCriticalExtensions {
+                            measurementReport-vb50ext {
+                              measuredResultsOnRACHEUTRAFreq {
+                                eutraFrequencyIndication-SIB19 0,
+                                eutraFrequencyIndicator 'F'H
+                              },
+                              eutra-EventResultsForCELLFACH {
+                                eutraFrequencyIndicator 'F'H
+                              },
+                              cSGProximityIndication {
+                                cSGFrequencyInfoEUTRA 212991
+                              },
+                              eutra-MeasuredResults {
+                                eutraMeasuredResultList {
+                                  {
+                                    earfcn 212991
+                                  },
+                                  {
+                                    earfcn 131071
+                                  }
+                                }
+                              },
+                              eutra-EventResults {
+                                eutra-EventResultsList {
+                                  {
+                                    earfcn 212991
+                                  },
+                                  {
+                                    earfcn 131071
+                                  }
+                                }
+                              }
+                            },
+                            nonCriticalExtensions { }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

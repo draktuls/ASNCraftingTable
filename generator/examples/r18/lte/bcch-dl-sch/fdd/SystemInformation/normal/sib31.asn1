@@ -1,0 +1,25 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib31-v1700 : {
+        servingSatelliteInfo-r17 {
+          ephemerisInfo-r17 stateVectors : {
+            positionX-r17 12345,
+            positionY-r17 -23456,
+            positionZ-r17 34567,
+            velocityVX-r17 12,
+            velocityVY-r17 -7,
+            velocityVZ-r17 3
+          },
+          nta-CommonParameters-r17 {
+            nta-Common-r17 120,
+            nta-CommonDrift-r17 3,
+            nta-CommonDriftVariation-r17 1
+          },
+          ul-SyncValidityDuration-r17 s40,
+          k-Offset-r17 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+-- Synthetic offline normal response containing one logged measurement sample; opaque trace identifiers are placeholders.
+-- Logged report uses the FDD branch selected by the normal profile.
+example UEInformationResponse ::= {
+  rrc-TransactionIdentifier 0,
+  loggedMeasReport {
+    absoluteTimeInfo '000000000000'H,
+    traceReference {
+      plmn-Identity {
+        mcc {
+          0,
+          0,
+          0
+        },
+        mnc {
+          0,
+          0
+        }
+      },
+      traceId '000000'H
+    },
+    traceRecordingSession {
+      traceRecordingSession '0000'H
+    },
+    tce-Id {
+      tce-Id '00'H
+    }
+  }
+}

@@ -1,0 +1,73 @@
+-- Synthetic offline extreme example for MBMSModificationRequest; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: MBMSModificationRequest.mbms-PreferredFreqRequest.plmn-Identity -> other.
+-- Selected CHOICE: MBMSModificationRequest.mbms-PreferredFreqRequest.plmn-Identity:other -> explicitPLMN-Id.
+-- Selected CHOICE: MBMSModificationRequest.v6b0NonCriticalExtensions.mbmsModificationRequest-v6b0ext.mbmsSelectedServiceInfo.status -> some.
+-- Selected CHOICE: MBMSModificationRequest.v6b0NonCriticalExtensions.mbmsModificationRequest-v6b0ext.mbmsSelectedServiceInfo.status:some[0].plmn-Identity -> other.
+-- Selected CHOICE: MBMSModificationRequest.v6b0NonCriticalExtensions.mbmsModificationRequest-v6b0ext.mbmsSelectedServiceInfo.status:some[0].plmn-Identity:other -> explicitPLMN-Id.
+-- Selected CHOICE: MBMSModificationRequest.v6b0NonCriticalExtensions.mbmsModificationRequest-v6b0ext.mbmsSelectedServiceInfo.status:some[1].plmn-Identity -> other.
+-- Selected CHOICE: MBMSModificationRequest.v6b0NonCriticalExtensions.mbmsModificationRequest-v6b0ext.mbmsSelectedServiceInfo.status:some[1].plmn-Identity:other -> explicitPLMN-Id.
+example MBMSModificationRequest ::= {
+  mbms-PreferredFreqRequest {
+    serviceIdentity 'FFFFFF'H,
+    plmn-Identity other : explicitPLMN-Id : {
+      mcc {
+        3,
+        0,
+        9
+      },
+      mnc {
+        2,
+        6
+      }
+    }
+  },
+  rb-InformationReleaseList {
+    11,
+    1,
+    32,
+    16,
+    2
+  },
+  v6b0NonCriticalExtensions {
+    mbmsModificationRequest-v6b0ext {
+      mbmsSelectedServiceInfo {
+        status some : {
+          {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          },
+          {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          }
+        }
+      }
+    },
+    v6f0NonCriticalExtensions {
+      mbmsModificationRequest-v6f0ext {
+        mbmsSupportOfServiceChangeForAPtpRB true
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

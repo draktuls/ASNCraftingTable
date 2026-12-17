@@ -1,0 +1,70 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= initiatingMessage : {
+  procedureCode 1,
+  criticality reject,
+  value HNBRegisterRequest: {
+    protocolIEs {
+      {
+        id 3,
+        criticality reject,
+        value HNB-Identity: {
+          hNB-Identity-Info 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+        }
+      },
+      {
+        id 8,
+        criticality reject,
+        value HNB-Location-Information: {
+          macroCoverageInfo {
+            cellIdentity uTRANCellID : {
+              lAC 'FFFF'H,
+              rAC 'FF'H,
+              pLMNidentity '00F110'H,
+              uTRANcellID '0000000'H
+            }
+          },
+          geographicalCoordinates {
+            geographicalCoordinates {
+              latitudeSign north,
+              latitude 8388606,
+              longitude -8388607
+            },
+            altitudeAndDirection {
+              directionOfAltitude height,
+              altitude 10922
+            }
+          }
+        }
+      },
+      {
+        id 9,
+        criticality reject,
+        value PLMNidentity: '00F110'H
+      },
+      {
+        id 11,
+        criticality reject,
+        value CellIdentity: 'FFFFFFF'H
+      },
+      {
+        id 6,
+        criticality reject,
+        value LAC: 'FFFF'H
+      },
+      {
+        id 7,
+        criticality reject,
+        value RAC: 'FF'H
+      },
+      {
+        id 10,
+        criticality reject,
+        value SAC: 'FFFF'H
+      },
+      {
+        id 15,
+        criticality reject,
+        value CSG-ID: '111111111111111111111111111'B
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+-- FDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType8; minimal; fdd.
+message InformationElements.SysInfoType8 ::= {
+  cpch-Parameters {
+    backoffControlParams {
+      n-AP-RetransMax 1,
+      n-AccessFails 1,
+      nf-BO-NoAICH 0,
+      ns-BO-Busy 0,
+      nf-BO-AllBusy 0,
+      nf-BO-Mismatch 0,
+      t-CPCH ct0
+    },
+    powerControlAlgorithm algorithm1 : 0,
+    dl-DPCCH-BER 0
+  },
+  cpch-SetInfoList {
+    {
+      cpch-SetID 1,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType1 : 0,
+            numberOfTbSizeList {
+              zero : NULL
+            },
+            logicalChannelList allSizes : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 1,
+          crc-Size crc0
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0
+          }
+        }
+      },
+      ap-PreambleScramblingCode 0,
+      ap-AICH-ChannelisationCode 0,
+      cd-PreambleScramblingCode 0,
+      cd-CA-ICH-ChannelisationCode 0,
+      deltaPp-m -10,
+      ul-DPCCH-SlotFormat slf0,
+      n-StartMessage 1,
+      n-EOT 0,
+      channelAssignmentActive notActive : NULL,
+      cpch-StatusIndicationMode pa-mode,
+      pcpch-ChannelInfoList {
+        {
+          pcpch-UL-ScramblingCode 0,
+          pcpch-DL-ChannelisationCode 0,
+          pcp-Length as0
+        }
+      }
+    }
+  },
+  csich-PowerOffset -10
+}

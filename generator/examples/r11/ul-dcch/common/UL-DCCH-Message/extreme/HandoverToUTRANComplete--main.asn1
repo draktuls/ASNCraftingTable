@@ -1,0 +1,36 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message handoverToUTRANComplete : {
+    startList {
+      {
+        cn-DomainIdentity ps-domain,
+        start-Value '00000'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value 'FFFFF'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      }
+    },
+    count-C-ActivationTime 254,
+    laterNonCriticalExtensions {
+      va40NonCriticalExtensions {
+        handoverToUTRANComplete-va40ext {
+          loggedMeasAvailable true
+        },
+        vb50NonCriticalExtensions {
+          handoverToUTRANComplete-vb50ext {
+            connEstFailInfoAvailable true
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+-- Synthetic offline minimal example for MBMSModificationRequest; opaque NAS/integrity fields are placeholders where applicable.
+example MBMSModificationRequest ::= { }

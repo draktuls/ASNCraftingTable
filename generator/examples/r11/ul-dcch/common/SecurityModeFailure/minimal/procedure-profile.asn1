@@ -1,0 +1,5 @@
+-- Reject an invalid initial security configuration on transaction 1.
+message PDU-definitions.SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause invalidConfiguration : NULL
+}

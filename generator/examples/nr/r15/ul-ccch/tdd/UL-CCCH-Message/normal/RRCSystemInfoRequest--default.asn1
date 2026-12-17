@@ -1,0 +1,8 @@
+value NR-RRC-Definitions.UL-CCCH-Message ::= {
+  message c1 : rrcSystemInfoRequest : {
+    criticalExtensions rrcSystemInfoRequest : {
+      requested-SI-List '40000000'H,
+      spare '000'H
+    }
+  }
+}

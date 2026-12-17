@@ -1,0 +1,15 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message measurementReport : {
+    measurementIdentity 8,
+    measuredResults intraFreqMeasuredResultsList : {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 17
+          },
+          cpich-RSCP 64
+        }
+      }
+    }
+  }
+}

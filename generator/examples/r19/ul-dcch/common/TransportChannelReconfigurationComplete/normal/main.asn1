@@ -1,0 +1,5 @@
+-- Normal completion includes an activation-time report for the applied configuration.
+example TransportChannelReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 1,
+  count-C-ActivationTime 12
+}

@@ -1,0 +1,25 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib19-v1250 : {
+        discConfig-r12 {
+          discRxPool-r12 {
+            {
+              cp-Len-r12 normal,
+              discPeriod-r12 rf256,
+              numRetx-r12 0,
+              numRepetition-r12 25,
+              tf-ResourceConfig-r12 {
+                prb-Num-r12 50,
+                prb-Start-r12 0,
+                prb-End-r12 0,
+                offsetIndicator-r12 small-r12 : 0,
+                subframeBitmap-r12 bs4-r12 : '0'H
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

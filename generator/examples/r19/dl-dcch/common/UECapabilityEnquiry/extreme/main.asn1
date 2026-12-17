@@ -1,0 +1,73 @@
+-- Synthetic offline extreme example; selected schema choices: r3
+example UECapabilityEnquiry ::= r3 : {
+  ueCapabilityEnquiry-r3 {
+    rrc-TransactionIdentifier 2,
+    capabilityUpdateRequirement {
+      ue-RadioCapabilityFDDUpdateRequirement TRUE,
+      ue-RadioCapabilityTDDUpdateRequirement FALSE,
+      systemSpecificCapUpdateReqList {
+        gsm,
+        gsm,
+        gsm,
+        gsm,
+        gsm,
+        gsm,
+        gsm
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v4b0NonCriticalExtensions {
+      ueCapabilityEnquiry-v4b0ext {
+        capabilityUpdateRequirement-r4-ext {
+          ue-RadioCapabilityUpdateRequirement-TDD128 TRUE
+        }
+      },
+      v590NonCriticalExtensions {
+        ueCapabilityEnquiry-v590ext {
+          systemSpecificCapUpdateReq geranIu
+        },
+        v770NonCriticalExtensions {
+          ueCapabilityEnquiry-v770ext {
+            capabilityUpdateRequirement {
+              ue-RadioCapabilityTDDUpdateRequirement-TDD768 FALSE
+            }
+          },
+          v860NonCriticalExtensions {
+            ueCapabilityEnquiry-v860ext {
+              capabilityUpdateRequirement {
+                systemSpecificCapUpdateReqList {
+                  eutra,
+                  geranIu,
+                  geranIu,
+                  geranIu,
+                  gsm,
+                  geranIu,
+                  gsm,
+                  gsm
+                }
+              }
+            },
+            vaj0NonCriticalExtensions {
+              ueCapabilityEnquiry-vaj0ext {
+                capabilityUpdateRequirement {
+                  eUTRAbandSpecificCapUpdateReqList {
+                    1,
+                    256,
+                    128,
+                    2,
+                    255,
+                    64,
+                    192,
+                    86
+                  }
+                }
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

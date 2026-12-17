@@ -1,0 +1,170 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 32,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value SystemInformationUpdateRequest: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 16383
+      },
+      {
+        id 134,
+        criticality reject,
+        value MIB-SB-SIB-InformationList-SystemInfoUpdateRqst: {
+          {
+            iB-Type sIB15dot3,
+            iB-OC-ID 8,
+            deletionIndicator no-Deletion : {
+              sIB-Originator nodeB,
+              iB-SG-REP rep512,
+              segmentInformationList {
+                id 266,
+                criticality reject,
+                value SegmentInformationListIE-SystemInfoUpdate: {
+                  {
+                    iB-SG-POS 4093,
+                    segment-Type last-segment-short,
+                    iB-SG-DATA '00'H
+                  },
+                  {
+                    iB-SG-POS 1023,
+                    segment-Type subsequent-segment,
+                    iB-SG-DATA 'FFFFFF'H
+                  }
+                }
+              }
+            }
+          },
+          {
+            iB-Type sIB4,
+            iB-OC-ID 2,
+            deletionIndicator no-Deletion : {
+              sIB-Originator cRNC,
+              iB-SG-REP rep32,
+              segmentInformationList {
+                id 266,
+                criticality reject,
+                value SegmentInformationListIE-SystemInfoUpdate: {
+                  {
+                    iB-SG-POS 4093,
+                    segment-Type last-segment-short,
+                    iB-SG-DATA '00'H
+                  },
+                  {
+                    iB-SG-POS 1023,
+                    segment-Type subsequent-segment,
+                    iB-SG-DATA 'FFFFFF'H
+                  },
+                  {
+                    iB-SG-POS 3070,
+                    segment-Type first-segment,
+                    iB-SG-DATA '0000000000'B
+                  },
+                  {
+                    iB-SG-POS 1364,
+                    segment-Type complete-SIB-short,
+                    iB-SG-DATA ''H
+                  },
+                  {
+                    iB-SG-POS 0,
+                    segment-Type last-segment,
+                    iB-SG-DATA 'AAAAAAAA'H
+                  },
+                  {
+                    iB-SG-POS 4094,
+                    segment-Type first-segment-short,
+                    iB-SG-DATA 'FFFF'H
+                  },
+                  {
+                    iB-SG-POS 2047,
+                    segment-Type complete-SIB,
+                    iB-SG-DATA '1'B
+                  }
+                }
+              }
+            }
+          },
+          {
+            iB-Type sIB13dot3,
+            iB-OC-ID 15,
+            deletionIndicator no-Deletion : {
+              sIB-Originator nodeB,
+              iB-SG-REP rep4,
+              segmentInformationList {
+                id 266,
+                criticality reject,
+                value SegmentInformationListIE-SystemInfoUpdate: {
+                  {
+                    iB-SG-POS 4093,
+                    segment-Type last-segment-short,
+                    iB-SG-DATA '00'H
+                  },
+                  {
+                    iB-SG-POS 1023,
+                    segment-Type subsequent-segment,
+                    iB-SG-DATA 'FFFFFF'H
+                  }
+                }
+              }
+            }
+          },
+          {
+            iB-Type sIB6,
+            iB-OC-ID 4,
+            deletionIndicator no-Deletion : {
+              sIB-Originator nodeB,
+              iB-SG-REP rep4096,
+              segmentInformationList {
+                id 266,
+                criticality reject,
+                value SegmentInformationListIE-SystemInfoUpdate: {
+                  {
+                    iB-SG-POS 4093,
+                    segment-Type last-segment-short,
+                    iB-SG-DATA '00'H
+                  },
+                  {
+                    iB-SG-POS 1023,
+                    segment-Type subsequent-segment,
+                    iB-SG-DATA 'FFFFFF'H
+                  },
+                  {
+                    iB-SG-POS 3070,
+                    segment-Type first-segment,
+                    iB-SG-DATA '0000000000'B
+                  },
+                  {
+                    iB-SG-POS 1364,
+                    segment-Type complete-SIB-short,
+                    iB-SG-DATA ''H
+                  },
+                  {
+                    iB-SG-POS 0,
+                    segment-Type last-segment,
+                    iB-SG-DATA 'AAAAAAAA'H
+                  },
+                  {
+                    iB-SG-POS 4094,
+                    segment-Type first-segment-short,
+                    iB-SG-DATA 'FFFF'H
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 9,
+        criticality reject,
+        value BCCH-ModificationTime: 127
+      }
+    }
+  }
+}

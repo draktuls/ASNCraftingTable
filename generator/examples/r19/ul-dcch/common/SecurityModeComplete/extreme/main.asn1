@@ -1,0 +1,29 @@
+-- Synthetic offline extreme example for SecurityModeComplete; opaque NAS/integrity fields are placeholders where applicable.
+example SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 0,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList {
+      5,
+      0,
+      15,
+      7
+    }
+  },
+  rb-UL-CiphActivationTimeInfo {
+    {
+      rb-Identity 24,
+      rlc-SequenceNumber 4094
+    },
+    {
+      rb-Identity 11,
+      rlc-SequenceNumber 1023
+    },
+    {
+      rb-Identity 1,
+      rlc-SequenceNumber 3071
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

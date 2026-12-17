@@ -1,0 +1,58 @@
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; MasterInformationBlock; extreme; fdd.
+message InformationElements.MasterInformationBlock ::= {
+  mib-ValueTag 6,
+  plmn-Type gsm-MAP : {
+    plmn-Identity {
+      mcc {
+        2,
+        6,
+        3
+      },
+      mnc {
+        4,
+        1,
+        8
+      }
+    }
+  },
+  sibSb-ReferenceList {
+    {
+      sibSb-Type sysInfoType16 : {
+        predefinedConfigIdentity 11,
+        predefinedConfigValueTag 14
+      },
+      scheduling {
+        scheduling {
+          segCount 16,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so4,
+            so30,
+            so8,
+            so24,
+            so12,
+            so2,
+            so32
+          }
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType16 : {
+        predefinedConfigIdentity 5,
+        predefinedConfigValueTag 3
+      },
+      scheduling {
+        scheduling {
+          segCount 8,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so4,
+            so30
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

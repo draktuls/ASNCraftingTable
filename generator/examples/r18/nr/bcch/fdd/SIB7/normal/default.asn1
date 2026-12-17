@@ -1,0 +1,8 @@
+value NR-RRC-Definitions.SIB7 ::= {
+  messageIdentifier '1103'H,
+  serialNumber '4010'H,
+  warningMessageSegmentType lastSegment,
+  warningMessageSegmentNumber 0,
+  warningMessageSegment '0054004500530054'H,
+  dataCodingScheme '48'H -- H --
+}

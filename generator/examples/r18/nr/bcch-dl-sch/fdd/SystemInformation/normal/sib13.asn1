@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib13-v1610 : {
+        sl-V2X-ConfigCommon-r16 '80604827100000'H,
+        dummy '00'H,
+        tdd-Config-r16 '2E'H -- . --
+      }
+    }
+  }
+}

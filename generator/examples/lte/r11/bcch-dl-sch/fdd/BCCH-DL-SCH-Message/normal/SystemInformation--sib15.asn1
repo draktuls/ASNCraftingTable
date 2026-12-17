@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib15-v1130 : {
+          mbms-SAI-IntraFreq-r11 {
+            17,
+            23
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            platform: windows
+          - os: ubuntu-22.04
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Check version and release notes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, runpy
+          from pathlib import Path
+
+          tag = os.environ['GITHUB_REF_NAME']
+          version = runpy.run_path('src/generator_pkg/__init__.py')['VERSION']
+          if not re.fullmatch(r'v\d+\.\d+\.\d+', tag) or tag != 'v' + version:
+              raise SystemExit('Version tag must match the package version')
+          if not re.search(r'^## ' + re.escape(version) + r'\s*$', Path('CHANGELOG.md').read_text(encoding='utf-8'), re.M):
+              raise SystemExit('Matching changelog section is missing')
+          PY
+      - name: Install Linux build tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential binutils
+      - name: Install LLVM-MinGW
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'llvm-mingw.zip'
+          $url = 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip'
+          curl.exe --fail --location --retry 3 $url --output $archive
+          if ($LASTEXITCODE -ne 0) { throw 'LLVM-MinGW download failed' }
+          $expected = '89853CEEAE5863C9E69B13576D0DA910B586AFF5B250A3A4C2951CD71B497158'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw 'LLVM-MinGW checksum mismatch'
+          }
+          python -m zipfile -e $archive $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { throw 'LLVM-MinGW extraction failed' }
+          $bin = Join-Path $env:RUNNER_TEMP 'llvm-mingw-20261202-ucrt-x86_64/bin'
+          if (-not (Test-Path (Join-Path $bin 'clang.exe'))) { throw 'clang.exe missing' }
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+      - name: Install Python dependencies and build tools
+        run: python -m pip install -r requirements.txt cmake==3.31.6 ninja==1.11.1.4
+      - name: Build portable release
+        run: python build.py
+      - name: Verify release archive and manifest
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+
+          stem = 'asn-crafting-table-' + os.environ['PLATFORM'] + '-x64'
+          archive = Path('build/portable-releases') / (stem + '.zip')
+          with zipfile.ZipFile(archive) as z:
+              prefix = stem + '/'
+              manifest = json.loads(z.read(prefix + 'MANIFEST.json'))
+              if manifest['version'] != os.environ['GITHUB_REF_NAME'][1:]:
+                  raise SystemExit('Archive version mismatch')
+              for name, expected in manifest['files'].items():
+                  if hashlib.sha256(z.read(prefix + name)).hexdigest() != expected:
+                      raise SystemExit('Archive hash mismatch: ' + name)
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: asn-crafting-table-${{ matrix.platform }}-x64
+          path: build/portable-releases/asn-crafting-table-${{ matrix.platform }}-x64.zip
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: asn-crafting-table-*-x64
+          path: dist
+          merge-multiple: true
+      - name: Extract checked-in release notes
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          version = os.environ['GITHUB_REF_NAME'][1:]
+          text = Path('CHANGELOG.md').read_text(encoding='utf-8')
+          match = re.search(r'^## ' + re.escape(version) + r'\s*\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+          if not match or not match.group(1).strip():
+              raise SystemExit('Release notes missing')
+          Path('release-notes.md').write_text(match.group(1).strip() + '\n', encoding='utf-8')
+          PY
+      - name: Publish both archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="ASN Crafting Table $GITHUB_REF_NAME"
+          release_tags="$(gh release list --json tagName --jq '.[].tagName')"
+          if grep -Fxq "$GITHUB_REF_NAME" <<< "$release_tags"; then
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file release-notes.md
+            gh release upload "$GITHUB_REF_NAME" \
+              dist/asn-crafting-table-windows-x64.zip dist/asn-crafting-table-linux-x64.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag \
+              --title "$title" --notes-file release-notes.md \
+              dist/asn-crafting-table-windows-x64.zip dist/asn-crafting-table-linux-x64.zip
+          fi

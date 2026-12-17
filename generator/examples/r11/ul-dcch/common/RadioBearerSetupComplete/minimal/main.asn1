@@ -1,0 +1,3 @@
+example RadioBearerSetupComplete ::= {
+  rrc-TransactionIdentifier 0
+}

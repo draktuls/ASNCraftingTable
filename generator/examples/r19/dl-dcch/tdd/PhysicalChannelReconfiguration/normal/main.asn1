@@ -1,0 +1,8 @@
+-- Synthetic offline normal example; selected schema choices: r3, tdd
+example PhysicalChannelReconfiguration ::= r3 : {
+  physicalChannelReconfiguration-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-FACH,
+    modeSpecificInfo tdd : NULL
+  }
+}

@@ -1,0 +1,8 @@
+value EUTRA-RRC-Definitions.DL-DCCH-Message ::= {
+  message c1 : dlInformationTransfer : {
+    rrc-TransactionIdentifier 3,
+    criticalExtensions c1 : dlInformationTransfer-r8 : {
+      dedicatedInfoType dedicatedInfoNAS : '075504'H
+    }
+  }
+}

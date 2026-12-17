@@ -1,0 +1,37 @@
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType5; normal; fdd.
+message InformationElements.SysInfoType5 ::= {
+  sib6indicator FALSE,
+  pich-PowerOffset 0,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset 0
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo fdd : {
+          availableSignatures '0000'H --  --,
+          availableSF sfpr64,
+          preambleScramblingCodeWordNumber 0,
+          puncturingLimit pl0-68,
+          availableSubChannelNumbers '000'H --  --
+        }
+      },
+      transportChannelIdentity 16,
+      modeSpecificInfo fdd : { }
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 0,
+          pilotSymbolExistence FALSE,
+          tfci-Existence FALSE,
+          positionFixedOrFlexible fixed
+        }
+      }
+    }
+  }
+}

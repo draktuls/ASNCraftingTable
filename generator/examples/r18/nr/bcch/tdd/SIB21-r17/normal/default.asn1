@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.SIB21-r17 ::= {
+  mbs-FSAI-IntraFreq-r17 {
+    '000000'H
+  }
+}

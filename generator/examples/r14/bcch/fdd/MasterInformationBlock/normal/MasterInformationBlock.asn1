@@ -1,0 +1,27 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; MasterInformationBlock; normal; fdd.
+message InformationElements.MasterInformationBlock ::= {
+  mib-ValueTag 4,
+  plmn-Type gsm-MAP : {
+    plmn-Identity {
+      mcc {
+        0,
+        0,
+        0
+      },
+      mnc {
+        0,
+        0
+      }
+    }
+  },
+  sibSb-ReferenceList {
+    {
+      sibSb-Type sysInfoType1 : 128,
+      scheduling {
+        scheduling {
+          sib-Pos rep4 : 0
+        }
+      }
+    }
+  }
+}

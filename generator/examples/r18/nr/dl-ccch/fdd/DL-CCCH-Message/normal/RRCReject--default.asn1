@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.DL-CCCH-Message ::= {
+  message c1 : rrcReject : {
+    criticalExtensions rrcReject : {
+      waitTime 5
+    }
+  }
+}

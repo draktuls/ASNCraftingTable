@@ -1,0 +1,89 @@
+-- TDD member of a mixed-mode pair.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType16; normal; tdd.
+message InformationElements.SysInfoType16 ::= {
+  preDefinedRadioConfiguration {
+    predefinedRB-Configuration {
+      re-EstablishmentTimer useT314,
+      srb-InformationList {
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      },
+      rb-InformationList {
+        {
+          rb-Identity 16,
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      }
+    },
+    preDefTransChConfiguration {
+      ul-CommonTransChInfo { },
+      ul-AddReconfTrChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 16,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      dl-CommonTransChInfo {
+        modeSpecificInfo tdd : { }
+      },
+      dl-TrChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 16,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      }
+    },
+    preDefPhyChConfiguration {
+      ul-DPCH-InfoPredef {
+        ul-DPCH-PowerControlInfo tdd : {
+          dpch-ConstantValue 0
+        },
+        modeSpecificInfo tdd : {
+          commonTimeslotInfo {
+            secondInterleavingMode frameRelated,
+            puncturingLimit pl0-68
+          }
+        }
+      }
+    }
+  }
+}

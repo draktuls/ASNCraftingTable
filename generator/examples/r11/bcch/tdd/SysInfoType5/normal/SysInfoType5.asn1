@@ -1,0 +1,52 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType5; normal; tdd.
+message InformationElements.SysInfoType5 ::= {
+  sib6indicator FALSE,
+  pich-PowerOffset 0,
+  modeSpecificInfo tdd : {
+    openLoopPowerControl-TDD {
+      primaryCCPCH-TX-Power 24,
+      prach-ConstantValue 0,
+      dpch-ConstantValue 0
+    }
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo tdd : {
+          timeslot 0,
+          channelisationCodeList sf8 : {
+            cc8-4
+          },
+          prach-Midamble direct
+        }
+      },
+      transportChannelIdentity 16,
+      modeSpecificInfo tdd : NULL
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo tdd : {
+          commonTimeslotInfo {
+            secondInterleavingMode frameRelated,
+            puncturingLimit pl0-68
+          },
+          individualTimeslotInfo {
+            timeslotNumber 0,
+            tfci-Existence FALSE,
+            midambleShiftAndBurstType {
+              burstType type1 : {
+                midambleConfigurationBurstType1and3 ms8,
+                midambleAllocationMode defaultMidamble : NULL
+              }
+            }
+          },
+          channelisationCode {
+            cc16-8
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 14,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseFDD: {
+    protocolIEs {
+      {
+        id 134,
+        criticality ignore,
+        value RL-InformationResponseList-RL-AdditionRspFDD: {
+          {
+            id 130,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-AdditionRspFDD: {
+              rL-ID 0,
+              rL-Set-ID 0,
+              sAI {
+                pLMN-Identity '00F110'H,
+                lAC '0000'H,
+                sAC '0000'H
+              },
+              received-total-wide-band-power 0,
+              dl-CodeInformation {
+                id 54,
+                criticality ignore,
+                value FDD-DL-CodeInformation: {
+                  {
+                    dl-ScramblingCode 0,
+                    fDD-DL-ChannelisationCodeNumber 0
+                  }
+                }
+              },
+              diversityIndication combining : {
+                rL-ID 0
+              },
+              sSDT-SupportIndicator not-Used-sSDT-supported,
+              minUL-SIR -82,
+              maxUL-SIR -82,
+              maximumAllowedULTxPower -50,
+              maximumDLTxPower -350,
+              minimumDLTxPower -350,
+              pC-Preamble 0,
+              sRB-Delay 0,
+              primaryCPICH-Power -100
+            }
+          }
+        }
+      }
+    }
+  }
+}

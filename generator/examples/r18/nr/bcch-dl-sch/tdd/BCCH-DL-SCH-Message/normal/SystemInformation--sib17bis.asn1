@@ -1,0 +1,13 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib17bis-v1820 : {
+          segmentNumber-r18 0,
+          segmentType-r18 lastSegment,
+          segmentContainer-r18 '23'H -- # --
+        }
+      }
+    }
+  }
+}

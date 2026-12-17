@@ -1,0 +1,7 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message assistanceDataDelivery : r3 : {
+    assistanceDataDelivery-r3 {
+      rrc-TransactionIdentifier 0
+    }
+  }
+}

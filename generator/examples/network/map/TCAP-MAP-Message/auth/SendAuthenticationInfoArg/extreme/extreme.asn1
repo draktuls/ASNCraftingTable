@@ -1,0 +1,24 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= begin : {
+  otid '214365'H -- !Ce --,
+  components {
+    basicROS : invoke : {
+      invokeId present : 1,
+      opcode local : 56,
+      argument SendAuthenticationInfoArg: {
+        imsi '00010100000000F1'H,
+        numberOfRequestedVectors 1,
+        segmentationProhibited NULL,
+        immediateResponsePreferred NULL,
+        re-synchronisationInfo {
+          rand '112233445566778899AABBCCDDEEFF00'H,
+          auts '1111111111111111111111111111'H
+        },
+        requestingNodeType vlr,
+        requestingPLMN-Id '111111'H,
+        numberOfRequestedAdditional-Vectors 1,
+        additionalVectorsAreForEPS NULL,
+        ueUsageTypeRequestIndication NULL
+      }
+    }
+  }
+}

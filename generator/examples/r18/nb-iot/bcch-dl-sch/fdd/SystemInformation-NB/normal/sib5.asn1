@@ -1,0 +1,17 @@
+value NBIOT-RRC-Definitions.SystemInformation-NB ::= {
+  criticalExtensions systemInformation-r13 : {
+    sib-TypeAndInfo-r13 {
+      sib5-r13 : {
+        interFreqCarrierFreqList-r13 {
+          {
+            dl-CarrierFreq-r13 {
+              carrierFreq-r13 6300
+            },
+            q-RxLevMin-r13 -46
+          }
+        },
+        t-Reselection-r13 s9
+      }
+    }
+  }
+}

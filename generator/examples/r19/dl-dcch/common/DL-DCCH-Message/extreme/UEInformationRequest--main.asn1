@@ -1,0 +1,12 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message ueInformationRequest : {
+    rrc-TransactionIdentifier 2,
+    criticalExtensions r10 : {
+      ueInformationRequest-r10 {
+        loggedMeasReportRequest true,
+        loggedANRReportRequest true
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

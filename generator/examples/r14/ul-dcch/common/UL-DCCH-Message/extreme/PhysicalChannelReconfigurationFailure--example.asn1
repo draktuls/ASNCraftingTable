@@ -1,0 +1,13 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message physicalChannelReconfigurationFailure : {
+    rrc-TransactionIdentifier 2,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageTypeNonexistent
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 27,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupFailureTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1
+      },
+      {
+        id 329,
+        criticality ignore,
+        value CauseLevel-RL-SetupFailureTDD: generalCause : {
+          cause radioNetwork : bCCH-scheduling-error
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 127,
+            ddMode fdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 63,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 127
+            }
+          }
+        }
+      }
+    }
+  }
+}

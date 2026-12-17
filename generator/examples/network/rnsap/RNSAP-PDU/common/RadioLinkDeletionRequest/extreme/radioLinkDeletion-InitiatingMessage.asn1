@@ -1,0 +1,25 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 15,
+    ddMode common
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkDeletionRequest: {
+    protocolIEs {
+      {
+        id 125,
+        criticality notify,
+        value RL-InformationList-RL-DeletionRqst: {
+          {
+            id 114,
+            criticality notify,
+            value RL-Information-RL-DeletionRqst: {
+              rL-ID 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

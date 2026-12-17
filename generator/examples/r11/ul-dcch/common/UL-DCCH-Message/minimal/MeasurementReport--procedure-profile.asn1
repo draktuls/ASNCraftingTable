@@ -1,0 +1,9 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '55667799'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message measurementReport : {
+    measurementIdentity 2
+  }
+}

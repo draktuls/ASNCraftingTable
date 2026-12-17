@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib29-v1610 : {
+          resourceReservationConfigCommonDL-r16 {
+            periodicityStartPos-r16 periodicity10ms : NULL,
+            slotBitmap-r16 slotPattern10ms : '00000'H
+          }
+        }
+      }
+    }
+  }
+}

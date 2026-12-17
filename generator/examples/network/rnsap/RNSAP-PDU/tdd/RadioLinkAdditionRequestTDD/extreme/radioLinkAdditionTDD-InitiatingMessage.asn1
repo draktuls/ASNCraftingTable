@@ -1,0 +1,41 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 14,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestTDD: {
+    protocolIEs {
+      {
+        id 113,
+        criticality reject,
+        value RL-Information-RL-AdditionRqstTDD: {
+          rL-ID 0,
+          c-ID 0,
+          frameOffset 63,
+          diversityControlField must,
+          primaryCCPCH-RSCP 0,
+          dL-TimeSlot-ISCP-Info {
+            {
+              timeSlot 3,
+              dL-TimeslotISCP 30
+            },
+            {
+              timeSlot 10,
+              dL-TimeslotISCP 0
+            },
+            {
+              timeSlot 4,
+              dL-TimeslotISCP 91
+            },
+            {
+              timeSlot 0,
+              dL-TimeslotISCP 45
+            }
+          }
+        }
+      }
+    }
+  }
+}

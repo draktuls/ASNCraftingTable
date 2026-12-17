@@ -1,0 +1,14 @@
+-- Successful refresh for the full command, with uplink activation times for SRBs 1 through 4.
+-- The transparent-mode bearer uses the DPCH activation time from the command.
+message PDU-definitions.SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 1,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList { 6, 0, 9, 10 }
+  },
+  rb-UL-CiphActivationTimeInfo {
+    { rb-Identity 1, rlc-SequenceNumber 28 },
+    { rb-Identity 2, rlc-SequenceNumber 40 },
+    { rb-Identity 3, rlc-SequenceNumber 26 },
+    { rb-Identity 4, rlc-SequenceNumber 30 }
+  }
+}

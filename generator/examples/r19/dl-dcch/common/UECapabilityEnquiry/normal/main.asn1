@@ -1,0 +1,13 @@
+-- Reused checked-in authored R3 procedure example; synthetic offline fixture.
+example UECapabilityEnquiry ::= r3 : {
+  ueCapabilityEnquiry-r3 {
+    rrc-TransactionIdentifier 2,
+    capabilityUpdateRequirement {
+      ue-RadioCapabilityFDDUpdateRequirement TRUE,
+      ue-RadioCapabilityTDDUpdateRequirement FALSE,
+      systemSpecificCapUpdateReqList {
+        gsm
+      }
+    }
+  }
+}

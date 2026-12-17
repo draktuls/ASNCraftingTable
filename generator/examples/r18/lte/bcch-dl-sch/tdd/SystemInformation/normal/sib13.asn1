@@ -1,0 +1,27 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib13-v920 : {
+        mbsfn-AreaInfoList-r9 {
+          {
+            mbsfn-AreaId-r9 0,
+            non-MBSFNregionLength s1,
+            notificationIndicator-r9 0,
+            mcch-Config-r9 {
+              mcch-RepetitionPeriod-r9 rf64,
+              mcch-Offset-r9 0,
+              mcch-ModificationPeriod-r9 rf512,
+              sf-AllocInfo-r9 '000000'B,
+              signallingMCS-r9 n7
+            }
+          }
+        },
+        notificationConfig-r9 {
+          notificationRepetitionCoeff-r9 n2,
+          notificationOffset-r9 0,
+          notificationSF-Index-r9 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,795 @@
+-- Synthetic offline codec fixture; identifiers and capability payloads are examples.
+example InterRATHandoverInfo ::= {
+  predefinedConfigStatusList present : {
+    other : storedWithDifferentValueTag : 11,
+    other : storedWithDifferentValueTag : 5,
+    other : storedWithDifferentValueTag : 0,
+    other : storedWithDifferentValueTag : 15,
+    other : storedWithDifferentValueTag : 7,
+    other : storedWithDifferentValueTag : 1,
+    other : storedWithDifferentValueTag : 14,
+    other : storedWithDifferentValueTag : 3,
+    other : storedWithDifferentValueTag : 11,
+    other : storedWithDifferentValueTag : 5,
+    other : storedWithDifferentValueTag : 0,
+    other : storedWithDifferentValueTag : 15,
+    other : storedWithDifferentValueTag : 7,
+    other : storedWithDifferentValueTag : 1,
+    other : storedWithDifferentValueTag : 14,
+    other : storedWithDifferentValueTag : 3
+  },
+  uE-SecurityInformation present : {
+    start-CS 'FFFFF'H
+  },
+  ue-CapabilityContainer present : 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+  v390NonCriticalExtensions present : {
+    interRATHandoverInfo-v390ext {
+      ue-RadioAccessCapability-v380ext {
+        ue-PositioningCapabilityExt-v380 {
+          rx-tx-TimeDifferenceType2Capable FALSE
+        }
+      },
+      dl-PhysChCapabilityFDD-v380ext { }
+    },
+    v3a0NonCriticalExtensions {
+      interRATHandoverInfo-v3a0ext {
+        ue-RadioAccessCapability-v3a0ext {
+          ue-PositioningCapabilityExt-v3a0 {
+            validity-CellPCH-UraPCH true
+          }
+        }
+      },
+      laterNonCriticalExtensions {
+        interRATHandoverInfo-v3d0ext {
+          uESpecificBehaviourInformation1interRAT 'FF'H
+        },
+        v3g0NonCriticalExtensions {
+          interRATHandoverInfo-v3g0ext {
+            ue-RadioAccessCapability-v3g0ext {
+              ue-PositioningCapabilityExt-v3g0 {
+                sfn-sfnType2Capability true
+              }
+            }
+          },
+          v4b0NonCriticalExtensions {
+            interRATHandoverInfo-v4b0ext {
+              accessStratumReleaseIndicator rel-8
+            },
+            v4d0NonCriticalExtensions {
+              interRATHandoverInfo-v4d0ext {
+                tdd128-RF-Capability abc
+              },
+              v590NonCriticalExtensions {
+                interRATHandoverInfo-v590ext {
+                  predefinedConfigStatusListComp {
+                    setsWithDifferentValueTag {
+                      {
+                        startPosition 7,
+                        valueTagList {
+                          11,
+                          5,
+                          0,
+                          15
+                        }
+                      },
+                      {
+                        startPosition 3,
+                        valueTagList {
+                          11,
+                          5
+                        }
+                      }
+                    },
+                    otherEntries {
+                      other : storedWithDifferentValueTag : 1,
+                      other : storedWithDifferentValueTag : 14
+                    }
+                  },
+                  ue-RadioAccessCapabilityComp {
+                    totalAM-RLCMemoryExceeds10kB FALSE,
+                    rf-CapabilityComp {
+                      fdd supported : {
+                        notSupported,
+                        notSupported,
+                        default-TxRx-separation
+                      },
+                      tdd384-RF-Capability supported : bc,
+                      tdd128-RF-Capability supported : ac
+                    }
+                  }
+                },
+                v690NonCriticalExtensions {
+                  interRATHandoverInfo-v690ext {
+                    ue-SecurityInformation2 {
+                      start-PS '00000'H
+                    },
+                    ue-RadioAccessCapabilityComp {
+                      rf-CapabilityFDDComp {
+                        notSupported,
+                        default-TxRx-separation,
+                        notSupported,
+                        default-TxRx-separation
+                      }
+                    },
+                    ue-RadioAccessCapabilityComp2 {
+                      fddPhysicalChannelCapab-hspdsch-edch {
+                        dl-CapabilityWithSimultaneousHS-DSCHConfig kbps64,
+                        physicalChannelCapabComp-hspdsch-r6 22,
+                        physicalChannelCapability-edch-r6 {
+                          fdd-edch supported : {
+                            edch-PhysicalLayerCategory 12
+                          }
+                        }
+                      }
+                    }
+                  },
+                  v6b0NonCriticalExtensions {
+                    interRATHandoverInfo-v6b0ext {
+                      supportForSIB11bis true
+                    },
+                    v6e0NonCriticalExtensions {
+                      interRATHandoverInfo-v6e0ext {
+                        supportForFDPCH true
+                      },
+                      v770NonCriticalExtensions {
+                        interRATHandoverInfo-v770ext {
+                          ue-RadioAccessCapabilityInfo {
+                            rf-Capability {
+                              tdd384RF-Capability abcd,
+                              tdd768RF-Capability {
+                                ue-PowerClass 3,
+                                radioFrequencyBandTDDList abd
+                              },
+                              tdd128RF-Capability bc
+                            },
+                            physicalChannelCapability {
+                              tddPhysChCapability-768 {
+                                downlinkPhysChCapability {
+                                  maxTS-PerFrame 7,
+                                  maxPhysChPerFrame 336,
+                                  minimumSF sf32,
+                                  supportOfPDSCH TRUE,
+                                  maxPhysChPerTS 8
+                                },
+                                uplinkPhysChCapability {
+                                  maxTS-PerFrame 2,
+                                  maxPhysChPerTimeslot ts1,
+                                  minimumSF sf2,
+                                  supportOfPUSCH FALSE
+                                }
+                              },
+                              tddPhysChCapability-128 {
+                                uplinkPhysChCapability {
+                                  maxPhysChPerTimeslot 3
+                                }
+                              }
+                            },
+                            ganssSupportIndication true,
+                            mac-ehsSupport true,
+                            ue-SpecificCapabilityInformation nFMc-TriRx-UniTx
+                          },
+                          ue-RadioAccessCapabilityComp {
+                            rf-CapabilityComp {
+                              tdd384-RF-Capability bc,
+                              tdd768-RF-Capability supported : d,
+                              tdd128-RF-Capability bc
+                            },
+                            securityCapabilityIndication true,
+                            ganssSupportIndication true,
+                            mac-ehsSupport true
+                          },
+                          ue-RadioAccessCapabilityComp2 {
+                            hsdsch-physical-layer-category-ext 5,
+                            edch-PhysicalLayerCategory-extension 7,
+                            hsscchlessHsdschOperation true,
+                            enhancedFdpch true,
+                            hsdschReception-CellFach true,
+                            hsdschReception-CellUraPch true,
+                            discontinuousDpcchTransmission true,
+                            slotFormat4 true,
+                            pdcp-Capability {
+                              supportForCSVoiceoverHSPA true
+                            }
+                          }
+                        },
+                        v790nonCriticalExtensions {
+                          interRATHandoverInfo-v790ext {
+                            supportForEDPCCHPowerBoosting true
+                          },
+                          v860NonCriticalExtensions {
+                            interRATHandoverInfo-v860ext {
+                              ue-RadioAccessCapabilityInfo {
+                                ue-RadioAccessCapabBandFDDList3 {
+                                  {
+                                    radioFrequencyBandFDD extension-indicator,
+                                    radioFrequencyBandFDD2 bandVIII,
+                                    measurementCapability3 {
+                                      compressedModeMeasCapabEUTRAList {
+                                        {
+                                          radioFrequencyBandEUTRA 1,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 64,
+                                          compressedMode FALSE
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    radioFrequencyBandFDD bandVI,
+                                    radioFrequencyBandFDD2 extension-indicator,
+                                    measurementCapability3 {
+                                      compressedModeMeasCapabEUTRAList {
+                                        {
+                                          radioFrequencyBandEUTRA 1,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 64,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 32,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 2,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 63,
+                                          compressedMode TRUE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 16,
+                                          compressedMode FALSE
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    radioFrequencyBandFDD fdd1900,
+                                    radioFrequencyBandFDD2 bandXV,
+                                    measurementCapability3 {
+                                      compressedModeMeasCapabEUTRAList {
+                                        {
+                                          radioFrequencyBandEUTRA 1,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 64,
+                                          compressedMode FALSE
+                                        },
+                                        {
+                                          radioFrequencyBandEUTRA 32,
+                                          compressedMode FALSE
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    radioFrequencyBandFDD bandVII,
+                                    radioFrequencyBandFDD2 bandIX,
+                                    measurementCapability3 {
+                                      compressedModeMeasCapabEUTRAList {
+                                        {
+                                          radioFrequencyBandEUTRA 1,
+                                          compressedMode FALSE
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              ue-RadioAccessCapabilityComp2 {
+                                hsdsch-physical-layer-category-ext2 22,
+                                supportOfMACiis true
+                              }
+                            },
+                            v880NonCriticalExtensions {
+                              interRATHandoverInfo-v880ext {
+                                ue-RadioAccessCapabilityInfo {
+                                  supportForPriorityReselectionInUTRAN true
+                                },
+                                ue-RadioAccessCapabilityInfo-TDD128 {
+                                  tdd128RF-Capability {
+                                    h,
+                                    e,
+                                    p,
+                                    j
+                                  },
+                                  supportOfSFModeForHSPDSCHDualStream sf1,
+                                  supportOfCommonEDCH true,
+                                  supportOfMACiis true,
+                                  supportOfSPSOperation true,
+                                  supportOfControlChannelDRXOperation true
+                                }
+                              },
+                              v920NonCriticalExtensions {
+                                interRATHandoverInfo-v920ext {
+                                  ue-RadioAccessCapabilityInfo {
+                                    supportOfenhancedTS0 true
+                                  },
+                                  ue-RadioAccessCapabilityComp2 {
+                                    hsdsch-physical-layer-category-ext3 25,
+                                    edch-PhysicalLayerCategory-extension2 8
+                                  }
+                                },
+                                v8b0NonCriticalExtensions {
+                                  interRATHandoverInfo-v8b0ext {
+                                    ue-RadioAccessCapabilityInfo {
+                                      measurementCapabilityTDD {
+                                        idleIntervalMeasCapabEUTRAList {
+                                          {
+                                            radioFrequencyBandEUTRA 32,
+                                            idleInterval FALSE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 2,
+                                            idleInterval FALSE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 63,
+                                            idleInterval TRUE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 16,
+                                            idleInterval FALSE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 48,
+                                            idleInterval TRUE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 22,
+                                            idleInterval FALSE
+                                          },
+                                          {
+                                            radioFrequencyBandEUTRA 1,
+                                            idleInterval FALSE
+                                          }
+                                        }
+                                      },
+                                      hSDSCH-physical-layer-category-extension 22
+                                    }
+                                  },
+                                  v950NonCriticalExtensions {
+                                    interRATHandoverInfo-v950ext {
+                                      pdcp-Capability {
+                                        supportForRfc3095 supported : {
+                                          maxROHC-ContextSessions s32,
+                                          reverseCompressionDepth 49151
+                                        }
+                                      }
+                                    },
+                                    va40NonCriticalExtensions {
+                                      interRATHandoverInfo-va40ext {
+                                        ue-RadioAccessCapabilityInfo {
+                                          ue-RadioAccessCapabBandFDDList4 {
+                                            {
+                                              radioFrequencyBandFDD fdd2100,
+                                              radioFrequencyBandFDD2 bandXI,
+                                              radioFrequencyBandFDD3 bandXXV,
+                                              additionalSecondaryCells a1,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD extension-indicator,
+                                              radioFrequencyBandFDD2 bandXIX,
+                                              radioFrequencyBandFDD3 extension-indicator,
+                                              additionalSecondaryCells a1,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-2c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD bandVI,
+                                              radioFrequencyBandFDD2 bandXIII,
+                                              radioFrequencyBandFDD3 bandXXVI,
+                                              additionalSecondaryCells a2,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-2c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD fdd1900,
+                                              radioFrequencyBandFDD2 bandVIII,
+                                              radioFrequencyBandFDD3 bandXXVI,
+                                              additionalSecondaryCells a1,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-2c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD bandVII,
+                                              radioFrequencyBandFDD2 extension-indicator,
+                                              radioFrequencyBandFDD3 bandXXXII,
+                                              additionalSecondaryCells a2,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-2c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD fdd1900,
+                                              radioFrequencyBandFDD2 bandXV,
+                                              radioFrequencyBandFDD3 bandXXV,
+                                              additionalSecondaryCells a1,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            },
+                                            {
+                                              radioFrequencyBandFDD bandV,
+                                              radioFrequencyBandFDD2 bandIX,
+                                              radioFrequencyBandFDD3 bandXXXII,
+                                              additionalSecondaryCells a1,
+                                              nonContiguousMultiCellCombinationList {
+                                                {
+                                                  aggregatedCells nc-3c,
+                                                  gapSize tenMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                },
+                                                {
+                                                  aggregatedCells nc-2c,
+                                                  gapSize fiveMHz,
+                                                  nonContiguousMultiCellCombination22 true,
+                                                  nonContiguousMultiCellCombination31-13 true
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        ue-RadioAccessCapabilityComp2 {
+                                          hsdsch-physical-layer-category-ext4 29,
+                                          hsdsch-physical-layer-category-ext5 31
+                                        }
+                                      },
+                                      va80NonCriticalExtensions {
+                                        interRATHandoverInfo-va80ext {
+                                          ue-RadioAccessCapabilityInfo-va80ext {
+                                            ue-RadioAccessCapabBandFDDList4-va60ext {
+                                              {
+                                                supportofULOLTD true
+                                              },
+                                              {
+                                                supportofULOLTD true
+                                              },
+                                              {
+                                                supportofULOLTD true
+                                              },
+                                              {
+                                                supportofULOLTD true
+                                              }
+                                            },
+                                            ue-RadioAccessCapabBandFDDList4-va80ext {
+                                              {
+                                                radioFrequencyBandFDD fdd1900,
+                                                radioFrequencyBandFDD2 bandXI,
+                                                radioFrequencyBandFDD3 extension-indicator,
+                                                additionalSecondaryCells a1,
+                                                nonContiguousMultiCellCombinationList {
+                                                  {
+                                                    aggregatedCells nc-3c,
+                                                    gapSize anyGapSize,
+                                                    nonContiguousMultiCellCombination22 true,
+                                                    nonContiguousMultiCellCombination31-13 true
+                                                  }
+                                                },
+                                                supportofULOLTD true
+                                              },
+                                              {
+                                                radioFrequencyBandFDD bandVII,
+                                                radioFrequencyBandFDD2 bandXIX,
+                                                radioFrequencyBandFDD3 bandXXVI,
+                                                additionalSecondaryCells a2,
+                                                nonContiguousMultiCellCombinationList {
+                                                  {
+                                                    aggregatedCells nc-3c,
+                                                    gapSize anyGapSize,
+                                                    nonContiguousMultiCellCombination22 true,
+                                                    nonContiguousMultiCellCombination31-13 true
+                                                  }
+                                                },
+                                                supportofULOLTD true
+                                              }
+                                            }
+                                          }
+                                        },
+                                        vb50NonCriticalExtensions {
+                                          interRATHandoverInfo-vb50ext {
+                                            ue-RadioAccessCapabilityInfo-vb50ext {
+                                              ue-RadioAccessCapabBandFDDList6 {
+                                                {
+                                                  radioFrequencyBandFDD bandVII,
+                                                  radioFrequencyBandFDD2 bandVIII,
+                                                  radioFrequencyBandFDD3 bandXXV,
+                                                  additionalSecondaryCells2 a5,
+                                                  supportOfULCLTD true,
+                                                  multiflowCapability {
+                                                    numberOfCells 5,
+                                                    numberOfFrequencies 2,
+                                                    mimo single-stream,
+                                                    nonContiguousCapability {
+                                                      gapSize fiveMHz
+                                                    }
+                                                  },
+                                                  mimo4x4CapabilityBand true,
+                                                  supportOfULMIMO true,
+                                                  measurementCapability5 {
+                                                    compressedModeMeasCapabEUTRAList {
+                                                      {
+                                                        radioFrequencyBandEUTRA 256
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 160
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 66
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 255
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 112
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 208
+                                                      }
+                                                    }
+                                                  },
+                                                  freqSpecificCompressedModeForNonContiguous true
+                                                },
+                                                {
+                                                  radioFrequencyBandFDD fdd1900,
+                                                  radioFrequencyBandFDD2 extension-indicator,
+                                                  radioFrequencyBandFDD3 bandXXXII,
+                                                  additionalSecondaryCells2 a3,
+                                                  supportOfULCLTD true,
+                                                  multiflowCapability {
+                                                    numberOfCells 3,
+                                                    numberOfFrequencies 1,
+                                                    mimo dual-stream,
+                                                    nonContiguousCapability {
+                                                      gapSize fiveMHz
+                                                    }
+                                                  },
+                                                  mimo4x4CapabilityBand true,
+                                                  supportOfULMIMO true,
+                                                  measurementCapability5 {
+                                                    compressedModeMeasCapabEUTRAList {
+                                                      {
+                                                        radioFrequencyBandEUTRA 256
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 160
+                                                      },
+                                                      {
+                                                        radioFrequencyBandEUTRA 66
+                                                      }
+                                                    }
+                                                  },
+                                                  freqSpecificCompressedModeForNonContiguous true
+                                                }
+                                              }
+                                            },
+                                            ue-RadioAccessCapabilityComp2 {
+                                              hsdsch-physical-layer-category-ext6 34,
+                                              hsdsch-physical-layer-category-ext7 35,
+                                              hsdsch-physical-layer-category-ext8 37,
+                                              edch-PhysicalLayerCategory-extension3 12,
+                                              supportOfHSDPCCHPowerOffsetExtension true
+                                            },
+                                            ue-RadioAccessCapabilityInfo-TDD128 {
+                                              measurementCapabilityTDD {
+                                                idleIntervalMeasCapabEUTRAList {
+                                                  {
+                                                    radioFrequencyBandEUTRA 112
+                                                  },
+                                                  {
+                                                    radioFrequencyBandEUTRA 208
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          vb70NonCriticalExtensions {
+                                            interRATHandoverInfo-vb70ext {
+                                              ue-RadioAccessCapabilityInfo-vb70ext {
+                                                ue-RadioAccessCapabBandFDDList7 {
+                                                  {
+                                                    radioFrequencyBandFDD fdd2100,
+                                                    radioFrequencyBandFDD2 bandVIII,
+                                                    radioFrequencyBandFDD3 bandXXVI,
+                                                    measurementCapability6 {
+                                                      compressedModeMeasCapabEUTRAList {
+                                                        {
+                                                          radioFrequencyBandEUTRA 255,
+                                                          compressedMode FALSE
+                                                        },
+                                                        {
+                                                          radioFrequencyBandEUTRA 64,
+                                                          compressedMode TRUE
+                                                        },
+                                                        {
+                                                          radioFrequencyBandEUTRA 192,
+                                                          compressedMode FALSE
+                                                        },
+                                                        {
+                                                          radioFrequencyBandEUTRA 86,
+                                                          compressedMode FALSE
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  {
+                                                    radioFrequencyBandFDD extension-indicator,
+                                                    radioFrequencyBandFDD2 extension-indicator,
+                                                    radioFrequencyBandFDD3 bandXXV,
+                                                    measurementCapability6 {
+                                                      compressedModeMeasCapabEUTRAList {
+                                                        {
+                                                          radioFrequencyBandEUTRA 255,
+                                                          compressedMode FALSE
+                                                        },
+                                                        {
+                                                          radioFrequencyBandEUTRA 64,
+                                                          compressedMode TRUE
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            laterNonCriticalExtensions {
+                                              interRATHandoverInfo-vbc0ext {
+                                                ue-RadioAccessCapabilityInfo-vbc0ext {
+                                                  interRATsupportMultiCellConfiguration true,
+                                                  ue-RadioAccessCapabBandCombList {
+                                                    64,
+                                                    192
+                                                  },
+                                                  ue-RadioAccessCapabBandCombList-va40ext {
+                                                    {
+                                                      carrierCombination12 TRUE,
+                                                      carrierCombination21 FALSE,
+                                                      carrierCombination13 FALSE,
+                                                      carrierCombination31 TRUE,
+                                                      carrierCombination22 FALSE
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              vc50NonCriticalExtensions {
+                                                interRATHandoverInfo-vc50ext {
+                                                  ue-RadioAccessCapabilityComp2 {
+                                                    supportofDsacAndPpacInCellDch true,
+                                                    supportforDCHEnhancements basic,
+                                                    simultaneousSupportforDCHEnhancementsAndCM true,
+                                                    simultaneousSupportforDCHEnhancementsAndDPCCHDiscntTx true
+                                                  }
+                                                },
+                                                vd20NonCriticalExtensions {
+                                                  interRATHandoverInfo-vd20ext {
+                                                    ue-RadioAccessCapabilityInfo {
+                                                      ue-RadioAccessCapabBandCombList {
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        },
+                                                        {
+                                                          dualBandDualCellEdchIndication true
+                                                        }
+                                                      }
+                                                    },
+                                                    ue-RadioAccessCapabilityComp2 {
+                                                      supportOfDualCellEDCHwithDPDCH true
+                                                    }
+                                                  },
+                                                  nonCriticalExtensions { }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

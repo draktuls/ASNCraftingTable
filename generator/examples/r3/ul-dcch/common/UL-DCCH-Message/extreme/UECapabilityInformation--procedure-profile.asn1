@@ -1,0 +1,161 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '44556677'H -- DUfw --,
+    rrc-MessageSequenceNumber 0
+  },
+  message ueCapabilityInformation : {
+    rrc-TransactionIdentifier 2,
+    ue-RadioAccessCapability {
+      accessStratumReleaseIndicator r99,
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 notSupported : NULL
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb10,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am4
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b640,
+          maxConvCodeBitsReceived b640,
+          turboDecodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          maxSimultaneousCCTrCH-Count 1,
+          maxReceivedTransportBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b640,
+          maxConvCodeBitsTransmitted b640,
+          turboEncodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        }
+      },
+      rf-Capability {
+        fddRF-Capability {
+          ue-PowerClass 3,
+          txRxFrequencySeparation mhz190
+        },
+        tddRF-Capability {
+          ue-PowerClass 3,
+          radioFrequencyTDDBandList a,
+          chipRateCapability mcps3-84
+        }
+      },
+      physicalChannelCapability {
+        fddPhysChCapability {
+          downlinkPhysChCapability {
+            maxNoDPCH-PDSCH-Codes 1,
+            maxNoPhysChBitsReceived b1200,
+            supportForSF-512 FALSE,
+            supportOfPDSCH FALSE,
+            simultaneousSCCPCH-DPCH-Reception notSupported : NULL
+          },
+          uplinkPhysChCapability {
+            maxNoDPDCH-BitsTransmitted b600,
+            supportOfPCPCH FALSE
+          }
+        },
+        tddPhysChCapability {
+          downlinkPhysChCapability {
+            maxTS-PerFrame 7,
+            maxPhysChPerFrame 56,
+            minimumSF sf16,
+            supportOfPDSCH FALSE,
+            maxPhysChPerTS 8
+          },
+          uplinkPhysChCapability {
+            maxTS-PerFrame 7,
+            maxPhysChPerTimeslot ts2,
+            minimumSF sf2,
+            supportOfPUSCH FALSE
+          }
+        }
+      },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM TRUE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability fdd-tdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0003'H -- uea1 | uea0 --,
+        integrityProtectionAlgorithmCap '0002'H -- uia1 --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported networkBased,
+        supportForUE-GPS-TimingOfCellFrames FALSE,
+        supportForIPDL FALSE
+      },
+      measurementCapability {
+        downlinkCompressedMode {
+          fdd-Measurements TRUE,
+          tdd-Measurements TRUE,
+          gsm-Measurements {
+            gsm900 TRUE,
+            dcs1800 FALSE,
+            gsm1900 FALSE
+          }
+        },
+        uplinkCompressedMode {
+          fdd-Measurements TRUE,
+          tdd-Measurements TRUE,
+          gsm-Measurements {
+            gsm900 TRUE,
+            dcs1800 FALSE,
+            gsm1900 FALSE
+          }
+        }
+      }
+    },
+    ue-RATSpecificCapability {
+      gsm : {
+        gsm-Classmark2 '3303434882'H,
+        gsm-Classmark3 '00000000'H
+      }
+    },
+    v370NonCriticalExtensions {
+      ueCapabilityInformation-v370ext {
+        ue-RadioAccessCapability-v370ext {
+          ue-RadioAccessCapabBandFDDList {
+            {
+              radioFrequencyBandFDD fdd2100,
+              measurementCapability {
+                compressedModeMeasCapabFDDList {
+                  {
+                    dl-MeasurementsFDD TRUE,
+                    ul-MeasurementsFDD TRUE
+                  }
+                },
+                compressedModeMeasCapabTDDList {
+                  {
+                    radioFrequencyBandTDD a,
+                    dl-MeasurementsTDD TRUE,
+                    ul-MeasurementsTDD TRUE
+                  }
+                },
+                compressedModeMeasCapabGSMList {
+                  {
+                    radioFrequencyBandGSM gsm900P,
+                    dl-MeasurementsGSM TRUE,
+                    ul-MeasurementsGSM TRUE
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

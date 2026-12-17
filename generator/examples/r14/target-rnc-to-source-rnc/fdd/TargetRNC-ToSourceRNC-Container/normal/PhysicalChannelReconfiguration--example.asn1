@@ -1,0 +1,7 @@
+value Internode-definitions.TargetRNC-ToSourceRNC-Container ::= physicalChannelReconfiguration : r3 : {
+  physicalChannelReconfiguration-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-FACH,
+    modeSpecificInfo fdd : { }
+  }
+}

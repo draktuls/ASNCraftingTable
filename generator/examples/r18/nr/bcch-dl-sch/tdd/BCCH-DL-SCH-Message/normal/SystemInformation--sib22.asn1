@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib22-v1800 : {
+          atg-Config-r18 {
+            atg-gNB-Location-r18 '01020304'H,
+            height-gNB-r18 120,
+            cellSpecificKoffset-r18 2
+          }
+        }
+      }
+    }
+  }
+}

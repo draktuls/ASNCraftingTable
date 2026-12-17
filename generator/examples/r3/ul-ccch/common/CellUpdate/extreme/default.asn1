@@ -1,0 +1,61 @@
+example CellUpdate ::= {
+  u-RNTI {
+    srnc-Identity '000'H,
+    s-RNTI 'FFFFF'H
+  },
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value 'AAAAA'H
+    },
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value 'FFFFF'H
+    }
+  },
+  am-RLC-ErrorIndicationRb2-3or4 FALSE,
+  am-RLC-ErrorIndicationRb5orAbove FALSE,
+  cellUpdateCause cellReselection,
+  failureCause {
+    rrc-TransactionIdentifier 2,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause asn1-ViolationOrEncodingError
+      }
+    }
+  },
+  rb-timer-indicator {
+    t314-expired FALSE,
+    t315-expired FALSE
+  },
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0 : 62
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 16777214,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 383
+          },
+          measurementQuantity cpich-Ec-N0 : 21
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 4194303,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 170
+          },
+          measurementQuantity cpich-Ec-N0 : 0
+        }
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

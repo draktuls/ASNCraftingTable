@@ -1,0 +1,6 @@
+value NR-RRC-Definitions.RRCSystemInfoRequest ::= {
+  criticalExtensions rrcSystemInfoRequest : {
+    requested-SI-List '40000000'H,
+    spare '000'H
+  }
+}

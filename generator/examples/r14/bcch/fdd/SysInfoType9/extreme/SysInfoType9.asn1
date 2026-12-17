@@ -1,0 +1,72 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType9; extreme; fdd.
+message InformationElements.SysInfoType9 ::= {
+  dummy {
+    {
+      cpch-SetID 1,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2,
+        7
+      }
+    },
+    {
+      cpch-SetID 16,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3
+      }
+    },
+    {
+      cpch-SetID 8,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2
+      }
+    },
+    {
+      cpch-SetID 2,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1
+      }
+    },
+    {
+      cpch-SetID 15,
+      dynamicPersistenceLevelTF-List {
+        6
+      }
+    },
+    {
+      cpch-SetID 4,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2,
+        7,
+        2
+      }
+    },
+    {
+      cpch-SetID 12,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

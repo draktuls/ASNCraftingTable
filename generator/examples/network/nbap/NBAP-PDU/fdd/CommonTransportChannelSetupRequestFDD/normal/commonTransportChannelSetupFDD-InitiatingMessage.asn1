@@ -1,0 +1,46 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 12,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CommonTransportChannelSetupRequestFDD: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 0
+      },
+      {
+        id 36,
+        criticality ignore,
+        value CommonPhysicalChannelType-CTCH-SetupRqstFDD: secondary-CCPCH-parameters : {
+          commonPhysicalChannelID 0,
+          fdd-S-CCPCH-Offset 0,
+          fdd-DL-ChannelisationCodeNumber 0,
+          tFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0
+              }
+            }
+          },
+          secondary-CCPCH-SlotFormat 0,
+          multiplexingPosition fixed,
+          powerOffsetInformation {
+            pO1-ForTFCI-Bits 0,
+            pO3-ForPilotBits 0
+          },
+          sTTD-Indicator active
+        }
+      }
+    }
+  }
+}

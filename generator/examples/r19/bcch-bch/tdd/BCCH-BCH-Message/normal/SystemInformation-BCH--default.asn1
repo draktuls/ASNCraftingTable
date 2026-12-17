@@ -1,0 +1,6 @@
+value Class-definitions.BCCH-BCH-Message ::= {
+  message {
+    sfn-Prime 0,
+    payload noSegment : NULL
+  }
+}

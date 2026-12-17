@@ -1,0 +1,23 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType3; minimal; fdd.
+message InformationElements.SysInfoType3 ::= {
+  sib4indicator FALSE,
+  cellIdentity '0000000'H,
+  cellSelectReselectInfo {
+    cellSelectQualityMeasure cpich-Ec-N0 : { },
+    modeSpecificInfo fdd : {
+      q-QualMin -24,
+      q-RxlevMin -58
+    },
+    q-Hyst-l-S 0,
+    t-Reselection-S 0,
+    maxAllowedUL-TX-Power -50
+  },
+  cellAccessRestriction {
+    cellBarred barred : {
+      intraFreqCellReselectionInd allowed,
+      t-Barred s10
+    },
+    cellReservedForOperatorUse notReserved,
+    cellReservationExtension notReserved
+  }
+}

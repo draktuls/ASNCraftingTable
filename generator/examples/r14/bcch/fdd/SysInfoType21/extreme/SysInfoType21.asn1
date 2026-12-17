@@ -1,0 +1,51 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType21; extreme; fdd.
+message InformationElements.SysInfoType21 ::= {
+  eab-Parameters eab-ParametersForAll : {
+    cs-DomainSpecificEAB-Parameters {
+      eab-Category c,
+      eab-AccessClassBarredList {
+        notBarred,
+        barred,
+        notBarred,
+        barred,
+        barred,
+        barred,
+        barred,
+        barred,
+        notBarred,
+        barred
+      }
+    },
+    ps-DomainSpecificEAB-Parameters {
+      eab-Category b,
+      eab-AccessClassBarredList {
+        notBarred,
+        barred,
+        notBarred,
+        barred,
+        barred,
+        barred,
+        barred,
+        barred,
+        notBarred,
+        barred
+      }
+    },
+    commonEAB-Parameters {
+      eab-Category a,
+      eab-AccessClassBarredList {
+        barred,
+        notBarred,
+        barred,
+        notBarred,
+        barred,
+        barred,
+        barred,
+        barred,
+        barred,
+        notBarred
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

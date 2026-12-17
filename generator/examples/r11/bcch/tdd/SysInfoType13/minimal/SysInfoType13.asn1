@@ -1,0 +1,10 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType13; minimal; tdd.
+message InformationElements.SysInfoType13 ::= {
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : '00'H,
+      cn-DRX-CycleLengthCoeff 6
+    }
+  }
+}

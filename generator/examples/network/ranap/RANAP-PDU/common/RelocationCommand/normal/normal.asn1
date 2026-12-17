@@ -1,0 +1,13 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 2,
+  criticality reject,
+  value RelocationCommand: {
+    protocolIEs {
+      {
+        id 63,
+        criticality reject,
+        value Target-ToSource-TransparentContainer: '11'H
+      }
+    }
+  }
+}

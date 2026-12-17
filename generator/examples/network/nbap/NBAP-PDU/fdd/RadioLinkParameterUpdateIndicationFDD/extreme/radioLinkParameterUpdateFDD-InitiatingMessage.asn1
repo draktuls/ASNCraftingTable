@@ -1,0 +1,31 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 52,
+    ddMode fdd
+  },
+  criticality ignore,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkParameterUpdateIndicationFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 786431
+      },
+      {
+        id 555,
+        criticality ignore,
+        value HSDSCH-FDD-Update-Information: {
+          hsSCCHCodeChangeIndicator hsSCCHCodeChangeNeeded,
+          cqiFeedback-CycleK v160,
+          cqiRepetitionFactor 3,
+          ackNackRepetitionFactor 4,
+          cqiPowerOffset 7,
+          ackPowerOffset 6,
+          nackPowerOffset 4
+        }
+      }
+    }
+  }
+}

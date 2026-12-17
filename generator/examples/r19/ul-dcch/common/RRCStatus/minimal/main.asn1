@@ -1,0 +1,8 @@
+-- Synthetic offline minimal example for RRCStatus; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: RRCStatus.protocolErrorInformation.diagnosticsType -> type1.
+-- Selected CHOICE: RRCStatus.protocolErrorInformation.diagnosticsType:type1 -> asn1-ViolationOrEncodingError.
+example RRCStatus ::= {
+  protocolErrorInformation {
+    diagnosticsType type1 : asn1-ViolationOrEncodingError : NULL
+  }
+}

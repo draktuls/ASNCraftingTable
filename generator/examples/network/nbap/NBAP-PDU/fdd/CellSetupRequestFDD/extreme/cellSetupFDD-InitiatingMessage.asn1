@@ -1,0 +1,136 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 5,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellSetupRequestFDD: {
+    protocolIEs {
+      {
+        id 124,
+        criticality reject,
+        value Local-Cell-ID: 1
+      },
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 127
+      },
+      {
+        id 276,
+        criticality reject,
+        value T-Cell: v1
+      },
+      {
+        id 282,
+        criticality reject,
+        value UARFCN: 16383
+      },
+      {
+        id 281,
+        criticality reject,
+        value UARFCN: 0
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 250
+      },
+      {
+        id 181,
+        criticality reject,
+        value PrimaryScramblingCode: 510
+      },
+      {
+        id 394,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-SetupRqst: {
+          n-INSYNC-IND 64,
+          n-OUTSYNC-IND 255,
+          t-RLFAILURE 1
+        }
+      },
+      {
+        id 358,
+        criticality reject,
+        value DL-TPC-Pattern01Count: 7
+      },
+      {
+        id 180,
+        criticality reject,
+        value PrimarySCH-Information-Cell-SetupRqstFDD: {
+          commonPhysicalChannelID 191,
+          primarySCH-Power -349,
+          tSTD-Indicator active
+        }
+      },
+      {
+        id 265,
+        criticality reject,
+        value SecondarySCH-Information-Cell-SetupRqstFDD: {
+          commonPhysicalChannelID 1,
+          secondarySCH-Power -100,
+          tSTD-Indicator active
+        }
+      },
+      {
+        id 178,
+        criticality reject,
+        value PrimaryCPICH-Information-Cell-SetupRqstFDD: {
+          commonPhysicalChannelID 254,
+          primaryCPICH-Power 500,
+          transmitDiversityIndicator active
+        }
+      },
+      {
+        id 176,
+        criticality reject,
+        value PrimaryCCPCH-Information-Cell-SetupRqstFDD: {
+          commonPhysicalChannelID 127,
+          bCH-information {
+            commonTransportChannelID 1,
+            bCH-Power -100
+          },
+          sTTD-Indicator active
+        }
+      },
+      {
+        id 369,
+        criticality reject,
+        value Limited-power-increase-information-Cell-SetupRqstFDD: {
+          powerRaiseLimit 2,
+          dLPowerAveragingWindowSize 1
+        }
+      },
+      {
+        id 333,
+        criticality reject,
+        value Closedlooptimingadjustmentmode: adj-1-slot
+      },
+      {
+        id 263,
+        criticality reject,
+        value SecondaryCPICH-InformationList-Cell-SetupRqstFDD: {
+          {
+            id 261,
+            criticality reject,
+            value SecondaryCPICH-InformationItem-Cell-SetupRqstFDD: {
+              commonPhysicalChannelID 63,
+              dl-ScramblingCode 11,
+              fDD-DL-ChannelisationCodeNumber 127,
+              secondaryCPICH-Power 25,
+              transmitDiversityIndicator active
+            }
+          }
+        }
+      }
+    }
+  }
+}

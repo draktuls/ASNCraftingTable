@@ -1,0 +1,13 @@
+{
+  "standard": "3GPP TS 38.331 V15.30.0 Release 15",
+  "url": "https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/38331-fu0.zip",
+  "archive_sha256": "88425c168818ba3d0e962c185249629daaacff51880d5aca054a3c255850ea3b",
+  "asn1_lf_sha256": "dda112f9495b582937f596237c7c91b1871cd2fbf3a42202f1a206ed44a3c3db",
+  "extraction": "ASN.1 paragraphs reconstructed from official DOCX XML, preserving tabs; selected section ranges and active ASN1START/ASN1STOP markers, LF normalized.",
+  "modules": [
+    "NR-RRC-Definitions",
+    "NR-UE-Variables",
+    "NR-InterNodeDefinitions"
+  ],
+  "runtime_namespace_prefix": "NR15Ref-"
+}

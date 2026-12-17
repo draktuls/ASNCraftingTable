@@ -1,0 +1,12 @@
+example MBMSGeneralInformation ::= {
+  mbms-TimersAndCounters { },
+  michConfigurationInfo {
+    michPowerOffset -10,
+    mode fdd : {
+      channelisationCode256 0,
+      ni-CountPerFrame ni18,
+      sttd-Indicator FALSE
+    }
+  },
+  cellGroupIdentity '000'H
+}

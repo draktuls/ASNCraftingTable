@@ -1,0 +1,6 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType2; normal; fdd.
+message InformationElements.SysInfoType2 ::= {
+  ura-IdentityList {
+    '0000'H
+  }
+}

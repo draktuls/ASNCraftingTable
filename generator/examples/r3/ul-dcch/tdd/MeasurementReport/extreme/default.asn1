@@ -1,0 +1,486 @@
+example MeasurementReport ::= {
+  measurementIdentity 12,
+  measuredResults ue-positioning-MeasuredResults : {
+    ue-positioning-OTDOA-Measurement {
+      sfn 4095,
+      modeSpecificInfo tdd : {
+        referenceCellIdentity 63
+      },
+      neighbourList {
+        {
+          modeSpecificInfo tdd : {
+            neighbourAndChannelIdentity {
+              burstType type1,
+              midambleShift 3,
+              timeslot 0,
+              cellParametersID 126
+            }
+          },
+          neighbourQuality {
+            uE-Positioning-OTDOA-Quality {
+              stdResolution '00'B,
+              numberOfOTDOA-Measurements '111'B,
+              stdOfOTDOA-Measurements '11111'B
+            }
+          },
+          sfn-SFN-ObsTimeDifference2 65535
+        },
+        {
+          modeSpecificInfo tdd : {
+            neighbourAndChannelIdentity {
+              burstType type1,
+              midambleShift 11,
+              timeslot 14,
+              cellParametersID 31
+            }
+          },
+          neighbourQuality {
+            uE-Positioning-OTDOA-Quality {
+              stdResolution '10'B,
+              numberOfOTDOA-Measurements '111'B,
+              stdOfOTDOA-Measurements '00000'B
+            }
+          },
+          sfn-SFN-ObsTimeDifference2 32767
+        },
+        {
+          modeSpecificInfo tdd : {
+            neighbourAndChannelIdentity {
+              burstType type1,
+              midambleShift 5,
+              timeslot 7,
+              cellParametersID 95
+            }
+          },
+          neighbourQuality {
+            uE-Positioning-OTDOA-Quality {
+              stdResolution '11'B,
+              numberOfOTDOA-Measurements '000'B,
+              stdOfOTDOA-Measurements '00000'B
+            }
+          },
+          sfn-SFN-ObsTimeDifference2 1
+        }
+      }
+    },
+    ue-positioning-PositionEstimateInfo {
+      referenceTime utran-GPSReferenceTimeResult : {
+        ue-GPSTimingOfCell {
+          ms-part 4095,
+          ls-part 1431655765
+        },
+        modeSpecificInfo tdd : {
+          referenceIdentity 31
+        },
+        sfn 4094
+      },
+      positionEstimate ellipsoidPointAltitudeEllipse : {
+        latitudeSign south,
+        latitude 2796202,
+        longitude -8388607,
+        altitudeDirection depth,
+        altitude 32766,
+        uncertaintySemiMajor 1,
+        uncertaintySemiMinor 0,
+        orientationMajorAxis 44,
+        uncertaintyAltitude 95,
+        confidence 25
+      }
+    },
+    ue-positioning-GPS-Measurement {
+      referenceTime utran-GPSReferenceTimeResult : {
+        ue-GPSTimingOfCell {
+          ms-part 16382,
+          ls-part 3221225471
+        },
+        modeSpecificInfo tdd : {
+          referenceIdentity 95
+        },
+        sfn 4095
+      },
+      gps-MeasurementParamList {
+        {
+          satelliteID 63,
+          c-N0 47,
+          doppler 32767,
+          wholeGPS-Chips 0,
+          fractionalGPS-Chips 255,
+          multipathIndicator low,
+          pseudorangeRMS-Error 1
+        },
+        {
+          satelliteID 31,
+          c-N0 21,
+          doppler -16384,
+          wholeGPS-Chips 1022,
+          fractionalGPS-Chips 767,
+          multipathIndicator medium,
+          pseudorangeRMS-Error 62
+        },
+        {
+          satelliteID 1,
+          c-N0 0,
+          doppler 16384,
+          wholeGPS-Chips 511,
+          fractionalGPS-Chips 341,
+          multipathIndicator nm,
+          pseudorangeRMS-Error 15
+        },
+        {
+          satelliteID 62,
+          c-N0 63,
+          doppler -10923,
+          wholeGPS-Chips 1,
+          fractionalGPS-Chips 0,
+          multipathIndicator medium,
+          pseudorangeRMS-Error 47
+        }
+      }
+    },
+    ue-positioning-Error {
+      errorReason notEnoughOTDOA-Cells,
+      ue-positioning-GPS-additionalAssistanceDataRequest {
+        almanacRequest FALSE,
+        utcModelRequest FALSE,
+        ionosphericModelRequest FALSE,
+        navigationModelRequest FALSE,
+        dgpsCorrectionsRequest FALSE,
+        referenceLocationRequest TRUE,
+        referenceTimeRequest FALSE,
+        aquisitionAssistanceRequest FALSE,
+        realTimeIntegrityRequest TRUE,
+        navModelAddDataRequest {
+          gps-Week 767,
+          gps-Toe 1,
+          tToeLimit 7,
+          satDataList {
+            {
+              satID 63,
+              iode 1
+            }
+          }
+        }
+      }
+    }
+  },
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo tdd : {
+        timeslotISCP {
+          0
+        },
+        primaryCCPCH-RSCP 63
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 16777215,
+        modeSpecificInfo tdd : {
+          cellParametersID 42,
+          primaryCCPCH-RSCP 1
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 8388607,
+        modeSpecificInfo tdd : {
+          cellParametersID 0,
+          primaryCCPCH-RSCP 126
+        }
+      }
+    }
+  },
+  additionalMeasuredResults {
+    ue-positioning-MeasuredResults : {
+      ue-positioning-OTDOA-Measurement {
+        sfn 2047,
+        modeSpecificInfo tdd : {
+          referenceCellIdentity 63
+        },
+        neighbourList {
+          {
+            modeSpecificInfo tdd : {
+              neighbourAndChannelIdentity {
+                burstType type2,
+                midambleShift 7,
+                timeslot 3,
+                cellParametersID 127
+              }
+            },
+            neighbourQuality {
+              uE-Positioning-OTDOA-Quality {
+                stdResolution '11'B,
+                numberOfOTDOA-Measurements '111'B,
+                stdOfOTDOA-Measurements '11111'B
+              }
+            },
+            sfn-SFN-ObsTimeDifference2 0
+          },
+          {
+            modeSpecificInfo tdd : {
+              neighbourAndChannelIdentity {
+                burstType type1,
+                midambleShift 1,
+                timeslot 10,
+                cellParametersID 63
+              }
+            },
+            neighbourQuality {
+              uE-Positioning-OTDOA-Quality {
+                stdResolution '11'B,
+                numberOfOTDOA-Measurements '000'B,
+                stdOfOTDOA-Measurements '11111'B
+              }
+            },
+            sfn-SFN-ObsTimeDifference2 65535
+          }
+        }
+      },
+      ue-positioning-PositionEstimateInfo {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 4095,
+            ls-part 1
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 1
+          },
+          sfn 4094
+        },
+        positionEstimate ellipsoidPointAltitudeEllipse : {
+          latitudeSign north,
+          latitude 8388607,
+          longitude 8388606,
+          altitudeDirection depth,
+          altitude 10922,
+          uncertaintySemiMajor 126,
+          uncertaintySemiMinor 95,
+          orientationMajorAxis 29,
+          uncertaintyAltitude 42,
+          confidence 50
+        }
+      },
+      ue-positioning-GPS-Measurement {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 4095,
+            ls-part 1073741823
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 42
+          },
+          sfn 1023
+        },
+        gps-MeasurementParamList {
+          {
+            satelliteID 15,
+            c-N0 15,
+            doppler 16384,
+            wholeGPS-Chips 511,
+            fractionalGPS-Chips 0,
+            multipathIndicator medium,
+            pseudorangeRMS-Error 21
+          },
+          {
+            satelliteID 47,
+            c-N0 47,
+            doppler -10923,
+            wholeGPS-Chips 1,
+            fractionalGPS-Chips 1023,
+            multipathIndicator nm,
+            pseudorangeRMS-Error 0
+          }
+        }
+      },
+      ue-positioning-Error {
+        errorReason notEnoughGPS-Satellites,
+        ue-positioning-GPS-additionalAssistanceDataRequest {
+          almanacRequest FALSE,
+          utcModelRequest FALSE,
+          ionosphericModelRequest FALSE,
+          navigationModelRequest FALSE,
+          dgpsCorrectionsRequest FALSE,
+          referenceLocationRequest FALSE,
+          referenceTimeRequest FALSE,
+          aquisitionAssistanceRequest FALSE,
+          realTimeIntegrityRequest TRUE,
+          navModelAddDataRequest {
+            gps-Week 341,
+            gps-Toe 255,
+            tToeLimit 1,
+            satDataList {
+              {
+                satID 1,
+                iode 63
+              },
+              {
+                satID 62,
+                iode 191
+              },
+              {
+                satID 15,
+                iode 85
+              }
+            }
+          }
+        }
+      }
+    },
+    ue-positioning-MeasuredResults : {
+      ue-positioning-OTDOA-Measurement {
+        sfn 1,
+        modeSpecificInfo tdd : {
+          referenceCellIdentity 1
+        },
+        neighbourList {
+          {
+            modeSpecificInfo tdd : {
+              neighbourAndChannelIdentity {
+                burstType type2,
+                midambleShift 7,
+                timeslot 3,
+                cellParametersID 127
+              }
+            },
+            neighbourQuality {
+              uE-Positioning-OTDOA-Quality {
+                stdResolution '11'B,
+                numberOfOTDOA-Measurements '111'B,
+                stdOfOTDOA-Measurements '11111'B
+              }
+            },
+            sfn-SFN-ObsTimeDifference2 0
+          }
+        }
+      },
+      ue-positioning-PositionEstimateInfo {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 12287,
+            ls-part 4294967294
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 126
+          },
+          sfn 1023
+        },
+        positionEstimate ellipsoidPointAltitudeEllipse : {
+          latitudeSign south,
+          latitude 4194303,
+          longitude -4194305,
+          altitudeDirection height,
+          altitude 0,
+          uncertaintySemiMajor 31,
+          uncertaintySemiMinor 42,
+          orientationMajorAxis 0,
+          uncertaintyAltitude 0,
+          confidence 1
+        }
+      },
+      ue-positioning-GPS-Measurement {
+        referenceTime utran-GPSReferenceTimeResult : {
+          ue-GPSTimingOfCell {
+            ms-part 12287,
+            ls-part 3221225471
+          },
+          modeSpecificInfo tdd : {
+            referenceIdentity 0
+          },
+          sfn 3071
+        },
+        gps-MeasurementParamList {
+          {
+            satelliteID 15,
+            c-N0 15,
+            doppler 16384,
+            wholeGPS-Chips 511,
+            fractionalGPS-Chips 0,
+            multipathIndicator medium,
+            pseudorangeRMS-Error 21
+          }
+        }
+      },
+      ue-positioning-Error {
+        errorReason requestDeniedByUser,
+        ue-positioning-GPS-additionalAssistanceDataRequest {
+          almanacRequest TRUE,
+          utcModelRequest FALSE,
+          ionosphericModelRequest FALSE,
+          navigationModelRequest FALSE,
+          dgpsCorrectionsRequest FALSE,
+          referenceLocationRequest TRUE,
+          referenceTimeRequest TRUE,
+          aquisitionAssistanceRequest FALSE,
+          realTimeIntegrityRequest FALSE,
+          navModelAddDataRequest {
+            gps-Week 0,
+            gps-Toe 127,
+            tToeLimit 14,
+            satDataList {
+              {
+                satID 1,
+                iode 63
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  eventResults intraFreqEventResults : {
+    eventID e1i,
+    cellMeasurementEventResults tdd : {
+      tdd : {
+        syncCase syncCase1 : {
+          timeslot 13
+        },
+        cellParametersID 31,
+        sctd-Indicator FALSE
+      },
+      tdd : {
+        syncCase syncCase1 : {
+          timeslot 3
+        },
+        cellParametersID 95,
+        sctd-Indicator FALSE
+      },
+      tdd : {
+        syncCase syncCase1 : {
+          timeslot 10
+        },
+        cellParametersID 42,
+        sctd-Indicator FALSE
+      },
+      tdd : {
+        syncCase syncCase1 : {
+          timeslot 4
+        },
+        cellParametersID 0,
+        sctd-Indicator FALSE
+      }
+    }
+  },
+  v390nonCriticalExtensions {
+    measurementReport-v390ext {
+      measuredResults-v390ext {
+        ue-positioning-MeasuredResults-v390ext {
+          ue-Positioning-OTDOA-Measurement-v390ext {
+            neighbourList-v390ext {
+              {
+                modeSpecificInfo tdd : NULL
+              },
+              {
+                modeSpecificInfo tdd : NULL
+              },
+              {
+                modeSpecificInfo tdd : NULL
+              }
+            }
+          }
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

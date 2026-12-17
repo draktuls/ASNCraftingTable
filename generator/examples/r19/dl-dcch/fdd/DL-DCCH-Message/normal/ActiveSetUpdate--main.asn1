@@ -1,0 +1,30 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message activeSetUpdate : r3 : {
+    activeSetUpdate-r3 {
+      rrc-TransactionIdentifier 1,
+      rl-AdditionInformationList {
+        {
+          primaryCPICH-Info {
+            primaryScramblingCode 101
+          },
+          dl-DPCH-InfoPerRL fdd : {
+            pCPICH-UsageForChannelEst mayBeUsed,
+            dpch-FrameOffset 0,
+            dl-ChannelisationCodeList {
+              {
+                sf-AndCodeNumber sf4 : 0
+              }
+            },
+            tpc-CombinationIndex 0
+          },
+          dummy FALSE
+        }
+      },
+      rl-RemovalInformationList {
+        {
+          primaryScramblingCode 202
+        }
+      }
+    }
+  }
+}

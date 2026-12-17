@@ -1,0 +1,5 @@
+-- TDD reconfiguration completion reports the applied timing advance.
+example RadioBearerReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 2,
+  ul-TimingAdvance 12
+}

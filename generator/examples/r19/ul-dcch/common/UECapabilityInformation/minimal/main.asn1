@@ -1,0 +1,2 @@
+-- Synthetic offline minimal example for UECapabilityInformation; opaque NAS/integrity fields are placeholders where applicable.
+example UECapabilityInformation ::= { }

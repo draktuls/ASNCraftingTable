@@ -1,0 +1,142 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 25,
+    ddMode fdd
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value UplinkSignallingTransferIndicationFDD: {
+    protocolIEs {
+      {
+        id 166,
+        criticality ignore,
+        value UC-ID: {
+          rNC-ID 4094,
+          c-ID 1
+        }
+      },
+      {
+        id 156,
+        criticality ignore,
+        value SAI: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H,
+          sAC 'FFFF'H
+        }
+      },
+      {
+        id 7,
+        criticality ignore,
+        value C-RNTI: 0
+      },
+      {
+        id 155,
+        criticality ignore,
+        value S-RNTI: 1048574
+      },
+      {
+        id 25,
+        criticality ignore,
+        value PropagationDelay: 127
+      },
+      {
+        id 279,
+        criticality ignore,
+        value STTD-SupportIndicator: sTTD-Supported
+      },
+      {
+        id 276,
+        criticality ignore,
+        value ClosedLoopMode1-SupportIndicator: closedLoop-Mode1-Supported
+      },
+      {
+        id 85,
+        criticality ignore,
+        value L3-Information: 'FFFFFF'H
+      },
+      {
+        id 232,
+        criticality ignore,
+        value GA-Cell: {
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 6291455,
+              longitude -2796203
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign south,
+              latitude 2796202,
+              longitude -8388608
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 0,
+              longitude 8388607
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 8388607,
+              longitude -1
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 4194303,
+              longitude -8388607
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 1,
+              longitude 8388606
+            }
+          }
+        }
+      },
+      {
+        id 21,
+        criticality ignore,
+        value D-RNTI: 786431
+      },
+      {
+        id 10,
+        criticality ignore,
+        value CN-PS-DomainIdentifier: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H,
+          rAC 'FF'H
+        }
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CN-CS-DomainIdentifier: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H
+        }
+      },
+      {
+        id 185,
+        criticality ignore,
+        value URA-Information: {
+          uRA-ID 16383,
+          multipleURAsIndicator single-URA-exists,
+          rNCsWithCellsInTheAccessedURA-List {
+            {
+              rNC-ID 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

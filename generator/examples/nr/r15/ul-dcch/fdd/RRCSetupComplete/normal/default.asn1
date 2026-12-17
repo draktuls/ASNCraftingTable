@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.RRCSetupComplete ::= {
+  rrc-TransactionIdentifier 1,
+  criticalExtensions rrcSetupComplete : {
+    selectedPLMN-Identity 1,
+    dedicatedNAS-Message '7E004171000D0100F110FFFF00001032547698'H
+  }
+}

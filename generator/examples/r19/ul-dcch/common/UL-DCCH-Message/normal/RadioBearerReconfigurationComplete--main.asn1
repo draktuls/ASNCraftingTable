@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReconfigurationComplete : {
+    rrc-TransactionIdentifier 2,
+    ul-TimingAdvance 12
+  }
+}

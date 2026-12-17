@@ -1,0 +1,8 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType12-r9 ::= {
+  messageIdentifier-r9 '111C'H,
+  serialNumber-r9 '4011'H,
+  warningMessageSegmentType-r9 lastSegment,
+  warningMessageSegmentNumber-r9 0,
+  warningMessageSegment-r9 '0054004500530054'H,
+  dataCodingScheme-r9 '48'H -- H --
+}

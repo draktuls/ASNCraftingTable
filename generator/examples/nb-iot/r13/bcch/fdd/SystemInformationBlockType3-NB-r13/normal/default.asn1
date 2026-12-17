@@ -1,0 +1,13 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType3-NB-r13 ::= {
+  cellReselectionInfoCommon-r13 {
+    q-Hyst-r13 dB8
+  },
+  cellReselectionServingFreqInfo-r13 {
+    s-NonIntraSearch-r13 0
+  },
+  intraFreqCellReselectionInfo-r13 {
+    q-RxLevMin-r13 -46,
+    s-IntraSearchP-r13 0,
+    t-Reselection-r13 s9
+  }
+}

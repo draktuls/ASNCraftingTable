@@ -1,0 +1,44 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= unsuccessfulOutcome : {
+  procedureID {
+    procedureCode 14,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionFailureTDD: {
+    protocolIEs {
+      {
+        id 198,
+        criticality ignore,
+        value CauseLevel-RL-AdditionFailureTDD: generalCause : {
+          cause radioNetwork : dl-shared-channel-type-not-supported
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 63,
+            ddMode fdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 1,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 254
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 63
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+example RadioBearerRelease ::= r3 : {
+  radioBearerRelease-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-FACH,
+    rb-InformationReleaseList {
+      16
+    },
+    modeSpecificPhysChInfo tdd : NULL
+  }
+}

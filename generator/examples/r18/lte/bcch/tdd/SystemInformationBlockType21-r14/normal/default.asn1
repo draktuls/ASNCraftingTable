@@ -1,0 +1,5 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType21-r14 ::= {
+  anchorCarrierFreqListNR-r16 {
+    640000
+  }
+}

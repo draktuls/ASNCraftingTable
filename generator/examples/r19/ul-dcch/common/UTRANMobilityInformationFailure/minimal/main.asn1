@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example for UTRANMobilityInformationFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: UTRANMobilityInformationFailure.failureCause -> configurationUnsupported.
+example UTRANMobilityInformationFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

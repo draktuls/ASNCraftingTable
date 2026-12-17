@@ -1,0 +1,16 @@
+value NBIOT-RRC-Definitions.BCCH-BCH-Message-NB ::= {
+  message {
+    systemFrameNumber-MSB-r13 '0'H,
+    hyperSFN-LSB-r13 '00'B,
+    schedulingInfoSIB1-r13 0,
+    systemInfoValueTag-r13 0,
+    ab-Enabled-r13 FALSE,
+    operationModeInfo-r13 inband-SamePCI-r13 : {
+      eutra-CRS-SequenceInfo-r13 0
+    },
+    additionalTransmissionSIB1-r15 FALSE,
+    ab-Enabled-5GC-r16 FALSE,
+    partEARFCN-r17 earfcn-LSB : '00'B,
+    spare '000000'B
+  }
+}

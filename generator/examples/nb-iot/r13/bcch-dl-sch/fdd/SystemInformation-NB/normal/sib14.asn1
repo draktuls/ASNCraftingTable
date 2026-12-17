@@ -1,0 +1,13 @@
+value NBIOT-RRC-Definitions.SystemInformation-NB ::= {
+  criticalExtensions systemInformation-r13 : {
+    sib-TypeAndInfo-r13 {
+      sib14-r13 : {
+        ab-Param-r13 ab-Common-r13 : {
+          ab-Category-r13 b,
+          ab-BarringBitmap-r13 '0000000000'B,
+          ab-BarringForSpecialAC-r13 '00000'B
+        }
+      }
+    }
+  }
+}

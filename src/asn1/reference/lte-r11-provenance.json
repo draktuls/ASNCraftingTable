@@ -1,0 +1,13 @@
+{
+  "standard": "3GPP TS 36.331 V11.19.0 Release 11",
+  "url": "https://www.3gpp.org/ftp/Specs/archive/36_series/36.331/36331-bj0.zip",
+  "archive_sha256": "783b233794b55a30a6816ecd0f0ac962fe86bd51d2c90245bd58603cbe5422d9",
+  "asn1_lf_sha256": "f628296607c0695a41c4981a1113bfc7df2506599c26d1ee5c26b885c9ea09f3",
+  "extraction": "Three complete ASN.1 modules from section 6; raw ASCII between ASN1START/ASN1STOP flags in official .doc, CR normalized to LF; trailing examples excluded.",
+  "modules": [
+    "EUTRA-RRC-Definitions",
+    "EUTRA-UE-Variables",
+    "EUTRA-InterNodeDefinitions"
+  ],
+  "runtime_namespace_prefix": "LTE11Ref-"
+}

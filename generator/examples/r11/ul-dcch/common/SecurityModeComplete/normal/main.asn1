@@ -1,0 +1,3 @@
+example SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 0
+}

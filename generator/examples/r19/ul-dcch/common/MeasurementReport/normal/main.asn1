@@ -1,0 +1,14 @@
+-- Periodic report for measurement identity 1 from the checked-in normal MeasurementControl; one FDD active-set cell.
+example MeasurementReport ::= {
+  measurementIdentity 1,
+  measuredResults intraFreqMeasuredResultsList : {
+    {
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info {
+          primaryScramblingCode 100
+        },
+        cpich-RSCP 70
+      }
+    }
+  }
+}

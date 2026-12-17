@@ -1,0 +1,11 @@
+-- Synthetic offline minimal example; selected schema choices: r3, fdd, fdd
+example CellUpdateConfirm ::= r3 : {
+  cellUpdateConfirm-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rlc-Re-establishIndicatorRb2-3or4 FALSE,
+    rlc-Re-establishIndicatorRb5orAbove FALSE,
+    modeSpecificTransChInfo fdd : { },
+    modeSpecificPhysChInfo fdd : { }
+  }
+}

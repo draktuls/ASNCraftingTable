@@ -1,0 +1,5 @@
+example UECapabilityInformationConfirm ::= r3 : {
+  ueCapabilityInformationConfirm-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

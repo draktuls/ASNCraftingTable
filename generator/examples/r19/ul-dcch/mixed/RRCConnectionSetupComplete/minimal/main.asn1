@@ -1,0 +1,10 @@
+-- Synthetic offline minimal example for RRCConnectionSetupComplete; opaque NAS/integrity fields are placeholders where applicable.
+example RRCConnectionSetupComplete ::= {
+  rrc-TransactionIdentifier 0,
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value '00000'H
+    }
+  }
+}

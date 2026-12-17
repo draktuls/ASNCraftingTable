@@ -1,0 +1,11 @@
+value EUTRA-RRC-Definitions.Paging ::= {
+  pagingRecordList {
+    {
+      ue-Identity s-TMSI : {
+        mmec 'AD'H,
+        m-TMSI '71A2B3C4'H
+      },
+      cn-Domain ps
+    }
+  }
+}

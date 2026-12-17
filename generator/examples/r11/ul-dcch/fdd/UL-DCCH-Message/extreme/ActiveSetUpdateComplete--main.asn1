@@ -1,0 +1,8 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message activeSetUpdateComplete : {
+    rrc-TransactionIdentifier 2,
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

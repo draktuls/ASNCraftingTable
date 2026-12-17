@@ -1,0 +1,37 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestTDD: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 0
+      },
+      {
+        id 227,
+        criticality reject,
+        value RL-Information-RL-AdditionRqstTDD: {
+          rL-ID 0,
+          c-ID 0,
+          frameOffset 0,
+          diversityControlField must
+        }
+      },
+      {
+        id 285,
+        criticality reject,
+        value UL-CCTrCH-InformationList-RL-AdditionRqstTDD: {
+          {
+            cCTrCH-ID 0
+          }
+        }
+      }
+    }
+  }
+}

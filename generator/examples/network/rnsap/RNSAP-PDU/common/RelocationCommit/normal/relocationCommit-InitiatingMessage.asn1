@@ -1,0 +1,17 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 20,
+    ddMode common
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value RelocationCommit: {
+    protocolIEs {
+      {
+        id 21,
+        criticality ignore,
+        value D-RNTI: 0
+      }
+    }
+  }
+}

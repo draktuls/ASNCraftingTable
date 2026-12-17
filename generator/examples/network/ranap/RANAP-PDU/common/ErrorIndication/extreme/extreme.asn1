@@ -1,0 +1,31 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 22,
+  criticality ignore,
+  value ErrorIndication: {
+    protocolIEs {
+      {
+        id 4,
+        criticality ignore,
+        value Cause: radioNetwork : 1 -- rab-pre-empted --
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CriticalityDiagnostics: { }
+      },
+      {
+        id 3,
+        criticality ignore,
+        value CN-DomainIndicator: cs-domain
+      },
+      {
+        id 86,
+        criticality ignore,
+        value GlobalRNC-ID: {
+          pLMNidentity '00F110'H,
+          rNC-ID 0
+        }
+      }
+    }
+  }
+}

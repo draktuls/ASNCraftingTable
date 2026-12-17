@@ -1,0 +1,43 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '21314151'H -- !1AQ --,
+    rrc-MessageSequenceNumber 0
+  },
+  message radioBearerReconfiguration : r3 : {
+    radioBearerReconfiguration-r3 {
+      rrc-TransactionIdentifier 1,
+      rrc-StateIndicator cell-DCH,
+      rb-InformationReconfigList {
+        {
+          rb-Identity 5,
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 5,
+                rlc-SizeList configured : NULL,
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch : 1,
+                  logicalChannelIdentity 5
+                }
+              }
+            }
+          }
+        }
+      },
+      modeSpecificPhysChInfo fdd : { },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 100
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+value Class-definitions.UL-SHCCH-Message ::= {
+  message puschCapacityRequest : {
+    dsch-RNTI 'FFFF'H,
+    trafficVolume {
+      {
+        rb-Identity 8,
+        rlc-BuffersPayload pl4,
+        averageRLC-BufferPayload pla1024,
+        varianceOfRLC-BufferPayload plv32
+      },
+      {
+        rb-Identity 24,
+        rlc-BuffersPayload pl512k,
+        averageRLC-BufferPayload pla4,
+        varianceOfRLC-BufferPayload plv0
+      }
+    },
+    timeslotListWithISCP {
+      {
+        timeslot 13,
+        timeslotISCP 127
+      },
+      {
+        timeslot 3,
+        timeslotISCP 63
+      },
+      {
+        timeslot 10,
+        timeslotISCP 1
+      }
+    },
+    primaryCCPCH-RSCP 126,
+    allocationConfirmation pdschConfirmation : 2,
+    protocolErrorIndicator errorOccurred : {
+      rrc-TransactionIdentifier 0,
+      protocolErrorInformation {
+        diagnosticsType type1 : {
+          protocolErrorCause messageTypeNonexistent
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

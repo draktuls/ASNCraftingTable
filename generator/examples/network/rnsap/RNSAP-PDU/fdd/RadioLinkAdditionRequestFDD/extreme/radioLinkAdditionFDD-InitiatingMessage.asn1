@@ -1,0 +1,51 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 14,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestFDD: {
+    protocolIEs {
+      {
+        id 184,
+        criticality reject,
+        value UL-SIR: 173
+      },
+      {
+        id 124,
+        criticality notify,
+        value RL-InformationList-RL-AdditionRqstFDD: {
+          {
+            id 112,
+            criticality notify,
+            value RL-Information-RL-AdditionRqstFDD: {
+              rL-ID 0,
+              c-ID 32767,
+              frameOffset 254,
+              chipOffset 19199,
+              diversityControlField must,
+              primaryCPICH-EcNo 29,
+              not-Used-sSDT-CellID NULL,
+              transmitDiversityIndicator active
+            }
+          }
+        }
+      },
+      {
+        id 193,
+        criticality reject,
+        value Active-Pattern-Sequence-Information: {
+          cMConfigurationChangeCFN 85,
+          transmission-Gap-Pattern-Sequence-Status {
+            {
+              tGPSID 2,
+              tGPRC 127,
+              tGCFN 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

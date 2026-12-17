@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReleaseFailure : {
+    rrc-TransactionIdentifier 0,
+    failureCause configurationUnsupported : NULL
+  }
+}

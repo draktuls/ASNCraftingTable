@@ -1,0 +1,8 @@
+-- TDD member of a mixed-mode pair.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType7; minimal; tdd.
+message InformationElements.SysInfoType7 ::= {
+  modeSpecificInfo tdd : NULL,
+  prach-Information-SIB5-List {
+    1
+  }
+}

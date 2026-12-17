@@ -1,0 +1,9 @@
+-- Synthetic offline extreme example; selected schema choices: 
+example ETWSPrimaryNotificationWithSecurity ::= {
+  etws-Information {
+    warningType 'FFFF'H,
+    messageIdentifier 'FFFF'H,
+    serialNumber 'FFFF'H
+  },
+  nonCriticalExtensions { }
+}

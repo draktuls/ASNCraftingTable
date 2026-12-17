@@ -1,0 +1,14 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message counterCheck : r3 : {
+    counterCheck-r3 {
+      rrc-TransactionIdentifier 0,
+      rb-COUNT-C-MSB-InformationList {
+        {
+          rb-Identity 16,
+          count-C-MSB-UL 0,
+          count-C-MSB-DL 0
+        }
+      }
+    }
+  }
+}

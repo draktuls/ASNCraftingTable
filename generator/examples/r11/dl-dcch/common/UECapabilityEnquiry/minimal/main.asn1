@@ -1,0 +1,9 @@
+example UECapabilityEnquiry ::= r3 : {
+  ueCapabilityEnquiry-r3 {
+    rrc-TransactionIdentifier 0,
+    capabilityUpdateRequirement {
+      ue-RadioCapabilityFDDUpdateRequirement FALSE,
+      ue-RadioCapabilityTDDUpdateRequirement FALSE
+    }
+  }
+}

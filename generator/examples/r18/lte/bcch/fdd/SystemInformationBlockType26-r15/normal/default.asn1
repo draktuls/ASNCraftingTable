@@ -1,0 +1,7 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType26-r15 ::= {
+  v2x-InterFreqInfoList-r15 {
+    {
+      v2x-CommCarrierFreq-r14 1650
+    }
+  }
+}

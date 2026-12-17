@@ -1,0 +1,7 @@
+-- Synthetic offline minimal example; selected schema choices: r3
+example PhysicalSharedChannelAllocation ::= r3 : {
+  physicalSharedChannelAllocation-r3 {
+    rrc-TransactionIdentifier 0,
+    requestPCCPCHRSCP FALSE
+  }
+}

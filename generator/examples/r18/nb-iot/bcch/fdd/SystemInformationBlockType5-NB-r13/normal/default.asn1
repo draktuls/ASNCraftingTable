@@ -1,0 +1,11 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType5-NB-r13 ::= {
+  interFreqCarrierFreqList-r13 {
+    {
+      dl-CarrierFreq-r13 {
+        carrierFreq-r13 6300
+      },
+      q-RxLevMin-r13 -46
+    }
+  },
+  t-Reselection-r13 s9
+}

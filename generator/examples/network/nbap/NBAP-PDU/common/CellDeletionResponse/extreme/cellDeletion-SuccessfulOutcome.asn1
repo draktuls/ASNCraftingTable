@@ -1,0 +1,63 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 3,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellDeletionResponse: {
+    protocolIEs {
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 85,
+            ddMode tdd
+          },
+          triggeringMessage unsuccessfull-outcome,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 63,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 255
+            },
+            {
+              iECriticality reject,
+              iE-ID 65535,
+              repetitionNumber 127
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 1
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 254
+            },
+            {
+              iECriticality reject,
+              iE-ID 65534,
+              repetitionNumber 63
+            },
+            {
+              iECriticality notify,
+              iE-ID 16383,
+              repetitionNumber 191
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 85
+            }
+          }
+        }
+      }
+    }
+  }
+}

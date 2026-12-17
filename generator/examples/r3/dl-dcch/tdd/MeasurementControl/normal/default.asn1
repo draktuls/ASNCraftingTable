@@ -1,0 +1,22 @@
+example MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 0,
+    measurementIdentity 8,
+    measurementCommand setup : intraFrequencyMeasurement : {
+      intraFreqMeasQuantity {
+        modeSpecificInfo tdd : {
+          intraFreqMeasQuantity-TDDList {
+            pathloss
+          }
+        }
+      },
+      measurementValidity {
+        ue-State all-But-Cell-DCH
+      }
+    },
+    measurementReportingMode {
+      measurementReportTransferMode acknowledgedModeRLC,
+      periodicalOrEventTrigger periodical
+    }
+  }
+}

@@ -1,0 +1,5 @@
+example UTRANMobilityInformation ::= r3 : {
+  utranMobilityInformation-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

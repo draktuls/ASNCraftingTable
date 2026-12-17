@@ -1,0 +1,8 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message signallingConnectionReleaseIndication : {
+    cn-DomainIdentity ps-domain,
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+example SystemInformation-FACH ::= {
+  payload noSegment : NULL
+}

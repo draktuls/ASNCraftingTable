@@ -1,0 +1,13 @@
+-- Synthetic offline codec fixture; identifiers and capability payloads are examples.
+example RRC-FailureInfo ::= r3 : {
+  rRC-FailureInfo-r3 {
+    failureCauseWithProtErr protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageNotCompatibleWithReceiverState
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

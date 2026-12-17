@@ -1,0 +1,205 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message rrcConnectionRelease : later-than-r3 : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    rrc-TransactionIdentifier 1,
+    criticalExtensions r4 : {
+      rrcConnectionRelease-CCCH-r4 {
+        rrcConnectionRelease {
+          n-308 4,
+          releaseCause re-establishmentReject,
+          rplmn-information {
+            gsm-BA-Range-List {
+              {
+                gsmLowRangeUARFCN 5461,
+                gsmUpRangeUARFCN 5461
+              },
+              {
+                gsmLowRangeUARFCN 0,
+                gsmUpRangeUARFCN 0
+              },
+              {
+                gsmLowRangeUARFCN 16383,
+                gsmUpRangeUARFCN 16383
+              },
+              {
+                gsmLowRangeUARFCN 8191,
+                gsmUpRangeUARFCN 8191
+              },
+              {
+                gsmLowRangeUARFCN 1,
+                gsmUpRangeUARFCN 1
+              },
+              {
+                gsmLowRangeUARFCN 16382,
+                gsmUpRangeUARFCN 16382
+              },
+              {
+                gsmLowRangeUARFCN 4095,
+                gsmUpRangeUARFCN 4095
+              }
+            },
+            fdd-UMTS-Frequency-List {
+              {
+                uarfcn-UL 5461,
+                uarfcn-DL 5461
+              },
+              {
+                uarfcn-UL 0,
+                uarfcn-DL 0
+              },
+              {
+                uarfcn-UL 16383,
+                uarfcn-DL 16383
+              },
+              {
+                uarfcn-UL 8191,
+                uarfcn-DL 8191
+              },
+              {
+                uarfcn-UL 1,
+                uarfcn-DL 1
+              },
+              {
+                uarfcn-UL 16382,
+                uarfcn-DL 16382
+              },
+              {
+                uarfcn-UL 4095,
+                uarfcn-DL 4095
+              },
+              {
+                uarfcn-UL 12287,
+                uarfcn-DL 12287
+              }
+            },
+            tdd384-UMTS-Frequency-List {
+              {
+                uarfcn-Nt 16383
+              },
+              {
+                uarfcn-Nt 8191
+              },
+              {
+                uarfcn-Nt 1
+              },
+              {
+                uarfcn-Nt 16382
+              },
+              {
+                uarfcn-Nt 4095
+              },
+              {
+                uarfcn-Nt 12287
+              }
+            },
+            tdd128-UMTS-Frequency-List {
+              {
+                uarfcn-Nt 12287
+              },
+              {
+                uarfcn-Nt 5461
+              }
+            },
+            cdma2000-UMTS-Frequency-List {
+              {
+                band-Class '11111'B,
+                cdma-Freq '11111111111'B
+              },
+              {
+                band-Class '11111'B,
+                cdma-Freq '11111111111'B
+              }
+            }
+          }
+        }
+      },
+      v4d0NonCriticalExtensions {
+        v690NonCriticalExtensions {
+          rrcConnectionRelease-v690ext {
+            redirectionInfo-v690ext interRATInfo : {
+              rat gsm,
+              gsm-TargetCellInfoList {
+                {
+                  bcch-ARFCN 341,
+                  frequency-band dcs1800BandUsed,
+                  bsic {
+                    ncc 6,
+                    bcc 3
+                  }
+                }
+              }
+            }
+          },
+          v860NonCriticalExtensions {
+            rrcConnectionRelease-v860ext {
+              redirectionInfo interRATInfo : eutra : {
+                eutra-TargetFreqInfoList {
+                  {
+                    dlEUTRACarrierFreq 16383,
+                    eutraExclude-listedCellPerFreqList {
+                      {
+                        physicalCellIdentity 503
+                      },
+                      {
+                        physicalCellIdentity 251
+                      },
+                      {
+                        physicalCellIdentity 1
+                      }
+                    }
+                  },
+                  {
+                    dlEUTRACarrierFreq 49151,
+                    eutraExclude-listedCellPerFreqList {
+                      {
+                        physicalCellIdentity 503
+                      }
+                    }
+                  },
+                  {
+                    dlEUTRACarrierFreq 21845,
+                    eutraExclude-listedCellPerFreqList {
+                      {
+                        physicalCellIdentity 503
+                      },
+                      {
+                        physicalCellIdentity 251
+                      },
+                      {
+                        physicalCellIdentity 1
+                      },
+                      {
+                        physicalCellIdentity 502
+                      },
+                      {
+                        physicalCellIdentity 125
+                      },
+                      {
+                        physicalCellIdentity 377
+                      },
+                      {
+                        physicalCellIdentity 167
+                      },
+                      {
+                        physicalCellIdentity 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            va40NonCriticalExtensions {
+              rrcConnectionRelease-va40ext {
+                extendedWaitTime 1799
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

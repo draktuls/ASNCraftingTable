@@ -1,0 +1,39 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= unsuccessfulOutcome : {
+  procedureCode 1,
+  criticality reject,
+  value HNBRegisterReject: {
+    protocolIEs {
+      {
+        id 1,
+        criticality ignore,
+        value Cause: radioNetwork : hNB-not-registered
+      },
+      {
+        id 2,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureCode 63,
+          triggeringMessage successful-outcome,
+          procedureCriticality ignore,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              typeOfError not-understood
+            },
+            {
+              iECriticality ignore,
+              iE-ID 21845,
+              typeOfError not-understood
+            }
+          }
+        }
+      },
+      {
+        id 16,
+        criticality reject,
+        value BackoffTimer: 2700
+      }
+    }
+  }
+}

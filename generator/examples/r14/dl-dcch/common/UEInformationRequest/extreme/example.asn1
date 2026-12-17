@@ -1,0 +1,10 @@
+example UEInformationRequest ::= {
+  rrc-TransactionIdentifier 2,
+  criticalExtensions r10 : {
+    ueInformationRequest-r10 {
+      loggedMeasReportRequest true,
+      loggedANRReportRequest true
+    },
+    nonCriticalExtensions { }
+  }
+}

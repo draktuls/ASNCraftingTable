@@ -1,0 +1,73 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 5,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellSetupFailure: {
+    protocolIEs {
+      {
+        id 13,
+        criticality ignore,
+        value Cause: radioNetwork : measurement-not-supported-for-the-object
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 0,
+            ddMode fdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality notify,
+          transactionID shortTransActionId : 95,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 63
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 191
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 85
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65534,
+              repetitionNumber 0
+            },
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 255
+            },
+            {
+              iECriticality reject,
+              iE-ID 49151,
+              repetitionNumber 127
+            },
+            {
+              iECriticality notify,
+              iE-ID 21845,
+              repetitionNumber 1
+            },
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 254
+            }
+          }
+        }
+      }
+    }
+  }
+}

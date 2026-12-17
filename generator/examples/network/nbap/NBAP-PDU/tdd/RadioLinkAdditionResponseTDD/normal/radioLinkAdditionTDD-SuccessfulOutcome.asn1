@@ -1,0 +1,32 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 225,
+        criticality ignore,
+        value RL-InformationResponse-RL-AdditionRspTDD: {
+          rL-ID 0,
+          uL-TimeSlot-ISCP-Info {
+            {
+              timeSlot 0,
+              iSCP 0
+            }
+          },
+          ul-PhysCH-SF-Variation sf-variation-supported
+        }
+      }
+    }
+  }
+}

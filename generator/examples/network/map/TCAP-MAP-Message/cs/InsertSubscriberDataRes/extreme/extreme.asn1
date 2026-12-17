@@ -1,0 +1,28 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= end : {
+  dtid '214365'H -- !Ce --,
+  components {
+    basicROS : returnResult : {
+      invokeId present : 1,
+      result {
+        opcode local : 7,
+        result InsertSubscriberDataRes: {
+          teleserviceList {
+            '11'H
+          },
+          bearerServiceList {
+            '11'H
+          },
+          ss-List {
+            '11'H
+          },
+          odb-GeneralData '000000000000000'B --  --,
+          regionalSubscriptionResponse networkNode-AreaRestricted,
+          supportedCamelPhases '0'B --  --,
+          offeredCamel4CSIs '0000000'B --  --,
+          supportedFeatures '00000000000000000000000000'B --  --,
+          ext-SupportedFeatures '0'B --  --
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType14; minimal; fdd.
+message InformationElements.SysInfoType14 ::= {
+  individualTS-InterferenceList {
+    {
+      timeslot 0,
+      ul-TimeslotInterference -110
+    }
+  }
+}

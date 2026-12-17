@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.RRCReject ::= {
+  criticalExtensions rrcReject : {
+    waitTime 5
+  }
+}

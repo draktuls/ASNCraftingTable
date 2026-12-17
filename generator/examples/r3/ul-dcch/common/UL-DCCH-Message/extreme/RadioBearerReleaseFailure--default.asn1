@@ -1,0 +1,19 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReleaseFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause informationElementMissing
+      }
+    },
+    potentiallySuccesfulBearerList {
+      31,
+      8,
+      24,
+      11
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

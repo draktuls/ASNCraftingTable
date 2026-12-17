@@ -1,0 +1,18 @@
+example DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '00000000'H,
+    rrc-MessageSequenceNumber 5
+  },
+  message transportFormatCombinationControl : {
+    rrc-TransactionIdentifier 1,
+    modeSpecificInfo fdd : NULL,
+    dpch-TFCS-InUplink allowedTFC-List : {
+      341
+    },
+    activationTimeForTFCSubset 191,
+    tfc-ControlDuration tfc-cd128,
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+value NBIOT-RRC-Definitions.DL-DCCH-Message-NB ::= {
+  message c1 : dlInformationTransfer-r13 : {
+    rrc-TransactionIdentifier 3,
+    criticalExtensions c1 : dlInformationTransfer-r13 : {
+      dedicatedInfoNAS-r13 '075504'H
+    }
+  }
+}

@@ -1,0 +1,44 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= unsuccessfulOutcome : {
+  procedureID {
+    procedureCode 19,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupFailureTDD: {
+    protocolIEs {
+      {
+        id 201,
+        criticality ignore,
+        value CauseLevel-RL-SetupFailureTDD: generalCause : {
+          cause radioNetwork : measurement-temporaily-not-available
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 255,
+            ddMode common
+          },
+          triggeringMessage unsuccessful-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 127,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 127
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

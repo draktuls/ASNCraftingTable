@@ -1,0 +1,9 @@
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType11; normal; fdd.
+message InformationElements.SysInfoType11 ::= {
+  sib12indicator FALSE,
+  measurementControlSysInfo {
+    use-of-HCS hcs-not-used : {
+      cellSelectQualityMeasure cpich-RSCP : { }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example; selected schema choices: r3
+example AssistanceDataDelivery ::= r3 : {
+  assistanceDataDelivery-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

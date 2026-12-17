@@ -1,0 +1,4 @@
+-- Synthetic offline minimal example for RadioBearerReleaseComplete; opaque NAS/integrity fields are placeholders where applicable.
+example RadioBearerReleaseComplete ::= {
+  rrc-TransactionIdentifier 0
+}

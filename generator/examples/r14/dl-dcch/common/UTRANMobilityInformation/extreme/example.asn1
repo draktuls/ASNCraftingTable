@@ -1,0 +1,180 @@
+example UTRANMobilityInformation ::= r3 : {
+  utranMobilityInformation-r3 {
+    rrc-TransactionIdentifier 2,
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber '00000000'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea0,
+      activationTimeForDPCH 63,
+      rb-DL-CiphActivationTimeInfo {
+        {
+          rb-Identity 16,
+          rlc-SequenceNumber 1365
+        },
+        {
+          rb-Identity 2,
+          rlc-SequenceNumber 0
+        },
+        {
+          rb-Identity 31,
+          rlc-SequenceNumber 4095
+        },
+        {
+          rb-Identity 8,
+          rlc-SequenceNumber 2047
+        },
+        {
+          rb-Identity 24,
+          rlc-SequenceNumber 1
+        },
+        {
+          rb-Identity 11,
+          rlc-SequenceNumber 4094
+        },
+        {
+          rb-Identity 1,
+          rlc-SequenceNumber 1023
+        },
+        {
+          rb-Identity 32,
+          rlc-SequenceNumber 3071
+        }
+      }
+    },
+    new-U-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI 'FFFFF'H
+    },
+    new-C-RNTI 'FFFF'H,
+    ue-ConnTimersAndConstants {
+      t-301 ms100,
+      t-302 ms200,
+      n-302 0,
+      t-304 ms400,
+      n-304 1,
+      t-305 m720,
+      t-307 s10,
+      t-308 ms80,
+      t-309 3,
+      t-310 ms280,
+      n-310 0,
+      t-311 ms1500,
+      t-312 0,
+      n-312 s50,
+      t-313 14,
+      n-313 s1,
+      t-314 s6,
+      t-315 s1800,
+      n-315 s600,
+      t-316 s10,
+      t-317 infinity0
+    },
+    cn-InformationInfo {
+      plmn-Identity {
+        mcc {
+          6,
+          3,
+          0
+        },
+        mnc {
+          0,
+          9
+        }
+      },
+      cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFFFF'H,
+      cn-DomainInformationListFull {
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FF'H,
+          cn-DRX-CycleLengthCoeff 8
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FFFFFFFFFFFFFFFF'H,
+          cn-DRX-CycleLengthCoeff 7
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FFFFFFFF'H,
+          cn-DRX-CycleLengthCoeff 6
+        }
+      }
+    },
+    ura-Identity 'FFFF'H,
+    dl-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 24,
+          pdcp-SN-Info 65534
+        },
+        {
+          rb-Identity 11,
+          pdcp-SN-Info 16383
+        },
+        {
+          rb-Identity 1,
+          pdcp-SN-Info 49151
+        },
+        {
+          rb-Identity 32,
+          pdcp-SN-Info 21845
+        },
+        {
+          rb-Identity 16,
+          pdcp-SN-Info 0
+        },
+        {
+          rb-Identity 2,
+          pdcp-SN-Info 65535
+        },
+        {
+          rb-Identity 31,
+          pdcp-SN-Info 32767
+        },
+        {
+          rb-Identity 8,
+          pdcp-SN-Info 1
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  },
+  v3a0NonCriticalExtensions {
+    utranMobilityInformation-v3a0ext {
+      ue-ConnTimersAndConstants-v3a0ext {
+        n-312 s4,
+        n-315 s4
+      }
+    },
+    laterNonCriticalExtensions {
+      v690NonCriticalExtensions {
+        utranMobilityInformation-v690ext {
+          primary-plmn-Identity {
+            mcc {
+              4,
+              1,
+              8
+            },
+            mnc {
+              8,
+              2,
+              6
+            }
+          }
+        },
+        v860NonCriticalExtentions {
+          utranMobilityInformation-v860ext {
+            ue-ConnTimersAndConstants {
+              t-323 s5
+            }
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

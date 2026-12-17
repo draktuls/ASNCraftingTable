@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib16-v1130 : {
+        timeInfo-r11 {
+          timeInfoUTC-r11 1700000000,
+          dayLightSavingTime-r11 '00'B,
+          leapSeconds-r11 18,
+          localTimeOffset-r11 0
+        }
+      }
+    }
+  }
+}

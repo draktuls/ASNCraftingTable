@@ -1,0 +1,11 @@
+example ActiveSetUpdateFailure ::= {
+  rrc-TransactionIdentifier 3,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause asn1-ViolationOrEncodingError
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

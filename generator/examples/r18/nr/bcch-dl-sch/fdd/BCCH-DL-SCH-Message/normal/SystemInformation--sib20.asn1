@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib20-v1700 : {
+          mcch-Config-r17 {
+            mcch-RepetitionPeriodAndOffset-r17 rf1-r17 : 0,
+            mcch-WindowStartSlot-r17 0,
+            mcch-ModificationPeriod-r17 rf256
+          }
+        }
+      }
+    }
+  }
+}

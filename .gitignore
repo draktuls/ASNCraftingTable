@@ -1,0 +1,27 @@
+.deps/
+build/
+__pycache__/
+*.pyc
+.build-deps/
+.tools/
+/.venv/
+/.codex-tests/
+
+# Optional development utilities and legacy helpers
+/scripts/r11_downlink_setup.py
+/scripts/sib5_roundtrip.py
+/scripts/corpus/historical_blocks.py
+/src/generator_pkg/r14.py
+/src/generator_pkg/scheduling.py
+generator/*.exe
+generator/generator
+generator/bcch_wrapper
+generator/ccch_wrapper
+generator/dcch_wrapper
+generator/ul_dcch_wrapper
+generator/source.zip
+/*-windows-*.zip
+/*-linux-*.zip
+generator/output/
+output/
+/debug/

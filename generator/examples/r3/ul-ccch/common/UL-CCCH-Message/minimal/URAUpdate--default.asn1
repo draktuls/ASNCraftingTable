@@ -1,0 +1,10 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message uraUpdate : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    ura-UpdateCause changeOfURA,
+    protocolErrorIndicator noError : NULL
+  }
+}

@@ -1,0 +1,6 @@
+example URAUpdateConfirm ::= r3 : {
+  uraUpdateConfirm-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-FACH
+  }
+}

@@ -1,0 +1,9 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType14; normal; tdd.
+message InformationElements.SysInfoType14 ::= {
+  individualTS-InterferenceList {
+    {
+      timeslot 0,
+      ul-TimeslotInterference -81
+    }
+  }
+}

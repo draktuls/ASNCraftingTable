@@ -1,0 +1,3 @@
+example CounterCheckResponse ::= {
+  rrc-TransactionIdentifier 0
+}

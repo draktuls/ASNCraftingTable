@@ -1,0 +1,6 @@
+-- Synthetic offline normal example; selected schema choices: r3
+example UTRANMobilityInformation ::= r3 : {
+  utranMobilityInformation-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

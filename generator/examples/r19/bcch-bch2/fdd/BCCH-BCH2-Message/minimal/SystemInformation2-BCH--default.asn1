@@ -1,0 +1,9 @@
+value Class-definitions.BCCH-BCH2-Message ::= {
+  message {
+    segmentCombination combination2 : {
+      sib-Type schedulingBlock3,
+      seg-Count 1,
+      sib-Data-fixed '0000000000000000000000000000000000000000000000000000000000'H
+    }
+  }
+}

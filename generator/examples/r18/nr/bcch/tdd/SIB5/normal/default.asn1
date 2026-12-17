@@ -1,0 +1,3 @@
+value NR-RRC-Definitions.SIB5 ::= {
+  t-ReselectionEUTRA 0
+}

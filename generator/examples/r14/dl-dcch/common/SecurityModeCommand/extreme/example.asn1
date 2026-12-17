@@ -1,0 +1,58 @@
+example SecurityModeCommand ::= r3 : {
+  securityModeCommand-r3 {
+    rrc-TransactionIdentifier 1,
+    securityCapability {
+      cipheringAlgorithmCap '0000'H --  --,
+      integrityProtectionAlgorithmCap 'FFFF'H -- spare15 | spare14 | spare13 | spare12 | spare11 | spare10 | spare9 | spare8 | spare7 | spare6 | spare5 | spare4 | spare3 | uia2 | uia1 | spare0 --
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea0,
+      activationTimeForDPCH 254,
+      rb-DL-CiphActivationTimeInfo {
+        {
+          rb-Identity 32,
+          rlc-SequenceNumber 2047
+        },
+        {
+          rb-Identity 16,
+          rlc-SequenceNumber 1
+        },
+        {
+          rb-Identity 2,
+          rlc-SequenceNumber 4094
+        },
+        {
+          rb-Identity 31,
+          rlc-SequenceNumber 1023
+        },
+        {
+          rb-Identity 8,
+          rlc-SequenceNumber 3071
+        },
+        {
+          rb-Identity 24,
+          rlc-SequenceNumber 1365
+        },
+        {
+          rb-Identity 11,
+          rlc-SequenceNumber 0
+        }
+      }
+    },
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber '00000000'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cn-DomainIdentity cs-domain,
+    ue-SystemSpecificSecurityCap {
+      gsm : {
+        gsmSecurityCapability '1111111'B -- a5-7 | a5-6 | a5-5 | a5-4 | a5-3 | a5-2 | a5-1 --
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

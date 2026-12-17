@@ -1,0 +1,8 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message loggingMeasurementConfiguration : {
+    rrc-TransactionIdentifier 0,
+    criticalExtensions r10 : {
+      loggingMeasurementConfiguration-r10-IEs { }
+    }
+  }
+}

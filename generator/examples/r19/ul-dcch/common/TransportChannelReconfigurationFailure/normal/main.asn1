@@ -1,0 +1,6 @@
+-- Synthetic offline normal example for TransportChannelReconfigurationFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: TransportChannelReconfigurationFailure.failureCause -> configurationUnsupported.
+example TransportChannelReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

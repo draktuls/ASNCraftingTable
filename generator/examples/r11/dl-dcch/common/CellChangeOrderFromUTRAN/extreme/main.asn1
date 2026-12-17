@@ -1,0 +1,77 @@
+example CellChangeOrderFromUTRAN ::= r3 : {
+  cellChangeOrderFromUTRAN-IEs {
+    rrc-TransactionIdentifier 2,
+    activationTime 254,
+    rab-InformationList {
+      {
+        rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator 'A'H,
+        re-EstablishmentTimer useT314
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator 'F'H,
+        re-EstablishmentTimer useT315
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+        cn-DomainIdentity ps-domain,
+        nas-Synchronisation-Indicator 'F'H,
+        re-EstablishmentTimer useT314
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : '00'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator 'F'H,
+        re-EstablishmentTimer useT315
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+        cn-DomainIdentity ps-domain,
+        nas-Synchronisation-Indicator '0'H,
+        re-EstablishmentTimer useT314
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : '00'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator 'F'H,
+        re-EstablishmentTimer useT314
+      },
+      {
+        rab-Identity gsm-MAP-RAB-Identity : '00'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator '0'H,
+        re-EstablishmentTimer useT314
+      }
+    },
+    interRAT-TargetCellDescription {
+      technologySpecificInfo gsm : {
+        bsic {
+          ncc 3,
+          bcc 5
+        },
+        frequency-band pcs1900BandUsed,
+        bcch-ARFCN 511,
+        ncMode '000'B
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v590NonCriticalExtensions {
+      cellChangeOrderFromUTRAN-v590ext {
+        geran-SystemInfoType sI : {
+          'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFF'H,
+          'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFFFFFFFFFF'H,
+          'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFFFFFFFFFFFFFF'H
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

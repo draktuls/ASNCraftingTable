@@ -1,0 +1,25 @@
+value NBIOT-RRC-Definitions.BCCH-DL-SCH-Message-NB ::= {
+  message c1 : systemInformation-r13 : {
+    criticalExtensions systemInformation-r13 : {
+      sib-TypeAndInfo-r13 {
+        sib20-v1430 : {
+          npdcch-SC-MCCH-Config-r14 {
+            npdcch-NumRepetitions-SC-MCCH-r14 r32,
+            npdcch-StartSF-SC-MCCH-r14 v8,
+            npdcch-Offset-SC-MCCH-r14 threeEighth
+          },
+          sc-mcch-CarrierConfig-r14 dl-CarrierConfig-r14 : {
+            dl-CarrierFreq-r14 {
+              carrierFreq-r13 0
+            },
+            downlinkBitmapNonAnchor-r14 useNoBitmap-r14 : NULL,
+            dl-GapNonAnchor-r14 useNoGap-r14 : NULL
+          },
+          sc-mcch-RepetitionPeriod-r14 rf1024,
+          sc-mcch-Offset-r14 0,
+          sc-mcch-ModificationPeriod-r14 rf8192
+        }
+      }
+    }
+  }
+}

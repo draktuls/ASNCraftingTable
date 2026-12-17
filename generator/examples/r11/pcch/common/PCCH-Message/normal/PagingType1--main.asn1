@@ -1,0 +1,3 @@
+value Class-definitions.PCCH-Message ::= {
+  message pagingType1 : { }
+}

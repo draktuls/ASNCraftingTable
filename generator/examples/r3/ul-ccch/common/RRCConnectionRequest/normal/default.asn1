@@ -1,0 +1,12 @@
+example RRCConnectionRequest ::= {
+  initialUE-Identity imsi : {
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  },
+  establishmentCause emergencyCall,
+  protocolErrorIndicator noError
+}

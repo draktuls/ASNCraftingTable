@@ -1,0 +1,50 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReleaseComplete : {
+    rrc-TransactionIdentifier 0,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        5,
+        0,
+        15,
+        7
+      }
+    },
+    ul-TimingAdvance 0,
+    count-C-ActivationTime 254,
+    ul-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 11,
+          pdcp-SN-Info 32767
+        },
+        {
+          rb-Identity 1,
+          pdcp-SN-Info 1
+        }
+      },
+      startList {
+        {
+          cn-DomainIdentity ps-domain,
+          start-Value 'FFFFF'H
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          start-Value 'FFFFF'H
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v770NonCriticalExtensions {
+        radioBearerReleaseComplete-v770ext {
+          ext-UL-TimingAdvance {
+            modeSpecificInfo tdd384 : {
+              ex-ul-TimingAdvance 191
+            }
+          },
+          deferredMeasurementControlReading true
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

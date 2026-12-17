@@ -1,0 +1,10 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message handoverToUTRANComplete : {
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      }
+    }
+  }
+}

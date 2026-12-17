@@ -1,0 +1,5 @@
+example ActiveSetUpdate ::= r3 : {
+  activeSetUpdate-r3 {
+    rrc-TransactionIdentifier 0
+  }
+}

@@ -1,0 +1,24 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message rrcConnectionReject : later-than-r3 : {
+    initialUE-Identity tmsi-and-LAI : {
+      tmsi '00000000'H,
+      lai {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4,
+            1
+          }
+        },
+        lac 'AAAA'H
+      }
+    },
+    rrc-TransactionIdentifier 0,
+    criticalExtensions { }
+  }
+}

@@ -1,0 +1,13 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib21-v1700 : {
+          mbs-FSAI-IntraFreq-r17 {
+            '000000'H
+          }
+        }
+      }
+    }
+  }
+}

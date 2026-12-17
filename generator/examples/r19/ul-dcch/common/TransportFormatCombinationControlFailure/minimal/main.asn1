@@ -1,0 +1,6 @@
+-- Synthetic offline minimal example for TransportFormatCombinationControlFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: TransportFormatCombinationControlFailure.failureCause -> configurationUnsupported.
+example TransportFormatCombinationControlFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

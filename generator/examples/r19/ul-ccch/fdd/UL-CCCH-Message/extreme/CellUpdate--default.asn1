@@ -1,0 +1,152 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message cellUpdate : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI 'FFFFF'H
+    },
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value 'AAAAA'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value 'FFFFF'H
+      }
+    },
+    am-RLC-ErrorIndicationRb2-3or4 FALSE,
+    am-RLC-ErrorIndicationRb5orAbove FALSE,
+    cellUpdateCause cellReselection,
+    failureCause {
+      rrc-TransactionIdentifier 2,
+      failureCause protocolError : {
+        diagnosticsType type1 : {
+          protocolErrorCause asn1-ViolationOrEncodingError
+        }
+      }
+    },
+    rb-timer-indicator {
+      t314-expired FALSE,
+      t315-expired FALSE
+    },
+    measuredResultsOnRACH {
+      currentCell {
+        modeSpecificInfo fdd : {
+          measurementQuantity cpich-Ec-N0-RSCP : {
+            cpich-Ec-N0 1,
+            cpich-RSCP 0
+          }
+        }
+      },
+      monitoredCells {
+        {
+          sfn-SFN-ObsTimeDifference type1 : 16777214,
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 383
+            },
+            measurementQuantity cpich-Ec-N0 : 21
+          }
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 4194303,
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 170
+            },
+            measurementQuantity cpich-Ec-N0 : 0
+          }
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v590NonCriticalExtensions {
+        cellUpdate-v590ext {
+          establishmentCause interRAT-CellChangeOrder
+        },
+        v690NonCriticalExtensions {
+          cellUpdate-v690ext {
+            cellUpdateCause-ext mbms-Reception,
+            trafficVolumeIndicator true,
+            measuredResultsOnRACHinterFreq {
+              interFreqCellIndication-SIB11 0,
+              interFreqCellIndication-SIB12 0,
+              interFreqRACHRepCellsList {
+                10,
+                0,
+                31,
+                15,
+                1,
+                30,
+                7
+              }
+            },
+            reconfigurationStatusIndicator true
+          },
+          v6b0NonCriticalExtensions {
+            cellUpdate-v6b0ext {
+              mbmsSelectedServices {
+                mbms-SelectedServicesList {
+                  63,
+                  16
+                },
+                modificationPeriodIdentity 0
+              }
+            },
+            v770NonCriticalExtensions {
+              cellUpdate-v770ext {
+                csCallType speech,
+                hspdschReception-CellFach true,
+                ueMobilityStateIndicator high-MobilityDetected,
+                capabilityChangeIndicator true
+              },
+              v860NonCriticalExtensions {
+                cellUpdate-v860ext {
+                  supportOfCommonEDCH true,
+                  supportOfHS-DSCHDRXOperation true,
+                  supportOfMACiis true,
+                  supportOfSPSOperation true,
+                  supportOfControlChannelDRXOperation true
+                },
+                va40NonCriticalExtensions {
+                  cellUpdate-va40ext {
+                    securityRevertStatusIndicator revertedBack,
+                    loggedMeasAvailable true,
+                    loggedANRResultsAvailable true
+                  },
+                  vb50NonCriticalExtensions {
+                    cellUpdate-vb50ext {
+                      measuredResultsOnRACHEUTRAFreq {
+                        eutraFrequencyIndication-SIB19 1,
+                        eutraFrequencyIndicator 'A'H
+                      }
+                    },
+                    vc50NonCriticalExtensions {
+                      cellUpdate-vc50ext {
+                        measuredResultsOnRACH {
+                          measuredResultsNonUsedFreq {
+                            interFreqRACHRepCellsList {
+                              1,
+                              78
+                            }
+                          },
+                          measuredResultsEUTRAFreq {
+                            eutraFrequencyIndicator 'F'H
+                          }
+                        }
+                      },
+                      ve30LaterNonCriticalExtensions {
+                        cellUpdateCause-ext2 applicationLayerMeasurementReportAvailable,
+                        nonCriticalExtensions { }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

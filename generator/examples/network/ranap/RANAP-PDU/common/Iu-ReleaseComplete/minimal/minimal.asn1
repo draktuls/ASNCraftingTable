@@ -1,0 +1,7 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 1,
+  criticality ignore,
+  value Iu-ReleaseComplete: {
+    protocolIEs { }
+  }
+}

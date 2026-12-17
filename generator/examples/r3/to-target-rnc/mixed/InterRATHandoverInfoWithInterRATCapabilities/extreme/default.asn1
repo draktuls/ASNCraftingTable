@@ -1,0 +1,25 @@
+example InterRATHandoverInfoWithInterRATCapabilities ::= r3 : {
+  interRAThandoverInfo-r3 {
+    ue-RATSpecificCapability {
+      gsm : {
+        gsm-Classmark2 'FFFFFFFFFF'H,
+        gsm-Classmark3 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+      },
+      gsm : {
+        gsm-Classmark2 'FFFFFFFFFF'H,
+        gsm-Classmark3 'FFFFFFFFFFFFFFFF'H
+      }
+    },
+    interRATHandoverInfo 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+  },
+  v390NonCriticalExtensions {
+    interRATHandoverInfoWithInterRATCapabilities-v390ext {
+      failureCauseWithProtErr protocolError : {
+        diagnosticsType type1 : {
+          protocolErrorCause ie-ValueNotComprehended
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

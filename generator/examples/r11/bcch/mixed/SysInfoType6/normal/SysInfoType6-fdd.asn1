@@ -1,0 +1,8 @@
+-- FDD member of a mixed-mode pair.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType6; normal; fdd.
+message InformationElements.SysInfoType6 ::= {
+  pich-PowerOffset 0,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset 0
+  }
+}

@@ -1,0 +1,14 @@
+example RadioBearerSetupFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause informationElementMissing
+    }
+  },
+  potentiallySuccesfulBearerList {
+    16
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

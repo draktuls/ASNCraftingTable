@@ -1,0 +1,13 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message rrcStatus : {
+    protocolErrorInformation {
+      diagnosticsType type1 : messageNotCompatibleWithReceiverState : {
+        rrc-TransactionIdentifier 2,
+        receivedMessageType transportChannelReconfiguration
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

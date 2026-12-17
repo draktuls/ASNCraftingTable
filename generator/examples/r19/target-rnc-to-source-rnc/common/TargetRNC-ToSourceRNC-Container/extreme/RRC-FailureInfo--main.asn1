@@ -1,0 +1,12 @@
+value Internode-definitions.TargetRNC-ToSourceRNC-Container ::= rrc-FailureInfo : r3 : {
+  rRC-FailureInfo-r3 {
+    failureCauseWithProtErr protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageNotCompatibleWithReceiverState
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

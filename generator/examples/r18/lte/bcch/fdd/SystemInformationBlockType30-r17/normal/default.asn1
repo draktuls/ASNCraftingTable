@@ -1,0 +1,15 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType30-r17 ::= {
+  commonPLMNsWithDisasterCondition-r17 {
+    {
+      mcc {
+        0,
+        0,
+        1
+      },
+      mnc {
+        0,
+        1
+      }
+    }
+  }
+}

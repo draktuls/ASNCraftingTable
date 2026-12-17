@@ -1,0 +1,181 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message rrcConnectionRelease : r3 : {
+    rrcConnectionRelease-r3 {
+      rrc-TransactionIdentifier 3,
+      n-308 6,
+      releaseCause congestion,
+      rplmn-information {
+        gsm-BA-Range-List {
+          {
+            gsmLowRangeUARFCN 16382,
+            gsmUpRangeUARFCN 4095
+          },
+          {
+            gsmLowRangeUARFCN 4095,
+            gsmUpRangeUARFCN 12287
+          },
+          {
+            gsmLowRangeUARFCN 12287,
+            gsmUpRangeUARFCN 5461
+          },
+          {
+            gsmLowRangeUARFCN 5461,
+            gsmUpRangeUARFCN 0
+          },
+          {
+            gsmLowRangeUARFCN 0,
+            gsmUpRangeUARFCN 16383
+          },
+          {
+            gsmLowRangeUARFCN 16383,
+            gsmUpRangeUARFCN 8191
+          }
+        },
+        fdd-UMTS-Frequency-List {
+          {
+            uarfcn-UL 16383,
+            uarfcn-DL 4095
+          },
+          {
+            uarfcn-UL 8191,
+            uarfcn-DL 12287
+          },
+          {
+            uarfcn-UL 1,
+            uarfcn-DL 5461
+          },
+          {
+            uarfcn-UL 16382,
+            uarfcn-DL 0
+          }
+        },
+        tdd-UMTS-Frequency-List {
+          {
+            uarfcn-Nt 12287
+          },
+          {
+            uarfcn-Nt 5461
+          }
+        },
+        cdma2000-UMTS-Frequency-List {
+          {
+            band-Class '11111'B,
+            cdma-Freq '11111111111'B
+          },
+          {
+            band-Class '00000'B,
+            cdma-Freq '00000000000'B
+          },
+          {
+            band-Class '11111'B,
+            cdma-Freq '11111111111'B
+          },
+          {
+            band-Class '00000'B,
+            cdma-Freq '00000000000'B
+          },
+          {
+            band-Class '00000'B,
+            cdma-Freq '00000000000'B
+          },
+          {
+            band-Class '01010'B,
+            cdma-Freq '01010101010'B
+          },
+          {
+            band-Class '11111'B,
+            cdma-Freq '11111111111'B
+          }
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v690NonCriticalExtensions {
+        rrcConnectionRelease-v690ext {
+          redirectionInfo-v690ext interRATInfo : {
+            rat gsm,
+            gsm-TargetCellInfoList {
+              {
+                bcch-ARFCN 1,
+                frequency-band dcs1800BandUsed,
+                bsic {
+                  ncc 3,
+                  bcc 1
+                }
+              },
+              {
+                bcch-ARFCN 1022,
+                frequency-band dcs1800BandUsed,
+                bsic {
+                  ncc 1,
+                  bcc 5
+                }
+              },
+              {
+                bcch-ARFCN 255,
+                frequency-band dcs1800BandUsed,
+                bsic {
+                  ncc 6,
+                  bcc 2
+                }
+              }
+            }
+          }
+        },
+        v770NonCriticalExtensions {
+          rrcConnectionRelease-v770ext {
+            ueMobilityStateIndicator high-MobilityDetected
+          },
+          v860NonCriticalExtensions {
+            rrcConnectionRelease-v860ext {
+              redirectionInfo interRATInfo : eutra : {
+                eutra-TargetFreqInfoList {
+                  {
+                    dlEUTRACarrierFreq 1,
+                    eutraBlacklistedCellPerFreqList {
+                      {
+                        physicalCellIdentity 0
+                      },
+                      {
+                        physicalCellIdentity 503
+                      }
+                    }
+                  },
+                  {
+                    dlEUTRACarrierFreq 65534,
+                    eutraBlacklistedCellPerFreqList {
+                      {
+                        physicalCellIdentity 0
+                      },
+                      {
+                        physicalCellIdentity 503
+                      },
+                      {
+                        physicalCellIdentity 251
+                      },
+                      {
+                        physicalCellIdentity 1
+                      },
+                      {
+                        physicalCellIdentity 502
+                      },
+                      {
+                        physicalCellIdentity 125
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            va40NonCriticalExtensions {
+              rrcConnectionRelease-va40ext {
+                extendedWaitTime 1799
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

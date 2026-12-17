@@ -1,0 +1,4 @@
+example RadioBearerSetupFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

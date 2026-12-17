@@ -1,0 +1,146 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 27,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupRequestFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality reject,
+        value CRNC-CommunicationContextID: 100
+      },
+      {
+        id 295,
+        criticality reject,
+        value UL-DPCH-Information-RL-SetupRqstFDD: {
+          ul-ScramblingCode {
+            uL-ScramblingCodeNumber 0,
+            uL-ScramblingCodeLength short
+          },
+          minUL-ChannelisationCodeLength v32,
+          ul-PunctureLimit 0,
+          tFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0
+              }
+            }
+          },
+          ul-DPCCH-SlotFormat 0,
+          ul-SIR-Target 0,
+          diversityMode sTTD
+        }
+      },
+      {
+        id 56,
+        criticality reject,
+        value DCH-FDD-Information: {
+          {
+            payloadCRC-PresenceIndicator cRC-Included,
+            ul-FP-Mode normal,
+            toAWS 0,
+            toAWE 0,
+            dCH-SpecificInformationList {
+              {
+                dCH-ID 1,
+                ul-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-40,
+                    channelCoding convolutional-coding,
+                    rateMatchingAttribute 128,
+                    cRC-Size v12,
+                    mode tdd : frame-related
+                  }
+                },
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-40,
+                    channelCoding convolutional-coding,
+                    rateMatchingAttribute 128,
+                    cRC-Size v12,
+                    mode tdd : frame-related
+                  }
+                },
+                allocationRetentionPriority {
+                  priorityLevel 0,
+                  pre-emptionCapability shall-not-trigger-pre-emption,
+                  pre-emptionVulnerability not-pre-emptable
+                },
+                frameHandlingPriority 0,
+                qE-Selector selected
+              }
+            }
+          }
+        }
+      },
+      {
+        id 216,
+        criticality notify,
+        value RL-InformationList-RL-SetupRqstFDD: {
+          {
+            id 211,
+            criticality notify,
+            value RL-InformationItem-RL-SetupRqstFDD: {
+              rL-ID 1,
+              c-ID 100,
+              firstRLS-indicator first-RLS,
+              frameOffset 0,
+              chipOffset 0,
+              dl-CodeInformation {
+                {
+                  dl-ScramblingCode 0,
+                  fdd-DL-ChannelisationCodeNumber 0
+                }
+              },
+              initialDL-transmissionPower 0,
+              maximumDL-power 0,
+              minimumDL-power 0
+            }
+          }
+        }
+      },
+      {
+        id 83,
+        criticality reject,
+        value DL-DPCH-Information-RL-SetupRqstFDD: {
+          tFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0
+              }
+            }
+          },
+          dl-DPCH-SlotFormat 0,
+          tFCI-SignallingMode {
+            tFCI-SignallingOption normal
+          },
+          multiplexingPosition fixed,
+          powerOffsetInformation {
+            pO1-ForTFCI-Bits 0,
+            pO2-ForTPC-Bits 0,
+            pO3-ForPilotBits 0
+          },
+          fdd-TPC-DownlinkStepSize step-size1,
+          limitedPowerIncrease used,
+          innerLoopDLPCStatus active
+        }
+      }
+    }
+  }
+}

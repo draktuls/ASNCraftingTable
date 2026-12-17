@@ -1,0 +1,17 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message rrcConnectionReject : r3 : {
+    rrcConnectionReject-r3 {
+      initialUE-Identity imsi : {
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      },
+      rrc-TransactionIdentifier 0,
+      rejectionCause congestion,
+      waitTime 0
+    }
+  }
+}

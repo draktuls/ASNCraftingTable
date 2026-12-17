@@ -1,0 +1,109 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 4,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellReconfigurationRequestTDD: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 32767
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 254
+      },
+      {
+        id 393,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-ReconfRqst: {
+          n-INSYNC-IND 2,
+          n-OUTSYNC-IND 192,
+          t-RLFAILURE 255
+        }
+      },
+      {
+        id 287,
+        criticality reject,
+        value TimingAdvanceApplied: yes
+      },
+      {
+        id 183,
+        criticality reject,
+        value SCH-Information-Cell-ReconfRqstTDD: {
+          commonPhysicalChannelID 254,
+          sCH-Power -184
+        }
+      },
+      {
+        id 150,
+        criticality reject,
+        value PCCPCH-Information-Cell-ReconfRqstTDD: {
+          commonPhysicalChannelID 1,
+          pCCPCH-Power -150
+        }
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 499
+      },
+      {
+        id 359,
+        criticality reject,
+        value ConstantValue: -10
+      },
+      {
+        id 384,
+        criticality reject,
+        value ConstantValue: 10
+      },
+      {
+        id 381,
+        criticality reject,
+        value ConstantValue: 5
+      },
+      {
+        id 277,
+        criticality reject,
+        value TimeSlotConfigurationList-Cell-ReconfRqstTDD: {
+          {
+            timeSlot 10,
+            timeSlotStatus active,
+            timeSlotDirection ul
+          },
+          {
+            timeSlot 4,
+            timeSlotStatus not-active,
+            timeSlotDirection ul
+          },
+          {
+            timeSlot 0,
+            timeSlotStatus active,
+            timeSlotDirection ul
+          },
+          {
+            timeSlot 14,
+            timeSlotStatus not-active,
+            timeSlotDirection dl
+          },
+          {
+            timeSlot 7,
+            timeSlotStatus active,
+            timeSlotDirection ul
+          },
+          {
+            timeSlot 1,
+            timeSlotStatus active,
+            timeSlotDirection dl
+          }
+        }
+      }
+    }
+  }
+}

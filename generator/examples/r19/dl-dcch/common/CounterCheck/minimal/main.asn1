@@ -1,0 +1,13 @@
+-- Synthetic offline minimal example; selected schema choices: r3
+example CounterCheck ::= r3 : {
+  counterCheck-r3 {
+    rrc-TransactionIdentifier 0,
+    rb-COUNT-C-MSB-InformationList {
+      {
+        rb-Identity 1,
+        count-C-MSB-UL 0,
+        count-C-MSB-DL 0
+      }
+    }
+  }
+}

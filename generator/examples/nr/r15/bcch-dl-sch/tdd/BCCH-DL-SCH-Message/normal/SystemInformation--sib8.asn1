@@ -1,0 +1,16 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib8 : {
+          messageIdentifier '111C'H,
+          serialNumber '4011'H,
+          warningMessageSegmentType lastSegment,
+          warningMessageSegmentNumber 0,
+          warningMessageSegment '0054004500530054'H,
+          dataCodingScheme '48'H -- H --
+        }
+      }
+    }
+  }
+}

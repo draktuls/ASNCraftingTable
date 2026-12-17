@@ -1,0 +1,52 @@
+example RRCConnectionRelease-CCCH ::= r3 : {
+  rrcConnectionRelease-CCCH-r3 {
+    u-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI 'AAAAA'H
+    },
+    rrcConnectionRelease {
+      rrc-TransactionIdentifier 0,
+      n-308 8,
+      releaseCause congestion,
+      rplmn-information {
+        gsm-BA-Range-List {
+          {
+            gsmLowRangeUARFCN 1,
+            gsmUpRangeUARFCN 16383
+          }
+        },
+        fdd-UMTS-Frequency-List {
+          {
+            uarfcn-UL 1,
+            uarfcn-DL 4095
+          }
+        },
+        tdd-UMTS-Frequency-List {
+          {
+            uarfcn-Nt 4095
+          },
+          {
+            uarfcn-Nt 12287
+          }
+        },
+        cdma2000-UMTS-Frequency-List {
+          {
+            band-Class '00000'B,
+            cdma-Freq '00000000000'B
+          },
+          {
+            band-Class '00000'B,
+            cdma-Freq '11111111111'B
+          },
+          {
+            band-Class '01010'B,
+            cdma-Freq '00000000000'B
+          }
+        }
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

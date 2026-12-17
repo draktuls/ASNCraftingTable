@@ -1,0 +1,7 @@
+example MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 0,
+    measurementIdentity 1,
+    measurementCommand setup : intraFrequencyMeasurement : { }
+  }
+}

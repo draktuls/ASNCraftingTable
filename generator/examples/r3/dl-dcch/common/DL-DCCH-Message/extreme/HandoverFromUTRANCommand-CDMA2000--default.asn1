@@ -1,0 +1,27 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message handoverFromUTRANCommand-CDMA2000 : r3 : {
+    handoverFromUTRANCommand-CDMA2000-r3 {
+      rrc-TransactionIdentifier 3,
+      activationTime 1,
+      toHandoverRAB-Info {
+        rab-Identity gsm-MAP-RAB-Identity : '00'H,
+        cn-DomainIdentity cs-domain,
+        nas-Synchronisation-Indicator '0'H,
+        re-EstablishmentTimer useT314
+      },
+      cdma2000-MessageList {
+        {
+          msg-Type '00'H,
+          payload 'FFFF'H
+        },
+        {
+          msg-Type 'AA'H,
+          payload '11'B
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

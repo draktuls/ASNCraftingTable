@@ -1,0 +1,13 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= unsuccessfulOutcome : {
+  procedureCode 1,
+  criticality reject,
+  value HNBRegisterReject: {
+    protocolIEs {
+      {
+        id 1,
+        criticality ignore,
+        value Cause: radioNetwork : overload
+      }
+    }
+  }
+}

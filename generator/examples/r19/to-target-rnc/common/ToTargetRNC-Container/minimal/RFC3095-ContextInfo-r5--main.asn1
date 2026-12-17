@@ -1,0 +1,10 @@
+value Internode-definitions.ToTargetRNC-Container ::= rfc3095-ContextInfo : r5 : {
+  rFC3095-ContextInfoList-r5 {
+    {
+      rb-Identity 1,
+      rfc3095-Context-List {
+        { }
+      }
+    }
+  }
+}

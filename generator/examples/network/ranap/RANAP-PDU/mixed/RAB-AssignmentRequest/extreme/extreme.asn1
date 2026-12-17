@@ -1,0 +1,122 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 0,
+  criticality reject,
+  value RAB-AssignmentRequest: {
+    protocolIEs {
+      {
+        id 54,
+        criticality ignore,
+        value RAB-SetupOrModifyList: {
+          {
+            {
+              id 53,
+              firstCriticality reject,
+              firstValue RAB-SetupOrModifyItemFirst: {
+                rAB-ID '21'H -- ! --,
+                nAS-SynchronisationIndicator 'F'H,
+                rAB-Parameters {
+                  trafficClass conversational,
+                  rAB-AsymmetryIndicator asymmetric-unidirectional-downlink,
+                  maxBitrate {
+                    15999999
+                  },
+                  guaranteedBitRate {
+                    12000000
+                  },
+                  deliveryOrder delivery-order-requested,
+                  maxSDU-Size 24576,
+                  sDU-Parameters {
+                    {
+                      sDU-ErrorRatio {
+                        mantissa 8,
+                        exponent 1
+                      },
+                      residualBitErrorRatio {
+                        mantissa 8,
+                        exponent 7
+                      },
+                      deliveryOfErroneousSDU yes,
+                      sDU-FormatInformationParameters {
+                        {
+                          subflowSDU-Size 1365,
+                          rAB-SubflowCombinationBitRate 12000000
+                        },
+                        {
+                          subflowSDU-Size 0,
+                          rAB-SubflowCombinationBitRate 5333333
+                        }
+                      }
+                    },
+                    {
+                      sDU-ErrorRatio {
+                        mantissa 3,
+                        exponent 6
+                      },
+                      residualBitErrorRatio {
+                        mantissa 3,
+                        exponent 2
+                      },
+                      deliveryOfErroneousSDU no-error-detection-consideration,
+                      sDU-FormatInformationParameters {
+                        {
+                          subflowSDU-Size 1365,
+                          rAB-SubflowCombinationBitRate 12000000
+                        }
+                      }
+                    }
+                  },
+                  transferDelay 49151,
+                  trafficHandlingPriority 5,
+                  allocationOrRetentionPriority {
+                    priorityLevel 1 -- highest --,
+                    pre-emptionCapability shall-not-trigger-pre-emption,
+                    pre-emptionVulnerability not-pre-emptable,
+                    queuingAllowed queueing-allowed
+                  },
+                  sourceStatisticsDescriptor speech,
+                  relocationRequirement lossless
+                },
+                userPlaneInformation {
+                  userPlaneMode transparent-mode,
+                  uP-ModeVersions 'FFFF'H
+                },
+                transportLayerInformation {
+                  transportLayerAddress 'C0000201'H,
+                  iuTransportAssociation gTP-TEI : '01020304'H
+                },
+                service-Handover handover-to-GSM-should-not-be-performed
+              },
+              secondCriticality ignore,
+              secondValue RAB-SetupOrModifyItemSecond: {
+                pDP-TypeInformation {
+                  ipv4
+                },
+                dataVolumeReportingIndication do-report,
+                dl-GTP-PDU-SequenceNumber 65535,
+                ul-GTP-PDU-SequenceNumber 49151,
+                dl-N-PDU-SequenceNumber 21845,
+                ul-N-PDU-SequenceNumber 32767
+              }
+            }
+          }
+        }
+      },
+      {
+        id 41,
+        criticality ignore,
+        value RAB-ReleaseList: {
+          {
+            {
+              id 40,
+              criticality ignore,
+              value RAB-ReleaseItem: {
+                rAB-ID '31'H -- 1 --,
+                cause radioNetwork : 16 -- user-inactivity --
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

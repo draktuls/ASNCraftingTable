@@ -1,0 +1,51 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 0,
+  criticality reject,
+  value RAB-AssignmentRequest: {
+    protocolIEs {
+      {
+        id 54,
+        criticality ignore,
+        value RAB-SetupOrModifyList: {
+          {
+            {
+              id 53,
+              firstCriticality reject,
+              firstValue RAB-SetupOrModifyItemFirst: {
+                rAB-ID '21'H -- ! --,
+                rAB-Parameters {
+                  trafficClass streaming,
+                  rAB-AsymmetryIndicator asymmetric-unidirectional-downlink,
+                  maxBitrate {
+                    8000000
+                  },
+                  deliveryOrder delivery-order-requested,
+                  maxSDU-Size 0,
+                  sDU-Parameters {
+                    {
+                      residualBitErrorRatio {
+                        mantissa 5,
+                        exponent 4
+                      },
+                      deliveryOfErroneousSDU no
+                    }
+                  }
+                },
+                userPlaneInformation {
+                  userPlaneMode transparent-mode,
+                  uP-ModeVersions '0000'H
+                },
+                transportLayerInformation {
+                  transportLayerAddress 'C0000201'H,
+                  iuTransportAssociation gTP-TEI : '01020304'H
+                }
+              },
+              secondCriticality ignore,
+              secondValue RAB-SetupOrModifyItemSecond: { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

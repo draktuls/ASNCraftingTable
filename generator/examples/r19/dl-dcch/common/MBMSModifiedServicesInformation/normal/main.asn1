@@ -1,0 +1,4 @@
+-- Synthetic offline normal example; selected schema choices: 
+example MBMSModifiedServicesInformation ::= {
+  mbmsNumberOfNeighbourCells 0
+}

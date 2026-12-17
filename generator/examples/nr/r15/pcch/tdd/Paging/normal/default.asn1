@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.Paging ::= {
+  pagingRecordList {
+    {
+      ue-Identity ng-5G-S-TMSI : '123456789ABC'H
+    }
+  }
+}

@@ -1,0 +1,96 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsGeneralInformation : {
+    mbms-PreferredFrequencyInfo {
+      {
+        mbmsPreferredFrequency 1,
+        layerConvergenceInformation mbms-Qoffset : q40,
+        mbms-PL-ServiceRestrictInfo true
+      },
+      {
+        mbmsPreferredFrequency 4,
+        layerConvergenceInformation mbms-Qoffset : q8,
+        mbms-PL-ServiceRestrictInfo true
+      }
+    },
+    mbms-TimersAndCounters {
+      t-318 ms16000
+    },
+    michConfigurationInfo {
+      michPowerOffset -9,
+      mode fdd : {
+        channelisationCode256 0,
+        ni-CountPerFrame ni36,
+        sttd-Indicator FALSE
+      }
+    },
+    cellGroupIdentity '000'H,
+    mschDefaultConfigurationInfo {
+      mschShedulingInfo schedulingPeriod-32-Offset : 30,
+      rlc-Info {
+        dl-UM-RLC-LI-size size7
+      },
+      tctf-Presence false
+    },
+    v6b0NonCriticalExtensions {
+      mbmsGeneralInformation-v6b0ext {
+        indicateChangeInSelectedServices FALSE
+      },
+      v770NonCriticalExtensions {
+        mbmsGeneralInformation-v770ext {
+          mbmsMICHConfiguration {
+            mode tdd384 : {
+              midambleShiftAndBurstType {
+                burstType type1 : {
+                  midambleConfigurationBurstType1and3 ms8,
+                  midambleAllocationMode ueSpecificMidamble : {
+                    midambleShift 11
+                  }
+                }
+              }
+            }
+          },
+          mbsfnInterFrequencyNeighbourList {
+            {
+              mbsfnFrequency {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 5461,
+                  uarfcn-DL 16382
+                }
+              },
+              mbsfnServicesNotification mbsfnServicesNotNotified : {
+                notificationOfAllMBSFNServicesInTheBand true
+              }
+            }
+          }
+        },
+        v860NonCriticalExtensions {
+          mbmsGeneralInformation-v860ext {
+            mbsfnInterFrequencyNeighbourList {
+              {
+                imb-Indication true
+              },
+              {
+                imb-Indication true
+              }
+            }
+          },
+          v890NoncriticalExtensions {
+            mbmsGeneralInformation-v890ext {
+              mbmsNetworkStandardTimeInformation-LCR {
+                networkStandardTime 'FFFFFFFFFF'H,
+                correlativeSFN 1365
+              },
+              mbmsMICHConfiguration {
+                mode imb384 : {
+                  channelisationCode256 127,
+                  ni-CountPerFrame ni128
+                }
+              }
+            },
+            nonCriticalExtensions { }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+-- Synthetic offline extreme example; selected schema choices: other, explicitPLMN-Id, dcch, fdd, other, explicitPLMN-Id, dcch, fdd
+example MBMSModifiedServicesInformation ::= {
+  modifedServiceList {
+    {
+      mbms-TransmissionIdentity {
+        mbms-ServiceIdentity {
+          serviceIdentity 'FFFFFF'H,
+          plmn-Identity other : explicitPLMN-Id : {
+            mcc {
+              2,
+              6,
+              3
+            },
+            mnc {
+              0,
+              9,
+              4
+            }
+          }
+        },
+        mbms-SessionIdentity 'FF'H
+      },
+      mbms-RequiredUEAction releasePTM-RB,
+      mbms-PreferredFrequency dcch : {
+        modeSpecificInfo fdd : {
+          uarfcn-UL 4095,
+          uarfcn-DL 12287
+        }
+      },
+      continueMCCHReading FALSE
+    },
+    {
+      mbms-TransmissionIdentity {
+        mbms-ServiceIdentity {
+          serviceIdentity 'FFFFFF'H,
+          plmn-Identity other : explicitPLMN-Id : {
+            mcc {
+              2,
+              6,
+              3
+            },
+            mnc {
+              0,
+              9
+            }
+          }
+        },
+        mbms-SessionIdentity 'FF'H
+      },
+      mbms-RequiredUEAction acquireCountingInfoPTM-RBsUnmodified,
+      mbms-PreferredFrequency dcch : {
+        modeSpecificInfo fdd : {
+          uarfcn-UL 12287,
+          uarfcn-DL 5461
+        }
+      },
+      continueMCCHReading FALSE
+    }
+  },
+  mbms-ReacquireMCCH true,
+  mbms-DynamicPersistenceLevel 7,
+  endOfModifiedMCCHInformation 16,
+  mbmsNumberOfNeighbourCells 0,
+  mbms-AllUnmodifiedPTMServices true,
+  mbms-PTMActivationTime 1535,
+  v770NonCriticalExtensions {
+    mbmsModifiedServicesInformation-v770ext {
+      modifiedServiceList {
+        {
+          mbsfnClusterFrequency 2
+        },
+        {
+          mbsfnClusterFrequency 15
+        },
+        {
+          mbsfnClusterFrequency 4
+        }
+      },
+      mib-ValueTag 2
+    },
+    v7c0NonCriticalExtensions {
+      mbmsModifiedServicesInformation-v7c0ext {
+        modifiedServiceList {
+          {
+            rbReleaseCause normalRelease
+          }
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

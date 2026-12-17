@@ -1,0 +1,9 @@
+-- R10 request for an ordinary logged measurement report; ANR request omitted.
+example UEInformationRequest ::= {
+  rrc-TransactionIdentifier 0,
+  criticalExtensions r10 : {
+    ueInformationRequest-r10 {
+      loggedMeasReportRequest true
+    }
+  }
+}

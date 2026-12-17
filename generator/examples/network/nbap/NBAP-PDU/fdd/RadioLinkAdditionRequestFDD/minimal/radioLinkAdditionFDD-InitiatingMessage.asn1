@@ -1,0 +1,41 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 23,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestFDD: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 0
+      },
+      {
+        id 212,
+        criticality notify,
+        value RL-InformationList-RL-AdditionRqstFDD: {
+          {
+            id 205,
+            criticality notify,
+            value RL-InformationItem-RL-AdditionRqstFDD: {
+              rL-ID 0,
+              c-ID 0,
+              frameOffset 0,
+              chipOffset 0,
+              diversityControlField may,
+              dl-CodeInformation {
+                {
+                  dl-ScramblingCode 0,
+                  fdd-DL-ChannelisationCodeNumber 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

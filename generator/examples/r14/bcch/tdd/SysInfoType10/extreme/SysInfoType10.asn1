@@ -1,0 +1,14 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType10; extreme; tdd.
+message InformationElements.SysInfoType10 ::= {
+  dummy {
+    {
+      transmissionProbability 3,
+      maximumBitRate 8
+    },
+    {
+      transmissionProbability 1,
+      maximumBitRate 24
+    }
+  },
+  nonCriticalExtensions { }
+}

@@ -1,0 +1,5 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message counterCheckResponse : {
+    rrc-TransactionIdentifier 0
+  }
+}

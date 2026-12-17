@@ -1,0 +1,11 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 15,
+    ddMode common
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkDeletionResponse: {
+    protocolIEs { }
+  }
+}

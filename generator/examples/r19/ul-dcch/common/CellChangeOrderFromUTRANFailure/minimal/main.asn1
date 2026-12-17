@@ -1,0 +1,9 @@
+-- Synthetic offline minimal example for CellChangeOrderFromUTRANFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: CellChangeOrderFromUTRANFailure -> r3.
+-- Selected CHOICE: CellChangeOrderFromUTRANFailure:r3.cellChangeOrderFromUTRANFailure-r3.interRAT-ChangeFailureCause -> configurationUnacceptable.
+example CellChangeOrderFromUTRANFailure ::= r3 : {
+  cellChangeOrderFromUTRANFailure-r3 {
+    rrc-TransactionIdentifier 0,
+    interRAT-ChangeFailureCause configurationUnacceptable : NULL
+  }
+}

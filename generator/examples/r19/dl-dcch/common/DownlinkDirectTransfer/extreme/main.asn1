@@ -1,0 +1,11 @@
+-- Synthetic offline extreme example; selected schema choices: r3
+example DownlinkDirectTransfer ::= r3 : {
+  downlinkDirectTransfer-r3 {
+    rrc-TransactionIdentifier 2,
+    cn-DomainIdentity cs-domain,
+    nas-Message 'FF'H
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

@@ -1,0 +1,501 @@
+-- Synthetic offline extreme example; selected schema choices: r3, setup, interFrequencyMeasurement, removeSomeInterFreqCells, fdd, accuracy40, fdd, fdd, accuracy40, fdd, interFreqReportingCriteria, fdd, fdd, onWithNoReporting, periodicalReportingCriteria, withinActiveSet, activate, activate, activate, activate, fdd, fdd, ellipsoidPointWithAltitude, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, fdd, intra-frequency
+example MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 2,
+    measurementIdentity 16,
+    measurementCommand setup : interFrequencyMeasurement : {
+      interFreqCellInfoList {
+        removedInterFreqCellList removeSomeInterFreqCells : {
+          0,
+          31,
+          15
+        },
+        newInterFreqCellList {
+          {
+            interFreqCellID 10,
+            frequencyInfo {
+              modeSpecificInfo fdd : {
+                uarfcn-UL 16383,
+                uarfcn-DL 1
+              }
+            },
+            cellInfo {
+              cellIndividualOffset -20,
+              referenceTimeDifferenceToCell accuracy40 : 960,
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 255
+                },
+                primaryCPICH-TX-Power 5,
+                readSFN-Indicator FALSE,
+                tx-DiversityIndicator FALSE
+              }
+            }
+          },
+          {
+            interFreqCellID 0,
+            frequencyInfo {
+              modeSpecificInfo fdd : {
+                uarfcn-UL 8191,
+                uarfcn-DL 16382
+              }
+            },
+            cellInfo {
+              cellIndividualOffset 20,
+              referenceTimeDifferenceToCell accuracy40 : 480,
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 1
+                },
+                primaryCPICH-TX-Power 35,
+                readSFN-Indicator FALSE,
+                tx-DiversityIndicator FALSE
+              }
+            }
+          }
+        },
+        cellsForInterFreqMeasList {
+          1,
+          30,
+          7,
+          23,
+          10,
+          0,
+          31,
+          15
+        }
+      },
+      interFreqMeasQuantity {
+        reportingCriteria interFreqReportingCriteria : {
+          filterCoefficient fc1,
+          modeSpecificInfo fdd : {
+            freqQualityEstimateQuantity-FDD cpich-Ec-N0
+          }
+        }
+      },
+      interFreqReportingQuantity {
+        utra-Carrier-RSSI FALSE,
+        frequencyQualityEstimate FALSE,
+        nonFreqRelatedQuantities {
+          dummy type2,
+          cellIdentity-reportingIndicator FALSE,
+          cellSynchronisationInfoReportingIndicator FALSE,
+          modeSpecificInfo fdd : {
+            cpich-Ec-N0-reportingIndicator FALSE,
+            cpich-RSCP-reportingIndicator FALSE,
+            pathloss-reportingIndicator FALSE
+          }
+        }
+      },
+      measurementValidity {
+        ue-State all-States
+      },
+      interFreqSetUpdate onWithNoReporting : NULL,
+      reportCriteria periodicalReportingCriteria : {
+        periodicalReportingCriteria {
+          reportingAmount ra4,
+          reportingInterval ril0-25
+        },
+        reportingCellStatus withinActiveSet : e5
+      }
+    },
+    measurementReportingMode {
+      measurementReportTransferMode acknowledgedModeRLC,
+      periodicalOrEventTrigger eventTrigger
+    },
+    additionalMeasurementList {
+      15
+    },
+    dpch-CompressedModeStatusInfo {
+      tgps-Reconfiguration-CFN 255,
+      tgp-SequenceShortList {
+        {
+          tgpsi 4,
+          tgps-Status activate : {
+            tgcfn 63
+          }
+        },
+        {
+          tgpsi 2,
+          tgps-Status activate : {
+            tgcfn 191
+          }
+        },
+        {
+          tgpsi 1,
+          tgps-Status activate : {
+            tgcfn 85
+          }
+        },
+        {
+          tgpsi 6,
+          tgps-Status activate : {
+            tgcfn 0
+          }
+        }
+      }
+    }
+  },
+  v390nonCriticalExtensions {
+    measurementControl-v390ext {
+      ue-Positioning-Measurement-v390ext {
+        ue-positioning-ReportingQuantity-v390ext {
+          vertical-Accuracy '1111111'B
+        },
+        measurementValidity {
+          ue-State cell-DCH
+        },
+        ue-positioning-OTDOA-AssistanceData-UEB {
+          ue-positioning-OTDOA-ReferenceCellInfo-UEB {
+            sfn 3071,
+            modeSpecificInfo fdd : {
+              primaryCPICH-Info {
+                primaryScramblingCode 0
+              }
+            },
+            frequencyInfo {
+              modeSpecificInfo fdd : {
+                uarfcn-UL 1,
+                uarfcn-DL 1
+              }
+            },
+            cellPosition ellipsoidPointWithAltitude : {
+              latitudeSign north,
+              latitude 4194303,
+              longitude -8388608,
+              altitudeDirection height,
+              altitude 8191
+            },
+            roundTripTime 16383,
+            ue-positioning-IPDL-Paremeters {
+              ip-Spacing e7,
+              ip-Length ipl5,
+              ip-Offset 4,
+              seed 15,
+              burstModeParameters {
+                burstStart 14,
+                burstLength 17,
+                burstFreq 6
+              }
+            }
+          },
+          ue-positioning-OTDOA-NeighbourCellList-UEB {
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 0
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 4095,
+                  uarfcn-DL 4095
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e40,
+                ip-Length ipl10,
+                ip-Offset 1,
+                seed 62,
+                burstModeParameters {
+                  burstStart 14,
+                  burstLength 13,
+                  burstFreq 4
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 2047,
+                sfn-sfn-Reltimedifference 28799
+              },
+              sfn-SFN-Drift sfnsfndrift1,
+              searchWindowSize c20,
+              relativeNorth -6667,
+              relativeEast 20000,
+              relativeAltitude -2000,
+              fineSFN-SFN 11,
+              roundTripTime 16383
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 511
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 12287,
+                  uarfcn-DL 12287
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e7,
+                ip-Length ipl5,
+                ip-Offset 8,
+                seed 15,
+                burstModeParameters {
+                  burstStart 3,
+                  burstLength 21,
+                  burstFreq 12
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 1,
+                sfn-sfn-Reltimedifference 12799
+              },
+              sfn-SFN-Drift sfnsfndrift-80,
+              searchWindowSize moreThan1280,
+              relativeNorth -20000,
+              relativeEast 0,
+              relativeAltitude 2000,
+              fineSFN-SFN 5,
+              roundTripTime 1
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 255
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 5461,
+                  uarfcn-DL 5461
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e30,
+                ip-Length ipl5,
+                ip-Offset 2,
+                seed 47,
+                burstModeParameters {
+                  burstStart 11,
+                  burstLength 15,
+                  burstFreq 6
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 4094,
+                sfn-sfn-Reltimedifference 0
+              },
+              sfn-SFN-Drift sfnsfndrift10,
+              searchWindowSize c160,
+              relativeNorth 20000,
+              relativeEast -19999,
+              relativeAltitude -1334,
+              fineSFN-SFN 0,
+              roundTripTime 32765
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 1
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 0,
+                  uarfcn-DL 0
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e10,
+                ip-Length ipl5,
+                ip-Offset 6,
+                seed 21,
+                burstModeParameters {
+                  burstStart 5,
+                  burstLength 10,
+                  burstFreq 1
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 1023,
+                sfn-sfn-Reltimedifference 38399
+              },
+              sfn-SFN-Drift sfnsfndrift-10,
+              searchWindowSize c40,
+              relativeNorth 0,
+              relativeEast 19999,
+              relativeAltitude -4000,
+              fineSFN-SFN 15,
+              roundTripTime 8191
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 510
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 16383,
+                  uarfcn-DL 16383
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e5,
+                ip-Length ipl5,
+                ip-Offset 3,
+                seed 0,
+                burstModeParameters {
+                  burstStart 0,
+                  burstLength 25,
+                  burstFreq 16
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 3071,
+                sfn-sfn-Reltimedifference 19199
+              },
+              sfn-SFN-Drift sfnsfndrift25,
+              searchWindowSize c1280,
+              relativeNorth -19999,
+              relativeEast -10000,
+              relativeAltitude 4000,
+              fineSFN-SFN 7,
+              roundTripTime 24574
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 127
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 8191,
+                  uarfcn-DL 8191
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e50,
+                ip-Length ipl5,
+                ip-Offset 0,
+                seed 63,
+                burstModeParameters {
+                  burstStart 15,
+                  burstLength 17,
+                  burstFreq 8
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 1365,
+                sfn-sfn-Reltimedifference 1
+              },
+              sfn-SFN-Drift sfnsfndrift0,
+              searchWindowSize c40,
+              relativeNorth 19999,
+              relativeEast 10000,
+              relativeAltitude 0,
+              fineSFN-SFN 1,
+              roundTripTime 10922
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 383
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 1,
+                  uarfcn-DL 1
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e15,
+                ip-Length ipl10,
+                ip-Offset 9,
+                seed 31,
+                burstModeParameters {
+                  burstStart 7,
+                  burstLength 11,
+                  burstFreq 2
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 0,
+                sfn-sfn-Reltimedifference 38398
+              },
+              sfn-SFN-Drift sfnsfndrift-100,
+              searchWindowSize c640,
+              relativeNorth -10000,
+              relativeEast -6667,
+              relativeAltitude -3999,
+              fineSFN-SFN 14,
+              roundTripTime 0
+            },
+            {
+              modeSpecificInfo fdd : {
+                primaryCPICH-Info {
+                  primaryScramblingCode 170
+                }
+              },
+              frequencyInfo {
+                modeSpecificInfo fdd : {
+                  uarfcn-UL 16382,
+                  uarfcn-DL 16382
+                }
+              },
+              ue-positioning-IPDL-Paremeters {
+                ip-Spacing e7,
+                ip-Length ipl5,
+                ip-Offset 4,
+                seed 1,
+                burstModeParameters {
+                  burstStart 1,
+                  burstLength 24,
+                  burstFreq 15
+                }
+              },
+              sfn-SFN-RelTimeDifference {
+                sfn-Offset 4095,
+                sfn-sfn-Reltimedifference 9599
+              },
+              sfn-SFN-Drift sfnsfndrift100,
+              searchWindowSize c80,
+              relativeNorth 10000,
+              relativeEast -20000,
+              relativeAltitude 3999,
+              fineSFN-SFN 3,
+              roundTripTime 32766
+            }
+          }
+        }
+      }
+    },
+    v3a0NonCriticalExtensions {
+      measurementControl-v3a0ext {
+        sfn-Offset-Validity false
+      },
+      laterNonCriticalExtensions {
+        v4b0NonCriticalExtensions {
+          v590NonCriticalExtensions {
+            measurementControl-v590ext {
+              measurementCommand-v590ext intra-frequency : {
+                -5
+              },
+              intraFreqReportingCriteria-1b-r5 {
+                periodicReportingInfo-1b {
+                  reportingAmount ra32,
+                  reportingInterval ri4
+                }
+              },
+              intraFreqEvent-1d-r5 {
+                triggeringCondition monitoredSetCellsOnly,
+                useCIO TRUE
+              },
+              rrc-TransactionIdentifier-MSP-v590ext 2
+            },
+            v5b0NonCriticalExtensions {
+              measurementControl-v5b0ext {
+                interRATCellInfoIndication 2
+              },
+              nonCriticalExtensions { }
+            }
+          }
+        }
+      }
+    }
+  }
+}

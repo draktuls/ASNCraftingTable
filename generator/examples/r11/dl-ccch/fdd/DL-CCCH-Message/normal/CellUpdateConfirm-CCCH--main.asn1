@@ -1,0 +1,16 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message cellUpdateConfirm : r3 : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    cellUpdateConfirm-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-FACH,
+      rlc-Re-establishIndicatorRb2-3or4 FALSE,
+      rlc-Re-establishIndicatorRb5orAbove FALSE,
+      modeSpecificTransChInfo fdd : { },
+      modeSpecificPhysChInfo fdd : { }
+    }
+  }
+}

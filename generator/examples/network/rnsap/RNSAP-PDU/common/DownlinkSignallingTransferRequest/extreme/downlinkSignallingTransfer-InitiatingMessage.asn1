@@ -1,0 +1,32 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 5,
+    ddMode common
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value DownlinkSignallingTransferRequest: {
+    protocolIEs {
+      {
+        id 6,
+        criticality ignore,
+        value C-ID: 1
+      },
+      {
+        id 21,
+        criticality ignore,
+        value D-RNTI: 524287
+      },
+      {
+        id 85,
+        criticality ignore,
+        value L3-Information: 'FFFF'H
+      },
+      {
+        id 22,
+        criticality ignore,
+        value D-RNTI-ReleaseIndication: not-release-D-RNTI
+      }
+    }
+  }
+}

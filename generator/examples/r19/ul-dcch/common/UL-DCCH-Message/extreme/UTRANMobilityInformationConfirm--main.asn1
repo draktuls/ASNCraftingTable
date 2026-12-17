@@ -1,0 +1,46 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message utranMobilityInformationConfirm : {
+    rrc-TransactionIdentifier 3,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        11,
+        5,
+        0,
+        15,
+        7
+      }
+    },
+    count-C-ActivationTime 63,
+    ul-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 1,
+          pdcp-SN-Info 65535
+        },
+        {
+          rb-Identity 32,
+          pdcp-SN-Info 32767
+        }
+      },
+      startList {
+        {
+          cn-DomainIdentity cs-domain,
+          start-Value 'FFFFF'H
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v770NonCriticalExtension {
+        utranMobilityInformationConfirm-v770ext {
+          deferredMeasurementControlReading true
+        },
+        va40NonCriticalExtensions {
+          utranMobilityInformationConfirm-va40ext {
+            loggedMeasAvailable true
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

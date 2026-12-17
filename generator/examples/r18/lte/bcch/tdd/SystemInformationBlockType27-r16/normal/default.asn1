@@ -1,0 +1,8 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType27-r16 ::= {
+  carrierFreqListNBIOT-r16 {
+    {
+      carrierFreq-r16 1234,
+      carrierFreqOffset-r16 v-0dot5
+    }
+  }
+}

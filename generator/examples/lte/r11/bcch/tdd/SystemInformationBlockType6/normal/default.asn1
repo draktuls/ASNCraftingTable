@@ -1,0 +1,13 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType6 ::= {
+  carrierFreqListUTRA-FDD {
+    {
+      carrierFreq 10564,
+      threshX-High 0,
+      threshX-Low 0,
+      q-RxLevMin -37,
+      p-MaxUTRA 0,
+      q-QualMin 0
+    }
+  },
+  t-ReselectionUTRA 0
+}

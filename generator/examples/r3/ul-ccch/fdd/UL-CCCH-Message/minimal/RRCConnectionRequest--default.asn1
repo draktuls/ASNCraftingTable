@@ -1,0 +1,14 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message rrcConnectionRequest : {
+    initialUE-Identity imsi : {
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    },
+    establishmentCause originatingConversationalCall,
+    protocolErrorIndicator noError
+  }
+}

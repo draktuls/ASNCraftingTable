@@ -1,0 +1,20 @@
+value NR-RRC-Definitions.SIB18-r17 ::= {
+  gin-ElementList-r17 {
+    {
+      plmn-Identity-r17 {
+        mcc {
+          0,
+          0,
+          1
+        },
+        mnc {
+          0,
+          1
+        }
+      },
+      nid-List-r17 {
+        '00000000000'H
+      }
+    }
+  }
+}

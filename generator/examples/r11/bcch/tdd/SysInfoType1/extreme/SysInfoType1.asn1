@@ -1,0 +1,65 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType1; extreme; tdd.
+message InformationElements.SysInfoType1 ::= {
+  cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFFFFFFFF'H,
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFFFFFF'H,
+      cn-DRX-CycleLengthCoeff 6
+    },
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFF'H,
+      cn-DRX-CycleLengthCoeff 8
+    }
+  },
+  ue-ConnTimersAndConstants {
+    t-301 ms600,
+    n-301 1,
+    t-302 ms100,
+    n-302 3,
+    t-304 ms1000,
+    n-304 5,
+    t-305 m120,
+    t-307 s10,
+    t-308 ms160,
+    t-309 8,
+    t-310 ms280,
+    n-310 6,
+    t-311 ms2000,
+    t-312 11,
+    n-312 s800,
+    t-313 1,
+    n-313 s100,
+    t-314 s4,
+    t-315 s1800,
+    n-315 s600,
+    t-316 s0,
+    t-317 infinity0
+  },
+  ue-IdleTimersAndConstants {
+    t-300 ms600,
+    n-300 0,
+    t-312 15,
+    n-312 s800
+  },
+  v3a0NonCriticalExtensions {
+    sysInfoType1-v3a0ext {
+      ue-ConnTimersAndConstants-v3a0ext {
+        n-312 s4,
+        n-315 s20
+      },
+      ue-IdleTimersAndConstants-v3a0ext {
+        n-312 s4
+      }
+    },
+    v860NonCriticalExtentions {
+      sysInfoType1-v860ext {
+        ue-ConnTimersAndConstants {
+          t-323 s5
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

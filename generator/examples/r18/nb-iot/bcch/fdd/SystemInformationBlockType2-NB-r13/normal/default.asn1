@@ -1,0 +1,71 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType2-NB-r13 ::= {
+  radioResourceConfigCommon-r13 {
+    rach-ConfigCommon-r13 {
+      preambleTransMax-CE-r13 n8,
+      powerRampingParameters-r13 {
+        powerRampingStep dB2,
+        preambleInitialReceivedTargetPower dBm-106
+      },
+      rach-InfoList-r13 {
+        {
+          ra-ResponseWindowSize-r13 pp5,
+          mac-ContentionResolutionTimer-r13 pp4
+        }
+      }
+    },
+    bcch-Config-r13 {
+      modificationPeriodCoeff-r13 n32
+    },
+    pcch-Config-r13 {
+      defaultPagingCycle-r13 rf256,
+      nB-r13 one16thT,
+      npdcch-NumRepetitionPaging-r13 r32
+    },
+    nprach-Config-r13 {
+      nprach-CP-Length-r13 us66dot7,
+      nprach-ParametersList-r13 {
+        {
+          nprach-Periodicity-r13 ms240,
+          nprach-StartTime-r13 ms64,
+          nprach-SubcarrierOffset-r13 n0,
+          nprach-NumSubcarriers-r13 n12,
+          nprach-SubcarrierMSG3-RangeStart-r13 oneThird,
+          maxNumPreambleAttemptCE-r13 n6,
+          numRepetitionsPerPreambleAttempt-r13 n8,
+          npdcch-NumRepetitions-RA-r13 r32,
+          npdcch-StartSF-CSS-RA-r13 v8,
+          npdcch-Offset-RA-r13 oneEighth
+        }
+      }
+    },
+    npdsch-ConfigCommon-r13 {
+      nrs-Power-r13 0
+    },
+    npusch-ConfigCommon-r13 {
+      ack-NACK-NumRepetitions-Msg4-r13 {
+        r8
+      },
+      ul-ReferenceSignalsNPUSCH-r13 {
+        groupHoppingEnabled-r13 FALSE,
+        groupAssignmentNPUSCH-r13 0
+      }
+    },
+    uplinkPowerControlCommon-r13 {
+      p0-NominalNPUSCH-r13 -100,
+      alpha-r13 al06,
+      deltaPreambleMsg3-r13 0
+    }
+  },
+  ue-TimersAndConstants-r13 {
+    t300-r13 ms10000,
+    t301-r13 ms10000,
+    t310-r13 ms1000,
+    n310-r13 n4,
+    t311-r13 ms10000,
+    n311-r13 n4
+  },
+  freqInfo-r13 {
+    additionalSpectrumEmission-r13 1
+  },
+  timeAlignmentTimerCommon-r13 sf1920
+}

@@ -1,0 +1,125 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message uL-CCCH-MessageType-r11 : cellUpdate : {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      },
+      {
+        cn-DomainIdentity ps-domain,
+        start-Value 'FFFFF'H
+      }
+    },
+    am-RLC-ErrorIndicationRb2-3or4 FALSE,
+    am-RLC-ErrorIndicationRb5orAbove TRUE,
+    cellUpdateCause utran-pagingResponse,
+    failureCause {
+      rrc-TransactionIdentifier 1,
+      failureCause protocolError : {
+        diagnosticsType type1 : {
+          protocolErrorCause ie-ValueNotComprehended
+        }
+      }
+    },
+    rb-timer-indicator {
+      t314-expired TRUE,
+      t315-expired FALSE
+    },
+    establishmentCause delayTolerantAccess,
+    trafficVolumeIndicator true,
+    reconfigurationStatusIndicator true,
+    csCallType video,
+    hspdschReception-CellFach true,
+    ueMobilityStateIndicator high-MobilityDetected,
+    capabilityChangeIndicator true,
+    supportOfCommonEDCH true,
+    supportOfHS-DSCHDRXOperation true,
+    supportOfMACiis true,
+    securityRevertStatusIndicator revertedBack,
+    measuredResultsOnRACH {
+      currentCell {
+        measurementQuantity cpich-Ec-N0 : 47
+      },
+      measuredResultsUsedFreq {
+        {
+          sfn-SFN-ObsTimeDifference type1 : 12582911,
+          primaryCPICH-Info {
+            primaryScramblingCode 0
+          },
+          measurementQuantity cpich-Ec-N0 : 21
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 5592405,
+          primaryCPICH-Info {
+            primaryScramblingCode 511
+          },
+          measurementQuantity cpich-Ec-N0 : 0
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 0,
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          },
+          measurementQuantity cpich-Ec-N0 : 63
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 16777215,
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          },
+          measurementQuantity cpich-Ec-N0 : 31
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 8388607,
+          primaryCPICH-Info {
+            primaryScramblingCode 510
+          },
+          measurementQuantity cpich-Ec-N0 : 1
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 1,
+          primaryCPICH-Info {
+            primaryScramblingCode 127
+          },
+          measurementQuantity cpich-Ec-N0 : 62
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 16777214,
+          primaryCPICH-Info {
+            primaryScramblingCode 383
+          },
+          measurementQuantity cpich-Ec-N0 : 15
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 4194303,
+          primaryCPICH-Info {
+            primaryScramblingCode 170
+          },
+          measurementQuantity cpich-Ec-N0 : 47
+        }
+      },
+      measuredResultsNonUsedFreq {
+        interFreqCellIndication-SIB11 1,
+        interFreqCellIndication-SIB12 0,
+        interFreqRACHRepCellsList {
+          10,
+          0,
+          31,
+          15,
+          1,
+          30
+        }
+      },
+      measuredResultsEUTRAFreq {
+        eutraFrequencyIndication-SIB19 0,
+        eutraFrequencyIndicator '0'H
+      }
+    },
+    loggedMeasAvailable true,
+    loggedANRResultsAvailable true
+  }
+}

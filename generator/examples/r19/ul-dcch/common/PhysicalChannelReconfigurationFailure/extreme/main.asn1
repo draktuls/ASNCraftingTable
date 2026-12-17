@@ -1,0 +1,14 @@
+-- Synthetic offline extreme example for PhysicalChannelReconfigurationFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: PhysicalChannelReconfigurationFailure.failureCause -> protocolError.
+-- Selected CHOICE: PhysicalChannelReconfigurationFailure.failureCause:protocolError.diagnosticsType -> type1.
+example PhysicalChannelReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 2,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageTypeNonexistent
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

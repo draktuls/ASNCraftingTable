@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.BCCH-BCH-Message ::= {
+  message mib : {
+    systemFrameNumber '000101'B,
+    subCarrierSpacingCommon scs15or60,
+    ssb-SubcarrierOffset 0,
+    dmrs-TypeA-Position pos2,
+    pdcch-ConfigSIB1 {
+      controlResourceSetZero 0,
+      searchSpaceZero 0
+    },
+    cellBarred notBarred,
+    intraFreqReselection allowed,
+    spare '0'B
+  }
+}

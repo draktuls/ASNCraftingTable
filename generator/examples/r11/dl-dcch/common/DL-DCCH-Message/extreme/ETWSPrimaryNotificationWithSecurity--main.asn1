@@ -1,0 +1,10 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message etwsPrimaryNotificationWithSecurity : {
+    etws-Information {
+      warningType 'FFFF'H,
+      messageIdentifier 'FFFF'H,
+      serialNumber 'FFFF'H
+    },
+    nonCriticalExtensions { }
+  }
+}

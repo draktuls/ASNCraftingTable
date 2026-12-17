@@ -1,0 +1,7 @@
+value Class-definitions.BCCH-FACH-Message ::= {
+  message systemInformationChangeIndication : {
+    bcch-ModificationInfo {
+      mib-ValueTag 1
+    }
+  }
+}

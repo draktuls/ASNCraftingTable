@@ -1,0 +1,18 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= unsuccessfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value UERegisterReject: {
+    protocolIEs {
+      {
+        id 5,
+        criticality reject,
+        value UE-Identity: iMSI : '00010100000000F1'H
+      },
+      {
+        id 1,
+        criticality ignore,
+        value Cause: radioNetwork : overload
+      }
+    }
+  }
+}

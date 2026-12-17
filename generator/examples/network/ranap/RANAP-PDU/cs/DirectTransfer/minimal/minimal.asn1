@@ -1,0 +1,13 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 20,
+  criticality ignore,
+  value DirectTransfer: {
+    protocolIEs {
+      {
+        id 16,
+        criticality ignore,
+        value NAS-PDU: '11'H
+      }
+    }
+  }
+}

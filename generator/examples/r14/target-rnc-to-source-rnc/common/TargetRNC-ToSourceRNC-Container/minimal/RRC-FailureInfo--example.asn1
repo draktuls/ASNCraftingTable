@@ -1,0 +1,5 @@
+value Internode-definitions.TargetRNC-ToSourceRNC-Container ::= rrc-FailureInfo : r3 : {
+  rRC-FailureInfo-r3 {
+    failureCauseWithProtErr configurationUnsupported : NULL
+  }
+}

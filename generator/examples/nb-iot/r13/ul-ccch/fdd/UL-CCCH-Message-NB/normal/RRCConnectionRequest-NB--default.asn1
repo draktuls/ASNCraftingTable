@@ -1,0 +1,12 @@
+value NBIOT-RRC-Definitions.UL-CCCH-Message-NB ::= {
+  message c1 : rrcConnectionRequest-r13 : {
+    criticalExtensions rrcConnectionRequest-r13 : {
+      ue-Identity-r13 s-TMSI : {
+        mmec '00'H,
+        m-TMSI '00000000'H
+      },
+      establishmentCause-r13 mo-Data,
+      spare '0000000000000000000000'B
+    }
+  }
+}

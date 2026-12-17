@@ -1,0 +1,11 @@
+example MBMSNeighbouringCellPTMRBInformation ::= {
+  neighbouringCellIdentity 0,
+  neighbouringCellSCCPCHList {
+    {
+      secondaryCCPCH-Info 16,
+      mbms-L23Configuration sameAsCurrent : {
+        currentCell-SCCPCH 8
+      }
+    }
+  }
+}

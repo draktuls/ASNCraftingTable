@@ -1,0 +1,6 @@
+example InterRATHandoverInfo ::= {
+  predefinedConfigStatusList absent : NULL,
+  uE-SecurityInformation absent : NULL,
+  ue-CapabilityContainer absent : NULL,
+  v390NonCriticalExtensions absent : NULL
+}

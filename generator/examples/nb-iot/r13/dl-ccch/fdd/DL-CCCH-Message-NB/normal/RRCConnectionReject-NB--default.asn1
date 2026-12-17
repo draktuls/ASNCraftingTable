@@ -1,0 +1,7 @@
+value NBIOT-RRC-Definitions.DL-CCCH-Message-NB ::= {
+  message c1 : rrcConnectionReject-r13 : {
+    criticalExtensions c1 : rrcConnectionReject-r13 : {
+      extendedWaitTime-r13 60
+    }
+  }
+}

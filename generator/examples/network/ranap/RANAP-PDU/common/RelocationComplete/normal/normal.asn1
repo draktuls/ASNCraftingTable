@@ -1,0 +1,7 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 13,
+  criticality ignore,
+  value RelocationComplete: {
+    protocolIEs { }
+  }
+}

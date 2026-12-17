@@ -1,0 +1,27 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; MasterInformationBlock; minimal; fdd.
+message InformationElements.MasterInformationBlock ::= {
+  mib-ValueTag 1,
+  plmn-Type gsm-MAP : {
+    plmn-Identity {
+      mcc {
+        0,
+        0,
+        0
+      },
+      mnc {
+        0,
+        0
+      }
+    }
+  },
+  sibSb-ReferenceList {
+    {
+      sibSb-Type sysInfoType1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep4 : 0
+        }
+      }
+    }
+  }
+}

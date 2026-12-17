@@ -1,0 +1,11 @@
+example RRCConnectionReleaseComplete ::= {
+  rrc-TransactionIdentifier 2,
+  errorIndication protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause asn1-ViolationOrEncodingError
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

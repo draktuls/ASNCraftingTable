@@ -1,0 +1,59 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 25,
+    ddMode fdd
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value UplinkSignallingTransferIndicationFDD: {
+    protocolIEs {
+      {
+        id 166,
+        criticality ignore,
+        value UC-ID: {
+          rNC-ID 0,
+          c-ID 0
+        }
+      },
+      {
+        id 156,
+        criticality ignore,
+        value SAI: {
+          pLMN-Identity '00F110'H,
+          lAC '0000'H,
+          sAC '0000'H
+        }
+      },
+      {
+        id 7,
+        criticality ignore,
+        value C-RNTI: 0
+      },
+      {
+        id 155,
+        criticality ignore,
+        value S-RNTI: 0
+      },
+      {
+        id 25,
+        criticality ignore,
+        value PropagationDelay: 0
+      },
+      {
+        id 279,
+        criticality ignore,
+        value STTD-SupportIndicator: sTTD-Supported
+      },
+      {
+        id 276,
+        criticality ignore,
+        value ClosedLoopMode1-SupportIndicator: closedLoop-Mode1-Supported
+      },
+      {
+        id 85,
+        criticality ignore,
+        value L3-Information: ''H
+      }
+    }
+  }
+}

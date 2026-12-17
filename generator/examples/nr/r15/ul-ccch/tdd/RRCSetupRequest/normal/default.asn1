@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.RRCSetupRequest ::= {
+  rrcSetupRequest {
+    ue-Identity randomValue : '001001000110100010101100111100010011010'B,
+    establishmentCause mo-Data,
+    spare '0'B
+  }
+}

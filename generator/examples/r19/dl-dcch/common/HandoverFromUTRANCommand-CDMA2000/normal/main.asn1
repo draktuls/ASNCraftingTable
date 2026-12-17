@@ -1,0 +1,12 @@
+-- Synthetic offline normal example; selected schema choices: r3
+example HandoverFromUTRANCommand-CDMA2000 ::= r3 : {
+  handoverFromUTRANCommand-CDMA2000-r3 {
+    rrc-TransactionIdentifier 0,
+    cdma2000-MessageList {
+      {
+        msg-Type '00'H,
+        payload '0'B
+      }
+    }
+  }
+}

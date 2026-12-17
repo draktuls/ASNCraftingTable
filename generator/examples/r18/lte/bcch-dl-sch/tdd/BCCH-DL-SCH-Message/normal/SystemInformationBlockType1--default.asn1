@@ -1,0 +1,45 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformationBlockType1 : {
+    cellAccessRelatedInfo {
+      plmn-IdentityList {
+        {
+          plmn-Identity {
+            mcc {
+              0,
+              0,
+              1
+            },
+            mnc {
+              0,
+              1
+            }
+          },
+          cellReservedForOperatorUse notReserved
+        }
+      },
+      trackingAreaCode '0001'H,
+      cellIdentity '0000001'H,
+      cellBarred notBarred,
+      intraFreqReselection allowed,
+      csg-Indication FALSE
+    },
+    cellSelectionInfo {
+      q-RxLevMin -65
+    },
+    freqBandIndicator 40,
+    schedulingInfoList {
+      {
+        si-Periodicity rf8,
+        sib-MappingInfo {
+          sibType3
+        }
+      }
+    },
+    tdd-Config {
+      subframeAssignment sa1,
+      specialSubframePatterns ssp7
+    },
+    si-WindowLength ms20,
+    systemInfoValueTag 0
+  }
+}

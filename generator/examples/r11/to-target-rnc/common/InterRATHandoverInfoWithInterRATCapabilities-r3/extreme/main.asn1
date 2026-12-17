@@ -1,0 +1,43 @@
+example InterRATHandoverInfoWithInterRATCapabilities-r3 ::= r3 : {
+  interRATHandoverInfo-r3 {
+    ue-RATSpecificCapability {
+      gsm : {
+        gsm-Classmark2 'FFFFFFFFFF'H,
+        gsm-Classmark3 'FF'H
+      }
+    },
+    interRATHandoverInfo 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+  },
+  v390NonCriticalExtensions {
+    interRATHandoverInfoWithInterRATCapabilities-v390ext {
+      failureCauseWithProtErr protocolError : {
+        diagnosticsType type1 : {
+          protocolErrorCause asn1-ViolationOrEncodingError
+        }
+      }
+    },
+    v690NonCriticalExtensions {
+      interRATHandoverInfoWithInterRATCapabilities-v690ext {
+        ue-RATSpecificCapability-v690ext {
+          supportOfInter-RAT-PS-Handover doesSupporInter-RAT-PS-Handover,
+          gsm-MS-RadioAccessCapability 'FFFFFFFFFFFFFFFF'H
+        }
+      },
+      v860NonCriticalExtensions {
+        interRATHandoverInfoWithInterRATCapabilities-v860ext {
+          ue-RATSpecificCapability {
+            eutra-RadioAccessCapability {
+              ue-EUTRA-Capability ''H --  --
+            }
+          }
+        },
+        v920NonCriticalExtensions {
+          interRATHandoverInfoWithInterRATCapabilities-v920ext {
+            ue-Inactivity-Period 2
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

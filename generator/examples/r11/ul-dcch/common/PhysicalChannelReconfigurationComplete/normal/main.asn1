@@ -1,0 +1,3 @@
+example PhysicalChannelReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 0
+}

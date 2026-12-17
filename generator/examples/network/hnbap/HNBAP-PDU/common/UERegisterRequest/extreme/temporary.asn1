@@ -1,0 +1,32 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= initiatingMessage : {
+  procedureCode 3,
+  criticality reject,
+  value UERegisterRequest: {
+    protocolIEs {
+      {
+        id 5,
+        criticality reject,
+        value UE-Identity: tMSILAI : {
+          tMSI 'FFFFFFFF'H,
+          lAI {
+            pLMNID '00F110'H,
+            lAC 'FFFF'H
+          }
+        }
+      },
+      {
+        id 12,
+        criticality ignore,
+        value Registration-Cause: emergency-call
+      },
+      {
+        id 13,
+        criticality reject,
+        value UE-Capabilities: {
+          access-stratum-release-indicator rel-4,
+          csg-capability csg-capable
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value RelocationRequestAcknowledge: {
+    protocolIEs { }
+  }
+}

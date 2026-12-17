@@ -1,0 +1,28 @@
+value RUA-PDU-Descriptions.RUA-PDU ::= initiatingMessage : {
+  procedureCode 1,
+  criticality ignore,
+  value Connect: {
+    protocolIEs {
+      {
+        id 7,
+        criticality reject,
+        value CN-DomainIndicator: cs-domain
+      },
+      {
+        id 3,
+        criticality reject,
+        value Context-ID: '000000'H
+      },
+      {
+        id 6,
+        criticality reject,
+        value Establishment-Cause: emergency-call
+      },
+      {
+        id 4,
+        criticality reject,
+        value RANAP-Message: '001340340000060003400100000F40060000F1101001003A40080000F11010010007001040020111004F40031111110056400500F1100000'H
+      }
+    }
+  }
+}

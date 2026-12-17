@@ -1,0 +1,6 @@
+example SystemInformation2-BCH ::= {
+  segmentCombination combination10 : {
+    sib-Type schedulingBlock3,
+    sib-Data-fixed '00500041003860802444100500000000000000000000000000000000000'H
+  }
+}

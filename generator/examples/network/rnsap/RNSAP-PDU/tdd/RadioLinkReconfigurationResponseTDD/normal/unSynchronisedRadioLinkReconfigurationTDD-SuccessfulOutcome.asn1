@@ -1,0 +1,19 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 24,
+    ddMode tdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationResponseTDD: {
+    protocolIEs {
+      {
+        id 28,
+        criticality ignore,
+        value RL-InformationResponse-RL-ReconfRspTDD: {
+          rL-ID 0
+        }
+      }
+    }
+  }
+}

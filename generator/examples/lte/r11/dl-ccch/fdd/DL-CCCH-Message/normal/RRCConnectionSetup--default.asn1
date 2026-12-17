@@ -1,0 +1,16 @@
+value EUTRA-RRC-Definitions.DL-CCCH-Message ::= {
+  message c1 : rrcConnectionSetup : {
+    rrc-TransactionIdentifier 3,
+    criticalExtensions c1 : rrcConnectionSetup-r8 : {
+      radioResourceConfigDedicated {
+        srb-ToAddModList {
+          {
+            srb-Identity 1,
+            rlc-Config defaultValue : NULL,
+            logicalChannelConfig defaultValue : NULL
+          }
+        }
+      }
+    }
+  }
+}

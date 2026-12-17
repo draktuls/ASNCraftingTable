@@ -1,0 +1,5 @@
+value Class-definitions.BCCH-FACH-Message ::= {
+  message systemInformation : {
+    payload noSegment : NULL
+  }
+}

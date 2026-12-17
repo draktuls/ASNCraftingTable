@@ -1,0 +1,70 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionFailureTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 786431
+      },
+      {
+        id 326,
+        criticality ignore,
+        value CauseLevel-RL-AdditionFailureTDD: generalCause : {
+          cause radioNetwork : ul-sf-not-supported
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 191,
+            ddMode fdd
+          },
+          triggeringMessage unsuccessfull-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 126,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 254
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 63
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 191
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 85
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65534,
+              repetitionNumber 0
+            },
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 255
+            }
+          }
+        }
+      }
+    }
+  }
+}

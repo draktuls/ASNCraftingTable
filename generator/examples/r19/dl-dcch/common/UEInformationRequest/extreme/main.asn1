@@ -1,0 +1,11 @@
+-- Synthetic offline extreme example; selected schema choices: r10
+example UEInformationRequest ::= {
+  rrc-TransactionIdentifier 2,
+  criticalExtensions r10 : {
+    ueInformationRequest-r10 {
+      loggedMeasReportRequest true,
+      loggedANRReportRequest true
+    },
+    nonCriticalExtensions { }
+  }
+}

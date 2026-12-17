@@ -1,0 +1,12 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= end : {
+  dtid '214365'H -- !Ce --,
+  components {
+    basicROS : returnResult : {
+      invokeId present : 1,
+      result {
+        opcode local : 44,
+        result MT-ForwardSM-Res: { }
+      }
+    }
+  }
+}

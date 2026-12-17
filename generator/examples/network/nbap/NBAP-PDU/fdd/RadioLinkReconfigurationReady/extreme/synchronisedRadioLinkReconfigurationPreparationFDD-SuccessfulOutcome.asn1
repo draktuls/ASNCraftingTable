@@ -1,0 +1,170 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 31,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationReady: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1
+      },
+      {
+        id 222,
+        criticality ignore,
+        value RL-InformationResponseList-RL-ReconfReady: {
+          {
+            id 218,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-ReconfReady: {
+              rL-ID 0,
+              dCH-InformationResponseList-RL-ReconfReady {
+                id 59,
+                criticality ignore,
+                value DCH-InformationResponse: {
+                  {
+                    dCH-ID 85,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress '1111111111111111111111111111111'B
+                  },
+                  {
+                    dCH-ID 0,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '00'H
+                  },
+                  {
+                    dCH-ID 255,
+                    bindingID 'FF'H,
+                    transportLayerAddress 'FFFFFF'H
+                  },
+                  {
+                    dCH-ID 127,
+                    bindingID 'FFFFFFFF'H,
+                    transportLayerAddress '00000000000'B
+                  }
+                }
+              },
+              dSCH-InformationResponseList-RL-ReconfReady {
+                id 105,
+                criticality ignore,
+                value DSCH-InformationResponse: {
+                  {
+                    dSCH-ID 85,
+                    bindingID 'FFFFFFFF'H,
+                    transportLayerAddress '00000000000'B
+                  },
+                  {
+                    dSCH-ID 0,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '0'B
+                  },
+                  {
+                    dSCH-ID 255,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress 'AAAAAAAA'H
+                  },
+                  {
+                    dSCH-ID 127,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress 'FFFF'H
+                  },
+                  {
+                    dSCH-ID 1,
+                    bindingID 'FF'H,
+                    transportLayerAddress '11'B
+                  },
+                  {
+                    dSCH-ID 254,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress '1111111111111111111111111111111'B
+                  },
+                  {
+                    dSCH-ID 63,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '00'H
+                  },
+                  {
+                    dSCH-ID 191,
+                    bindingID 'FF'H,
+                    transportLayerAddress 'FFFFFF'H
+                  }
+                }
+              },
+              uSCH-InformationResponseList-RL-ReconfReady {
+                id 309,
+                criticality ignore,
+                value USCH-InformationResponse: {
+                  {
+                    uSCH-ID 127,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress '1111111111111111111111111111111'B
+                  },
+                  {
+                    uSCH-ID 1,
+                    bindingID 'FF'H,
+                    transportLayerAddress '00'H
+                  },
+                  {
+                    uSCH-ID 254,
+                    bindingID 'FFFFFF'H,
+                    transportLayerAddress 'FFFFFF'H
+                  },
+                  {
+                    uSCH-ID 63,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress '00000000000'B
+                  },
+                  {
+                    uSCH-ID 191,
+                    bindingID 'FF'H,
+                    transportLayerAddress '0'B
+                  },
+                  {
+                    uSCH-ID 85,
+                    bindingID 'FFFFFFFF'H,
+                    transportLayerAddress 'AAAAAAAA'H
+                  },
+                  {
+                    uSCH-ID 0,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress 'FFFF'H
+                  }
+                }
+              },
+              not-Used-tFCI2-BearerInformationResponse NULL
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 1,
+            ddMode tdd
+          },
+          triggeringMessage successful-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 0,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality notify,
+              iE-ID 32767,
+              repetitionNumber 63
+            },
+            {
+              iECriticality ignore,
+              iE-ID 1,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

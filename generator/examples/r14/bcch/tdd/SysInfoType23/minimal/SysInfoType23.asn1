@@ -1,0 +1,6 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType23; minimal; tdd.
+message InformationElements.SysInfoType23 ::= {
+  wlanRepresentation wlanOffloadInformationPerPLMN-List : {
+    { }
+  }
+}

@@ -1,0 +1,51 @@
+-- Synthetic offline extreme example; selected schema choices: r3
+example CounterCheck ::= r3 : {
+  counterCheck-r3 {
+    rrc-TransactionIdentifier 0,
+    rb-COUNT-C-MSB-InformationList {
+      {
+        rb-Identity 32,
+        count-C-MSB-UL 33554431,
+        count-C-MSB-DL 1
+      },
+      {
+        rb-Identity 16,
+        count-C-MSB-UL 16777215,
+        count-C-MSB-DL 33554430
+      },
+      {
+        rb-Identity 2,
+        count-C-MSB-UL 1,
+        count-C-MSB-DL 8388607
+      },
+      {
+        rb-Identity 31,
+        count-C-MSB-UL 33554430,
+        count-C-MSB-DL 25165823
+      },
+      {
+        rb-Identity 8,
+        count-C-MSB-UL 8388607,
+        count-C-MSB-DL 11184810
+      },
+      {
+        rb-Identity 24,
+        count-C-MSB-UL 25165823,
+        count-C-MSB-DL 0
+      },
+      {
+        rb-Identity 11,
+        count-C-MSB-UL 11184810,
+        count-C-MSB-DL 33554431
+      },
+      {
+        rb-Identity 1,
+        count-C-MSB-UL 0,
+        count-C-MSB-DL 16777215
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

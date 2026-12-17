@@ -1,0 +1,45 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= unsuccessfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value UERegisterReject: {
+    protocolIEs {
+      {
+        id 5,
+        criticality reject,
+        value UE-Identity: tMSILAI : {
+          tMSI 'FFFFFFFF'H,
+          lAI {
+            pLMNID '00F110'H,
+            lAC 'FFFF'H
+          }
+        }
+      },
+      {
+        id 1,
+        criticality ignore,
+        value Cause: radioNetwork : uE-relocated
+      },
+      {
+        id 2,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureCode 0,
+          triggeringMessage successful-outcome,
+          procedureCriticality ignore,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              typeOfError not-understood
+            },
+            {
+              iECriticality notify,
+              iE-ID 49151,
+              typeOfError missing
+            }
+          }
+        }
+      }
+    }
+  }
+}

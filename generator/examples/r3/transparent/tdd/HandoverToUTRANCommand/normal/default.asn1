@@ -1,0 +1,86 @@
+example HandoverToUTRANCommand ::= r3 : {
+  handoverToUTRANCommand-r3 {
+    new-U-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI-2 '0000000000'B
+    },
+    specificationMode complete : {
+      srb-InformationSetupList {
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      },
+      ul-CommonTransChInfo { },
+      ul-AddReconfTransChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 16,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      dl-CommonTransChInfo {
+        modeSpecificInfo tdd : { }
+      },
+      dl-AddReconfTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 16,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      ul-DPCH-Info {
+        modeSpecificInfo tdd : { }
+      },
+      modeSpecificInfo tdd : NULL,
+      dl-CommonInformation {
+        modeSpecificInfo tdd : { }
+      },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo tdd : tdd : {
+            sctd-Indicator FALSE
+          }
+        }
+      },
+      frequencyInfo {
+        modeSpecificInfo tdd : {
+          uarfcn-Nt 0
+        }
+      }
+    },
+    maxAllowedUL-TX-Power 0
+  }
+}

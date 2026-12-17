@@ -1,0 +1,19 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType25; extreme; fdd.
+message InformationElements.SysInfoType25 ::= {
+  acdc-Parameters {
+    barringRepresentation acdc-ParametersForAll : {
+      acdc-Information {
+        {
+          acdc-Barring acdc-Barred : true,
+          expirationTimeFactor 11
+        },
+        {
+          acdc-Barring acdc-Barred : true,
+          expirationTimeFactor 5
+        }
+      },
+      acdcApplicableForRoamer true
+    }
+  },
+  nonCriticalExtensions { }
+}

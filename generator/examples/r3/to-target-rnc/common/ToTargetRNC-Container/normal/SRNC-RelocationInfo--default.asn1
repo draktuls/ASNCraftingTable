@@ -1,0 +1,120 @@
+value Internode-definitions.ToTargetRNC-Container ::= srncRelocation : r3 : {
+  sRNC-RelocationInfo-r3 {
+    stateOfRRC cell-FACH,
+    stateOfRRC-Procedure awaitPhysicalCH-ReconfigurationComplete,
+    cipheringStatus started,
+    integrityProtectionStatus started,
+    srb-SpecificIntegrityProtInfo {
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      }
+    },
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    ue-RadioAccessCapability {
+      accessStratumReleaseIndicator r99,
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 notSupported : NULL
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb100,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am6
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b7680,
+          maxConvCodeBitsReceived b7680,
+          turboDecodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e8,
+          maxSimultaneousCCTrCH-Count 4,
+          maxReceivedTransportBlocks tb48,
+          maxNumberOfTFC tfc96,
+          maxNumberOfTF tf128
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b7680,
+          maxConvCodeBitsTransmitted b7680,
+          turboEncodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e8,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb48,
+          maxNumberOfTFC tfc96,
+          maxNumberOfTF tf128
+        }
+      },
+      rf-Capability { },
+      physicalChannelCapability { },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM FALSE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability fdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0000'H --  --,
+        integrityProtectionAlgorithmCap '0000'H --  --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported ue-Based,
+        supportForUE-GPS-TimingOfCellFrames FALSE,
+        supportForIPDL FALSE
+      }
+    },
+    cn-CommonGSM-MAP-NAS-SysInfo '00'H,
+    predefinedConfigStatusList {
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL
+    },
+    srb-InformationList {
+      {
+        rlc-InfoChoice rlc-Info : { },
+        rb-MappingInfo {
+          { }
+        }
+      }
+    },
+    modeSpecificInfo fdd : { }
+  }
+}

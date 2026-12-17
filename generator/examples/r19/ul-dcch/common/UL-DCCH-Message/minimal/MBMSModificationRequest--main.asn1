@@ -1,0 +1,3 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message mbmsModificationRequest : { }
+}

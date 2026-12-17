@@ -1,0 +1,22 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType23-NB-r15 ::= {
+  ul-ConfigList-v1530 {
+    {
+      nprach-ParametersListFmt2-r15 {
+        {
+          nprach-Parameters-r15 {
+            nprach-Periodicity-r15 ms160,
+            nprach-StartTime-r15 ms8,
+            nprach-SubcarrierOffset-r15 n0,
+            nprach-NumSubcarriers-r15 n36,
+            nprach-SubcarrierMSG3-RangeStart-r15 zero,
+            npdcch-NumRepetitions-RA-r15 r8,
+            npdcch-StartSF-CSS-RA-r15 v4,
+            npdcch-Offset-RA-r15 zero,
+            nprach-NumCBRA-StartSubcarriers-r15 n36,
+            npdcch-CarrierIndex-r15 1
+          }
+        }
+      }
+    }
+  }
+}

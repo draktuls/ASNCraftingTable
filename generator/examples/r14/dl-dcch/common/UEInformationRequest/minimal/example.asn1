@@ -1,0 +1,6 @@
+example UEInformationRequest ::= {
+  rrc-TransactionIdentifier 0,
+  criticalExtensions r10 : {
+    ueInformationRequest-r10 { }
+  }
+}

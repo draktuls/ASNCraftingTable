@@ -1,0 +1,39 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message uraUpdate : {
+    u-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI '00000'H
+    },
+    ura-UpdateCause periodicURAUpdate,
+    protocolErrorIndicator errorOccurred : {
+      rrc-TransactionIdentifier 3,
+      protocolErrorInformation {
+        diagnosticsType type1 : {
+          protocolErrorCause asn1-ViolationOrEncodingError
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v770NonCriticalExtensions {
+        uraUpdate-v770ext {
+          support-hsdschReception-CellUraPch true,
+          support-hsdschReception-CellFach true
+        },
+        v860NonCriticalExtensions {
+          uraUpdate-v860ext {
+            supportOfHS-DSCHDRXOperation true,
+            supportOfCommonEDCH true,
+            supportOfMACiis true
+          },
+          va40NonCriticalExtensions {
+            uraUpdate-va40ext {
+              loggedMeasAvailable true,
+              loggedANRResultsAvailable true
+            },
+            nonCriticalExtensions { }
+          }
+        }
+      }
+    }
+  }
+}

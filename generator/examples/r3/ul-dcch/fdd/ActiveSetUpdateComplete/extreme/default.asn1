@@ -1,0 +1,6 @@
+example ActiveSetUpdateComplete ::= {
+  rrc-TransactionIdentifier 2,
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

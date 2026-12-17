@@ -1,0 +1,79 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsUnmodifiedServicesInformation : {
+    unmodifiedServiceList {
+      {
+        mbms-TransmissionIdentity {
+          mbms-ServiceIdentity {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                0,
+                9,
+                4
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          mbms-SessionIdentity 'FF'H
+        },
+        mbms-RequiredUEAction none,
+        mbms-PreferredFrequency 1
+      },
+      {
+        mbms-TransmissionIdentity {
+          mbms-ServiceIdentity {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                0,
+                9,
+                4
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          mbms-SessionIdentity 'FF'H
+        },
+        mbms-RequiredUEAction none,
+        mbms-PreferredFrequency 3
+      }
+    },
+    v770NonCriticalExtensions {
+      mbmsUnmodifiedServicesInformation-v770ext {
+        unmodifiedServiceList {
+          {
+            mbsfnClusterFrequency 16
+          },
+          {
+            mbsfnClusterFrequency 8
+          },
+          {
+            mbsfnClusterFrequency 2
+          },
+          {
+            mbsfnClusterFrequency 15
+          },
+          {
+            mbsfnClusterFrequency 4
+          },
+          {
+            mbsfnClusterFrequency 12
+          },
+          {
+            mbsfnClusterFrequency 6
+          },
+          {
+            mbsfnClusterFrequency 1
+          }
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

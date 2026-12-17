@@ -1,0 +1,8 @@
+-- Synthetic offline minimal example; selected schema choices: r3, setup, intraFrequencyMeasurement
+example MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 0,
+    measurementIdentity 1,
+    measurementCommand setup : intraFrequencyMeasurement : { }
+  }
+}

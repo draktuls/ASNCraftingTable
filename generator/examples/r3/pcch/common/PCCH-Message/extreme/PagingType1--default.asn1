@@ -1,0 +1,37 @@
+value Class-definitions.PCCH-Message ::= {
+  message pagingType1 : {
+    pagingRecordList {
+      cn-Identity : {
+        pagingCause terminatingStreamingCall,
+        cn-DomainIdentity ps-domain,
+        cn-pagedUE-Identity imsi-GSM-MAP : {
+          6,
+          3,
+          0,
+          9,
+          4,
+          1
+        }
+      },
+      cn-Identity : {
+        pagingCause terminatingLowPrioritySignalling,
+        cn-DomainIdentity cs-domain,
+        cn-pagedUE-Identity imsi-GSM-MAP : {
+          6,
+          3,
+          0,
+          9,
+          4,
+          1
+        }
+      }
+    },
+    bcch-ModificationInfo {
+      mib-ValueTag 2,
+      bcch-ModificationTime 255
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

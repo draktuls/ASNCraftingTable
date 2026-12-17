@@ -1,0 +1,62 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType8; normal; tdd.
+message InformationElements.SysInfoType8 ::= {
+  dummy1 {
+    backoffControlParams {
+      n-AP-RetransMax 32,
+      n-AccessFails 32,
+      nf-BO-NoAICH 0,
+      ns-BO-Busy 0,
+      nf-BO-AllBusy 0,
+      nf-BO-Mismatch 0,
+      t-CPCH ct0
+    },
+    powerControlAlgorithm algorithm1 : 0,
+    dl-DPCCH-BER 0
+  },
+  dummy2 {
+    {
+      cpch-SetID 8,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType1 : 0,
+            numberOfTbSizeList {
+              zero : NULL
+            },
+            logicalChannelList allSizes : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType noCoding : NULL,
+          rateMatchingAttribute 128,
+          crc-Size crc12
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0
+          }
+        }
+      },
+      ap-PreambleScramblingCode 0,
+      ap-AICH-ChannelisationCode 0,
+      cd-PreambleScramblingCode 0,
+      cd-CA-ICH-ChannelisationCode 0,
+      deltaPp-m 0,
+      ul-DPCCH-SlotFormat slf1,
+      n-StartMessage 4,
+      n-EOT 0,
+      channelAssignmentActive notActive : NULL,
+      cpch-StatusIndicationMode pa-mode,
+      pcpch-ChannelInfoList {
+        {
+          pcpch-UL-ScramblingCode 0,
+          pcpch-DL-ChannelisationCode 0,
+          pcp-Length as0
+        }
+      }
+    }
+  },
+  dummy3 0
+}

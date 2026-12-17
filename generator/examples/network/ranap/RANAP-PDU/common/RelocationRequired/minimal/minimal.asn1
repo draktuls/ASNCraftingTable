@@ -1,0 +1,52 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 2,
+  criticality reject,
+  value RelocationRequired: {
+    protocolIEs {
+      {
+        id 56,
+        criticality reject,
+        value RelocationType: ue-not-involved
+      },
+      {
+        id 4,
+        criticality ignore,
+        value Cause: radioNetwork : 1 -- rab-pre-empted --
+      },
+      {
+        id 60,
+        criticality ignore,
+        value SourceID: sourceRNC-ID : {
+          pLMNidentity '00F110'H,
+          rNC-ID 0
+        }
+      },
+      {
+        id 62,
+        criticality reject,
+        value TargetID: targetRNC-ID : {
+          lAI {
+            pLMNidentity '00F110'H,
+            lAC '1001'H
+          },
+          rNC-ID 0
+        }
+      },
+      {
+        id 7,
+        criticality reject,
+        value ClassmarkInformation2: '11'H
+      },
+      {
+        id 8,
+        criticality ignore,
+        value ClassmarkInformation3: '11'H
+      },
+      {
+        id 61,
+        criticality reject,
+        value Source-ToTarget-TransparentContainer: '11'H
+      }
+    }
+  }
+}

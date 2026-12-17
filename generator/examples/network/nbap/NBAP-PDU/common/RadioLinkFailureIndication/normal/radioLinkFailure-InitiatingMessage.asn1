@@ -1,0 +1,34 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 25,
+    ddMode common
+  },
+  criticality ignore,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkFailureIndication: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 199,
+        criticality ignore,
+        value Reporting-Object-RL-FailureInd: rL : {
+          rL-InformationList-RL-FailureInd {
+            {
+              id 207,
+              criticality ignore,
+              value RL-InformationItem-RL-FailureInd: {
+                rL-ID 0,
+                cause radioNetwork : bCCH-scheduling-error
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

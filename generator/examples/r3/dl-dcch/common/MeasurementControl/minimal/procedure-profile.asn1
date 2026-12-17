@@ -1,0 +1,8 @@
+-- Release the previously configured measurement identity 2.
+message PDU-definitions.MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 3,
+    measurementIdentity 2,
+    measurementCommand release : NULL
+  }
+}

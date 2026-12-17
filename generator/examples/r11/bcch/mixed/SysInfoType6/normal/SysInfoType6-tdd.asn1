@@ -1,0 +1,12 @@
+-- TDD member of a mixed-mode pair.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType6; normal; tdd.
+message InformationElements.SysInfoType6 ::= {
+  pich-PowerOffset 0,
+  modeSpecificInfo tdd : {
+    openLoopPowerControl-TDD {
+      primaryCCPCH-TX-Power 24,
+      prach-ConstantValue 0,
+      dpch-ConstantValue 0
+    }
+  }
+}

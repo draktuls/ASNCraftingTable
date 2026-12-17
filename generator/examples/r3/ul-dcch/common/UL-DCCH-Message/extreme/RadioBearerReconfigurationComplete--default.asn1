@@ -1,0 +1,54 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReconfigurationComplete : {
+    rrc-TransactionIdentifier 3,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        11,
+        5,
+        0,
+        15
+      }
+    },
+    ul-TimingAdvance 63,
+    count-C-ActivationTime 63,
+    rb-UL-CiphActivationTimeInfo {
+      {
+        rb-Identity 2,
+        rlc-SequenceNumber 1
+      },
+      {
+        rb-Identity 31,
+        rlc-SequenceNumber 4094
+      }
+    },
+    ul-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 16,
+          pdcp-SN-Info 21845
+        },
+        {
+          rb-Identity 2,
+          pdcp-SN-Info 0
+        },
+        {
+          rb-Identity 31,
+          pdcp-SN-Info 65535
+        }
+      },
+      startList {
+        {
+          cn-DomainIdentity ps-domain,
+          start-Value 'AAAAA'H
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          start-Value 'FFFFF'H
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

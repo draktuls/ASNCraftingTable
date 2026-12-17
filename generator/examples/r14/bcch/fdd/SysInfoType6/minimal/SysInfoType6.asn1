@@ -1,0 +1,7 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType6; minimal; fdd.
+message InformationElements.SysInfoType6 ::= {
+  pich-PowerOffset -10,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset -22
+  }
+}

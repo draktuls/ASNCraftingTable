@@ -1,0 +1,16 @@
+example HandoverFromUTRANCommand-GERANIu ::= {
+  rrc-TransactionIdentifier 1,
+  handoverFromUTRANCommand-GERANIu r5 : {
+    handoverFromUTRANCommand-GERANIu-r5 {
+      activationTime 85,
+      frequency-Band pcs1900BandUsed,
+      geranIu-Message geranIu-MessageList : {
+        geranIu-Messages {
+          '00'H,
+          'FFFFFF'H
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

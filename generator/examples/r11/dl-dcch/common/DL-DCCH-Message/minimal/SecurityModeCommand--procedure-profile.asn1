@@ -1,0 +1,24 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '11223344'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message securityModeCommand : later-than-r3 : {
+    rrc-TransactionIdentifier 1,
+    criticalExtensions r7 : {
+      securityModeCommand-r7 {
+        securityCapability {
+          cipheringAlgorithmCap '0007'H -- uea2 | uea1 | uea0 --,
+          integrityProtectionAlgorithmCap '0006'H -- uia2 | uia1 --
+        },
+        integrityProtectionModeInfo {
+          integrityProtectionModeCommand startIntegrityProtection : {
+            integrityProtInitNumber '10203040'H
+          },
+          integrityProtectionAlgorithm uia2
+        },
+        cn-DomainIdentity ps-domain
+      }
+    }
+  }
+}

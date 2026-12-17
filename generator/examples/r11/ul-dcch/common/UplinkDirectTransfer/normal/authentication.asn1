@@ -1,0 +1,5 @@
+-- GMM Authentication and Ciphering Response with synthetic RES and A&C reference 1.
+message PDU-definitions.UplinkDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  nas-Message '0813012220212223'H
+}

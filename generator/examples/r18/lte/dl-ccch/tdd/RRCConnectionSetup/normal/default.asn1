@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.RRCConnectionSetup ::= {
+  rrc-TransactionIdentifier 3,
+  criticalExtensions c1 : rrcConnectionSetup-r8 : {
+    radioResourceConfigDedicated {
+      srb-ToAddModList {
+        {
+          srb-Identity 1,
+          rlc-Config defaultValue : NULL,
+          logicalChannelConfig defaultValue : NULL
+        }
+      }
+    }
+  }
+}

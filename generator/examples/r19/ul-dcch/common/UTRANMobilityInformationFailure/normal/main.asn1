@@ -1,0 +1,6 @@
+-- Mobility-information update rejected because another reconfiguration is in progress.
+
+example UTRANMobilityInformationFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause incompatibleSimultaneousReconfiguration : NULL
+}

@@ -1,0 +1,7 @@
+example PhysicalChannelReconfiguration ::= r3 : {
+  physicalChannelReconfiguration-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    modeSpecificInfo tdd : NULL
+  }
+}

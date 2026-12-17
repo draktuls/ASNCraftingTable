@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.DL-CCCH-Message ::= {
+  message c1 : rrcSetup : {
+    rrc-TransactionIdentifier 1,
+    criticalExtensions rrcSetup : {
+      radioBearerConfig {
+        srb-ToAddModList {
+          {
+            srb-Identity 1
+          }
+        }
+      },
+      masterCellGroup '40008000'H
+    }
+  }
+}

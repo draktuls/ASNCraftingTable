@@ -1,0 +1,74 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionFailureFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1048574
+      },
+      {
+        id 325,
+        criticality ignore,
+        value CauseLevel-RL-AdditionFailureFDD: rLSpecificCause : {
+          unsuccessful-RL-InformationRespList-RL-AdditionFailureFDD {
+            {
+              id 296,
+              criticality ignore,
+              value Unsuccessful-RL-InformationRespItem-RL-AdditionFailureFDD: {
+                rL-ID 23,
+                cause radioNetwork : unknown-Local-Cell-ID
+              }
+            }
+          },
+          successful-RL-InformationRespList-RL-AdditionFailureFDD {
+            {
+              id 270,
+              criticality ignore,
+              value Successful-RL-InformationRespItem-RL-AdditionFailureFDD: {
+                rL-ID 1,
+                rL-Set-ID 23,
+                received-total-wide-band-power 0,
+                diversityIndication combining : {
+                  rL-ID 15
+                },
+                sSDT-SupportIndicator sSDT-not-supported
+              }
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 191,
+            ddMode common
+          },
+          triggeringMessage unsuccessfull-outcome,
+          procedureCriticality notify,
+          transactionID shortTransActionId : 63,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 49151,
+              repetitionNumber 0
+            },
+            {
+              iECriticality notify,
+              iE-ID 21845,
+              repetitionNumber 255
+            }
+          }
+        }
+      }
+    }
+  }
+}

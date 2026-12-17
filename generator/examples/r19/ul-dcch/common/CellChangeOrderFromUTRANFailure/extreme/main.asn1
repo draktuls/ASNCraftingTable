@@ -1,0 +1,17 @@
+-- Synthetic offline extreme example for CellChangeOrderFromUTRANFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: CellChangeOrderFromUTRANFailure -> r3.
+-- Selected CHOICE: CellChangeOrderFromUTRANFailure:r3.cellChangeOrderFromUTRANFailure-r3.interRAT-ChangeFailureCause -> protocolError.
+-- Selected CHOICE: CellChangeOrderFromUTRANFailure:r3.cellChangeOrderFromUTRANFailure-r3.interRAT-ChangeFailureCause:protocolError.diagnosticsType -> type1.
+example CellChangeOrderFromUTRANFailure ::= r3 : {
+  cellChangeOrderFromUTRANFailure-r3 {
+    rrc-TransactionIdentifier 2,
+    interRAT-ChangeFailureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause ie-ValueNotComprehended
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

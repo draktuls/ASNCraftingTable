@@ -1,0 +1,35 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-1; extreme; tdd.
+message InformationElements.SysInfoType15-1 ::= {
+  ue-positioning-GPS-DGPS-Corrections {
+    gps-TOW 151199,
+    statusHealth udre-1-0,
+    dgps-CorrectionSatInfoList {
+      {
+        satID 47,
+        iode 255,
+        udre between4-and-8,
+        prc -2047,
+        rrc 63,
+        dummy1 126,
+        dummy2 -4
+      }
+    }
+  },
+  v920NonCriticalExtensions {
+    sysInfoType15-1-v920ext {
+      ue-positioning-GPS-DGPS-Corrections {
+        dgps-CorrectionSatInfoList {
+          {
+            udreGrowthRate growth-10,
+            udreValidityTime val-20sec
+          },
+          {
+            udreGrowthRate growth-4,
+            udreValidityTime val-2560sec
+          }
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

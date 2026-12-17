@@ -1,0 +1,11 @@
+-- Request UTRA FDD and GSM capabilities.
+message PDU-definitions.UECapabilityEnquiry ::= r3 : {
+  ueCapabilityEnquiry-r3 {
+    rrc-TransactionIdentifier 2,
+    capabilityUpdateRequirement {
+      ue-RadioCapabilityFDDUpdateRequirement TRUE,
+      ue-RadioCapabilityTDDUpdateRequirement FALSE,
+      systemSpecificCapUpdateReqList { gsm }
+    }
+  }
+}

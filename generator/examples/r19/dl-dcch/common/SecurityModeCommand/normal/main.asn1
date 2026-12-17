@@ -1,0 +1,38 @@
+-- Reused checked-in authored R3 procedure example; synthetic offline fixture.
+example SecurityModeCommand ::= r3 : {
+  securityModeCommand-r3 {
+    rrc-TransactionIdentifier 1,
+    securityCapability {
+      cipheringAlgorithmCap '0003'H -- uea1 | uea0 --,
+      integrityProtectionAlgorithmCap '0002'H -- uia1 --
+    },
+    cipheringModeInfo {
+      cipheringModeCommand startRestart : uea1,
+      rb-DL-CiphActivationTimeInfo {
+        {
+          rb-Identity 1,
+          rlc-SequenceNumber 12
+        },
+        {
+          rb-Identity 2,
+          rlc-SequenceNumber 16
+        },
+        {
+          rb-Identity 3,
+          rlc-SequenceNumber 12
+        },
+        {
+          rb-Identity 4,
+          rlc-SequenceNumber 12
+        }
+      }
+    },
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber '10203040'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cn-DomainIdentity ps-domain
+  }
+}

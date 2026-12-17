@@ -1,0 +1,12 @@
+example RRCConnectionRelease-CCCH ::= r3 : {
+  rrcConnectionRelease-CCCH-r3 {
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    rrcConnectionRelease {
+      rrc-TransactionIdentifier 0,
+      releaseCause congestion
+    }
+  }
+}

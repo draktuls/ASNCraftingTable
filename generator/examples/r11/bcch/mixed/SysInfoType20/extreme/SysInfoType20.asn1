@@ -1,0 +1,6 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType20; extreme; fdd.
+message InformationElements.SysInfoType20 ::= {
+  hNBName 'FFFF'H,
+  nonCriticalExtensions { }
+}

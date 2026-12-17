@@ -1,0 +1,8 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType16-NB-r13 ::= {
+  timeInfo-r11 {
+    timeInfoUTC-r11 123456789,
+    dayLightSavingTime-r11 '00'B,
+    leapSeconds-r11 18,
+    localTimeOffset-r11 0
+  }
+}

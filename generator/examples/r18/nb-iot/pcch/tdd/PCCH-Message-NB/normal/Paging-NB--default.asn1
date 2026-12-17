@@ -1,0 +1,12 @@
+value NBIOT-RRC-Definitions.PCCH-Message-NB ::= {
+  message c1 : paging-r13 : {
+    pagingRecordList-r13 {
+      {
+        ue-Identity-r13 s-TMSI : {
+          mmec 'AD'H,
+          m-TMSI '71A2B3C4'H
+        }
+      }
+    }
+  }
+}

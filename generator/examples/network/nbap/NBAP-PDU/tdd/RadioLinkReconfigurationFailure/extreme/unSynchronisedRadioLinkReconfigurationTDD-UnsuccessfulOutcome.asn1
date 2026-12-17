@@ -1,0 +1,70 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 34,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationFailure: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1048574
+      },
+      {
+        id 327,
+        criticality ignore,
+        value CauseLevel-RL-ReconfFailure: generalCause : {
+          cause radioNetwork : unknown-Local-Cell-ID
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 63,
+            ddMode fdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 127,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 1,
+              repetitionNumber 127
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65534,
+              repetitionNumber 1
+            },
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 254
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 63
+            },
+            {
+              iECriticality reject,
+              iE-ID 21845,
+              repetitionNumber 191
+            },
+            {
+              iECriticality reject,
+              iE-ID 0,
+              repetitionNumber 85
+            }
+          }
+        }
+      }
+    }
+  }
+}

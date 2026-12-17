@@ -1,0 +1,7 @@
+value EUTRA-RRC-Definitions.UL-DCCH-Message ::= {
+  message c1 : ulInformationTransfer : {
+    criticalExtensions c1 : ulInformationTransfer-r8 : {
+      dedicatedInfoType dedicatedInfoNAS : '075605F471A2B3C4'H
+    }
+  }
+}

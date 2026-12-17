@@ -1,0 +1,9 @@
+value EUTRA-RRC-Definitions.MasterInformationBlock ::= {
+  dl-Bandwidth n25,
+  phich-Config {
+    phich-Duration normal,
+    phich-Resource half
+  },
+  systemFrameNumber '00'H,
+  spare '0000000000'B
+}

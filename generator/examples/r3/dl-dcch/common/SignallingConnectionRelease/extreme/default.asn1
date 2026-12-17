@@ -1,0 +1,9 @@
+example SignallingConnectionRelease ::= r3 : {
+  signallingConnectionRelease-r3 {
+    rrc-TransactionIdentifier 2,
+    cn-DomainIdentity ps-domain
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

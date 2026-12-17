@@ -1,0 +1,68 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value RelocationRequestAcknowledge: {
+    protocolIEs {
+      {
+        id 63,
+        criticality ignore,
+        value TargetRNC-ToSourceRNC-TransparentContainer: {
+          rRC-Container '11'H
+        }
+      },
+      {
+        id 50,
+        criticality ignore,
+        value RAB-SetupList-RelocReqAck: {
+          {
+            {
+              id 48,
+              criticality reject,
+              value RAB-SetupItem-RelocReqAck: {
+                rAB-ID '11'H,
+                transportLayerAddress 'C0000201'H,
+                iuTransportAssociation gTP-TEI : '01020304'H
+              }
+            }
+          }
+        }
+      },
+      {
+        id 35,
+        criticality ignore,
+        value RAB-FailedList: {
+          {
+            {
+              id 34,
+              criticality ignore,
+              value RAB-FailedItem: {
+                rAB-ID '22'H -- " --,
+                cause radioNetwork : 2 -- trelocoverall-expiry --
+              }
+            }
+          },
+          {
+            {
+              id 34,
+              criticality ignore,
+              value RAB-FailedItem: {
+                rAB-ID '23'H -- # --,
+                cause radioNetwork : 2 -- trelocoverall-expiry --
+              }
+            }
+          }
+        }
+      },
+      {
+        id 6,
+        criticality ignore,
+        value ChosenIntegrityProtectionAlgorithm: 15 -- no-value --
+      },
+      {
+        id 5,
+        criticality ignore,
+        value ChosenEncryptionAlgorithm: 0 -- no-encryption --
+      }
+    }
+  }
+}

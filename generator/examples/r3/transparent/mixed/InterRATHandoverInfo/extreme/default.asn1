@@ -1,0 +1,60 @@
+example InterRATHandoverInfo ::= {
+  predefinedConfigStatusList present : {
+    other : storedWithDifferentValueTag : 11,
+    other : storedWithDifferentValueTag : 5,
+    other : storedWithDifferentValueTag : 0,
+    other : storedWithDifferentValueTag : 15,
+    other : storedWithDifferentValueTag : 7,
+    other : storedWithDifferentValueTag : 1,
+    other : storedWithDifferentValueTag : 14,
+    other : storedWithDifferentValueTag : 3,
+    other : storedWithDifferentValueTag : 11,
+    other : storedWithDifferentValueTag : 5,
+    other : storedWithDifferentValueTag : 0,
+    other : storedWithDifferentValueTag : 15,
+    other : storedWithDifferentValueTag : 7,
+    other : storedWithDifferentValueTag : 1,
+    other : storedWithDifferentValueTag : 14,
+    other : storedWithDifferentValueTag : 3
+  },
+  uE-SecurityInformation present : {
+    start-CS 'FFFFF'H
+  },
+  ue-CapabilityContainer present : 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+  v390NonCriticalExtensions present : {
+    interRATHandoverInfo-v390ext {
+      ue-RadioAccessCapability-v380ext {
+        ue-PositioningCapabilityExt-v380 {
+          rx-tx-TimeDifferenceType2Capable FALSE
+        }
+      },
+      dl-PhysChCapabilityFDD-v380ext {
+        supportOfDedicatedPilotsForChEstimation true
+      }
+    },
+    v3a0NonCriticalExtensions {
+      interRATHandoverInfo-v3a0ext {
+        ue-RadioAccessCapability-v3a0ext {
+          ue-PositioningCapabilityExt-v3a0 {
+            validity-CellPCH-UraPCH true
+          }
+        }
+      },
+      laterNonCriticalExtensions {
+        interRATHandoverInfo-v3d0ext {
+          uESpecificBehaviourInformation1interRAT 'FF'H
+        },
+        v3g0NonCriticalExtensions {
+          interRATHandoverInfo-v3g0ext {
+            ue-RadioAccessCapability-v3g0ext {
+              ue-PositioningCapabilityExt-v3g0 {
+                sfn-sfnType2Capability true
+              }
+            }
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

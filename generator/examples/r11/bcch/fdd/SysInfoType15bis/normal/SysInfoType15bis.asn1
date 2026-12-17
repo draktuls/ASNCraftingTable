@@ -1,0 +1,20 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15bis; normal; fdd.
+message InformationElements.SysInfoType15bis ::= {
+  ue-positioning-GANSS-ReferencePosition {
+    ellipsoidPointAltitudeEllipsoide {
+      latitudeSign north,
+      latitude 0,
+      longitude 0,
+      altitudeDirection height,
+      altitude 0,
+      uncertaintySemiMajor 0,
+      uncertaintySemiMinor 0,
+      orientationMajorAxis 0,
+      uncertaintyAltitude 0,
+      confidence 0
+    }
+  },
+  ue-positioning-GANSS-ReferenceTime {
+    ganssTod 0
+  }
+}

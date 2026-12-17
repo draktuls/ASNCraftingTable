@@ -1,0 +1,6 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType15-r11 ::= {
+  mbms-SAI-IntraFreq-r11 {
+    17,
+    23
+  }
+}

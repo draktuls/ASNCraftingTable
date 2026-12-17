@@ -1,0 +1,43 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 24,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkDeletionResponse: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1048575
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 63,
+            ddMode tdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 1,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 49151,
+              repetitionNumber 63
+            },
+            {
+              iECriticality notify,
+              iE-ID 21845,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

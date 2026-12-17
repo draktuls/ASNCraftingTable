@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.SIB13-r16 ::= {
+  sl-V2X-ConfigCommon-r16 '80604827100000'H,
+  dummy '00'H,
+  tdd-Config-r16 '2E'H -- . --
+}

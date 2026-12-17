@@ -1,0 +1,68 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsCommonPTMRBInformation : {
+    mbms-CommonRBInformationList {
+      {
+        commonRBIdentity 16,
+        pdcp-Info {
+          pdcp-PDU-Header present
+        },
+        rlc-Info {
+          dl-UM-RLC-LI-size size7
+        }
+      }
+    },
+    mbms-TranspChInfoForEachTrCh {
+      {
+        commonTrChIdentity 16,
+        transportFormatSet dedicatedTransChTFS : {
+          tti tti10 : {
+            {
+              rlc-Size bitMode : sizeType1 : 0,
+              numberOfTbSizeList {
+                zero : NULL
+              },
+              logicalChannelList allSizes : NULL
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType noCoding : NULL,
+            rateMatchingAttribute 128,
+            crc-Size crc12
+          }
+        }
+      }
+    },
+    mbms-PhyChInformationList {
+      {
+        mbms-CommonPhyChIdentity 16,
+        secondaryCCPCHInfo-MBMS {
+          modeSpecificInfo tdd384 : {
+            commonTimeslotInfoMBMS {
+              secondInterleavingMode frameRelated,
+              puncturingLimit pl0-68
+            },
+            downlinkTimeslotsCodes {
+              firstIndividualTimeslotInfo {
+                timeslotNumber 0,
+                tfci-Existence FALSE,
+                midambleShiftAndBurstType {
+                  burstType type1 : {
+                    midambleConfigurationBurstType1and3 ms8,
+                    midambleAllocationMode defaultMidamble : NULL
+                  }
+                }
+              },
+              dl-TS-ChannelisationCodesShort {
+                codesRepresentation consecutive : {
+                  firstChannelisationCode cc16-8,
+                  lastChannelisationCode cc16-8
+                }
+              },
+              moreTimeslots noMore : NULL
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+example InterRATHandoverInfoWithInterRATCapabilities ::= r3 : {
+  interRAThandoverInfo-r3 {
+    interRATHandoverInfo ''H --  --
+  }
+}

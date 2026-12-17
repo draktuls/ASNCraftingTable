@@ -1,0 +1,8 @@
+value NR-RRC-Definitions.DL-DCCH-Message ::= {
+  message c1 : dlInformationTransfer : {
+    rrc-TransactionIdentifier 1,
+    criticalExtensions dlInformationTransfer : {
+      dedicatedNAS-Message '7E005B01'H
+    }
+  }
+}

@@ -1,0 +1,7 @@
+value NBIOT-RRC-Definitions.RRCConnectionSetupComplete-NB ::= {
+  rrc-TransactionIdentifier 3,
+  criticalExtensions rrcConnectionSetupComplete-r13 : {
+    selectedPLMN-Identity-r13 1,
+    dedicatedInfoNAS-r13 '0741710BF600F1100001AD71A2B3C402E0E000040201D011'H
+  }
+}

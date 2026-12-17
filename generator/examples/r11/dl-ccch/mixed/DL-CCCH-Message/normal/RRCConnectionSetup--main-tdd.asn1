@@ -1,0 +1,85 @@
+value Class-definitions.DL-CCCH-Message ::= {
+  message rrcConnectionSetup : r3 : {
+    rrcConnectionSetup-r3 {
+      initialUE-Identity imsi : {
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      },
+      rrc-TransactionIdentifier 0,
+      new-U-RNTI {
+        srnc-Identity '000'H,
+        s-RNTI '00000'H
+      },
+      rrc-StateIndicator cell-FACH,
+      utran-DRX-CycleLengthCoeff 6,
+      srb-InformationSetupList {
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        },
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        },
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      },
+      ul-AddReconfTransChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 16,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      },
+      dl-AddReconfTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 16,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 128,
+              crc-Size crc12
+            }
+          }
+        }
+      }
+    }
+  }
+}

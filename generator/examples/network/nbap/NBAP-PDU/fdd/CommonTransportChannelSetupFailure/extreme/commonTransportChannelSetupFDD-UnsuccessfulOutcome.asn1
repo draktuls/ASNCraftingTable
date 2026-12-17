@@ -1,0 +1,38 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 12,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CommonTransportChannelSetupFailure: {
+    protocolIEs {
+      {
+        id 13,
+        criticality ignore,
+        value Cause: radioNetwork : cell-not-available
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 127,
+            ddMode common
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 63,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 21845,
+              repetitionNumber 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

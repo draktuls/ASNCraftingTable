@@ -1,0 +1,62 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message transportChannelReconfigurationComplete : {
+    rrc-TransactionIdentifier 1,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        1,
+        14,
+        3,
+        11
+      }
+    },
+    ul-TimingAdvance 62,
+    count-C-ActivationTime 85,
+    rb-UL-CiphActivationTimeInfo {
+      {
+        rb-Identity 24,
+        rlc-SequenceNumber 4094
+      },
+      {
+        rb-Identity 11,
+        rlc-SequenceNumber 1023
+      },
+      {
+        rb-Identity 1,
+        rlc-SequenceNumber 3071
+      }
+    },
+    ul-CounterSynchronisationInfo {
+      rB-WithPDCP-InfoList {
+        {
+          rb-Identity 31,
+          pdcp-SN-Info 16383
+        },
+        {
+          rb-Identity 8,
+          pdcp-SN-Info 49151
+        },
+        {
+          rb-Identity 24,
+          pdcp-SN-Info 21845
+        }
+      },
+      startList {
+        {
+          cn-DomainIdentity cs-domain,
+          start-Value 'FFFFF'H
+        },
+        {
+          cn-DomainIdentity ps-domain,
+          start-Value '00000'H
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          start-Value '00000'H
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

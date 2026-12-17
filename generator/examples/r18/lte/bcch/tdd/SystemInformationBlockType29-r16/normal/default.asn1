@@ -1,0 +1,6 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType29-r16 ::= {
+  resourceReservationConfigCommonDL-r16 {
+    periodicityStartPos-r16 periodicity10ms : NULL,
+    slotBitmap-r16 slotPattern10ms : '00000'H
+  }
+}

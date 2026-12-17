@@ -1,0 +1,9 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib9 : {
+        hnb-Name '486F6D654E6F64652D4131'H -- HomeNode-A1 --
+      }
+    }
+  }
+}

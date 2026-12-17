@@ -1,0 +1,21 @@
+-- Synthetic offline extreme example for RadioBearerReleaseFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: RadioBearerReleaseFailure.failureCause -> protocolError.
+-- Selected CHOICE: RadioBearerReleaseFailure.failureCause:protocolError.diagnosticsType -> type1.
+example RadioBearerReleaseFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause informationElementMissing
+    }
+  },
+  potentiallySuccesfulBearerList {
+    31,
+    8,
+    24,
+    11,
+    1
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

@@ -1,0 +1,281 @@
+-- Report UTRA FDD and 3.84 Mcps TDD, GSM, HSDPA, and common E-DCH extensions through Release 11.
+message PDU-definitions.UECapabilityInformation ::= {
+  rrc-TransactionIdentifier 2,
+  ue-RadioAccessCapability {
+    pdcp-Capability {
+      losslessSRNS-RelocationSupport FALSE,
+      supportForRfc2507 notSupported : NULL
+    },
+    rlc-Capability {
+      totalRLC-AM-BufferSize kb10,
+      maximumRLC-WindowSize mws2047,
+      maximumAM-EntityNumber am4
+    },
+    transportChannelCapability {
+      dl-TransChCapability {
+        maxNoBitsReceived b640,
+        maxConvCodeBitsReceived b640,
+        turboDecodingSupport supported : b640,
+        maxSimultaneousTransChs e4,
+        maxSimultaneousCCTrCH-Count 1,
+        maxReceivedTransportBlocks tb4,
+        maxNumberOfTFC tfc16,
+        maxNumberOfTF tf32
+      },
+      ul-TransChCapability {
+        maxNoBitsTransmitted b640,
+        maxConvCodeBitsTransmitted b640,
+        turboEncodingSupport supported : b640,
+        maxSimultaneousTransChs e4,
+        modeSpecificInfo fdd : NULL,
+        maxTransmittedBlocks tb4,
+        maxNumberOfTFC tfc16,
+        maxNumberOfTF tf32
+      }
+    },
+    rf-Capability {
+      fddRF-Capability {
+        ue-PowerClass 3,
+        txRxFrequencySeparation default-TxRx-separation
+      },
+      tddRF-Capability {
+        ue-PowerClass 3,
+        radioFrequencyTDDBandList a,
+        chipRateCapability mcps3-84
+      }
+    },
+    physicalChannelCapability {
+      fddPhysChCapability {
+        downlinkPhysChCapability {
+          maxNoDPCH-PDSCH-Codes 1,
+          maxNoPhysChBitsReceived b1200,
+          supportForSF-512 FALSE,
+          dummy FALSE,
+          dummy2 notSupported : NULL
+        },
+        uplinkPhysChCapability {
+          maxNoDPDCH-BitsTransmitted b600,
+          dummy FALSE
+        }
+      },
+      tddPhysChCapability {
+        downlinkPhysChCapability {
+          maxTS-PerFrame 7,
+          maxPhysChPerFrame 56,
+          minimumSF sf16,
+          supportOfPDSCH FALSE,
+          maxPhysChPerTS 8
+        },
+        uplinkPhysChCapability {
+          maxTS-PerFrame 7,
+          maxPhysChPerTimeslot ts2,
+          minimumSF sf2,
+          supportOfPUSCH FALSE
+        }
+      }
+    },
+    ue-MultiModeRAT-Capability {
+      multiRAT-CapabilityList {
+        supportOfGSM TRUE,
+        supportOfMulticarrier FALSE
+      },
+      multiModeCapability fdd-tdd
+    },
+    securityCapability {
+      cipheringAlgorithmCap '0007'H -- uea2 | uea1 | uea0 --,
+      integrityProtectionAlgorithmCap '0006'H -- uia2 | uia1 --
+    },
+    ue-positioning-Capability {
+      standaloneLocMethodsSupported FALSE,
+      ue-BasedOTDOA-Supported FALSE,
+      networkAssistedGPS-Supported networkBased,
+      supportForUE-GPS-TimingOfCellFrames FALSE,
+      supportForIPDL FALSE
+    },
+    measurementCapability {
+      downlinkCompressedMode {
+        fdd-Measurements TRUE,
+        tdd-Measurements TRUE,
+        gsm-Measurements {
+          gsm900 TRUE,
+          dcs1800 FALSE,
+          gsm1900 FALSE
+        }
+      },
+      uplinkCompressedMode {
+        fdd-Measurements TRUE,
+        tdd-Measurements TRUE,
+        gsm-Measurements {
+          gsm900 TRUE,
+          dcs1800 FALSE,
+          gsm1900 FALSE
+        }
+      }
+    }
+  },
+  ue-RATSpecificCapability {
+    gsm : {
+      gsm-Classmark2 '3303434882'H,
+      gsm-Classmark3 '00000000'H
+    }
+  },
+  v370NonCriticalExtensions {
+    ueCapabilityInformation-v370ext {
+      ue-RadioAccessCapability-v370ext {
+        ue-RadioAccessCapabBandFDDList {
+          {
+            radioFrequencyBandFDD fdd2100,
+            measurementCapability {
+              compressedModeMeasCapabFDDList {
+                {
+                  dl-MeasurementsFDD TRUE,
+                  ul-MeasurementsFDD TRUE
+                }
+              },
+              compressedModeMeasCapabTDDList {
+                {
+                  radioFrequencyBandTDD a,
+                  dl-MeasurementsTDD TRUE,
+                  ul-MeasurementsTDD TRUE
+                }
+              },
+              compressedModeMeasCapabGSMList {
+                {
+                  radioFrequencyBandGSM gsm900P,
+                  dl-MeasurementsGSM TRUE,
+                  ul-MeasurementsGSM TRUE
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    v380NonCriticalExtensions {
+      ueCapabilityInformation-v380ext {
+        dl-PhysChCapabilityFDD-v380ext { }
+      },
+      v3a0NonCriticalExtensions {
+        ueCapabilityInformation-v3a0ext { },
+        laterNonCriticalExtensions {
+          v4b0NonCriticalExtensions {
+            ueCapabilityInformation-v4b0ext {
+              ue-RadioAccessCapability-v4b0ext {
+                pdcp-Capability-r4-ext { supportForRfc3095 notSupported : NULL },
+                accessStratumReleaseIndicator rel-11
+              }
+            },
+            v590NonCriticalExtensions {
+              ueCapabilityInformation-v590ext {
+                ue-RadioAccessCapability-v590ext {
+                  pdcp-Capability-r5-ext {
+                    supportForRfc3095ContextRelocation FALSE
+                  },
+                  rlc-Capability-r5-ext { },
+                  physicalChannelCapability {
+                    fdd-hspdsch supported : {
+                      hsdsch-physical-layer-category 6,
+                      dummy FALSE,
+                      dummy2 FALSE
+                    },
+                    tdd384-hspdsch unsupported : NULL,
+                    tdd128-hspdsch unsupported : NULL
+                  },
+                  multiModeRAT-Capability-v590ext {
+                    supportOfUTRAN-ToGERAN-NACC FALSE
+                  }
+                }
+              },
+              v5c0NonCriticalExtensions {
+                ueCapabilityInformation-v5c0ext { },
+                v690NonCriticalExtensions {
+                  ueCapabilityInformation-v690ext {
+                    ueCapabilityContainer UE-CapabilityContainer-IEs: {
+                      ue-RadioAccessCapability-v690ext {
+                        physicalchannelcapability-edch {
+                          fdd-edch supported : { edch-PhysicalLayerCategory 6 }
+                        }
+                      },
+                      v6b0NonCriticalExtensions {
+                        ue-RadioAccessCapability-v6b0ext { supportForSIB11bis true },
+                        v6e0NonCriticalExtensions {
+                          ue-RadioAccessCapability-v6e0ext { supportForFDPCH true },
+                          v770NonCriticalExtensions {
+                            ue-RadioAccessCapability-v770ext {
+                              rlc-Capability { supportOfTwoLogicalChannel TRUE },
+                              physicalChannelCapability { },
+                              multiModeRAT-Capability { },
+                              ue-PositioningCapability { }
+                            },
+                            v790NonCriticalExtensions {
+                              ue-RadioAccessCapability-v790ext { },
+                              v860NonCriticalExtensions {
+                                ue-RadioAccessCapability-v860ext {
+                                  physicalChannelCapability { },
+                                  multiModeRAT-Capability { },
+                                  ue-PositioningCapability { },
+                                  supportOfCommonEDCH true,
+                                  supportOfMACiis true
+                                },
+                                v880NonCriticalExtensions {
+                                  ue-RadioAccessCapability-v880ext { },
+                                  v890NonCriticalExtensions {
+                                    ue-RadioAccessCapability-v890ext { },
+                                    v920NonCriticalExtensions {
+                                      ue-RadioAccessCapability-v920ext {
+                                        physicalChannelCapability { },
+                                        rlc-Capability { }
+                                      },
+                                      v970NonCriticalExtensions {
+                                        ue-RadioAccessCapability-v970ext { },
+                                        va40NonCriticalExtensions {
+                                          ue-RadioAccessCapability-va40ext {
+                                            physicalChannelCapability { },
+                                            rlc-Capability { }
+                                          },
+                                          va60NonCriticalExtensions {
+                                            ue-RadioAccessCapability-va60ext { },
+                                            va80NonCriticalExtensions {
+                                              ue-RadioAccessCapability-va80ext { },
+                                              laterNonCriticalExtensions {
+                                                v9c0NonCriticalExtensions {
+                                                  ue-RadioAccessCapability-v9c0ext { },
+                                                  vaa0NonCriticalExtensions {
+                                                    ue-RadioAccessCapability-vaa0ext {
+                                                      supportOfUMRLCre-establish-via-reconfig true
+                                                    },
+                                                    vb50NonCriticalExtensions {
+                                                      ue-RadioAccessCapability-vb50ext {
+                                                        multiModeRAT-Capability { },
+                                                        supportOfCommonERGCHBasedInterferenceControl true,
+                                                        supportOfFallbackToR99PRACH true,
+                                                        physicalChannelCapability { },
+                                                        rlc-Capability { }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

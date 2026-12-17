@@ -1,0 +1,5 @@
+value NBIOT-RRC-Definitions.RRCConnectionReject-NB ::= {
+  criticalExtensions c1 : rrcConnectionReject-r13 : {
+    extendedWaitTime-r13 60
+  }
+}

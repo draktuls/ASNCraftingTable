@@ -1,0 +1,21 @@
+value NBIOT-RRC-Definitions.BCCH-DL-SCH-Message-NB ::= {
+  message c1 : systemInformation-r13 : {
+    criticalExtensions systemInformation-r13 : {
+      sib-TypeAndInfo-r13 {
+        sib32-v1700 : {
+          satelliteInfoList-r17 {
+            {
+              satelliteId-r17 12,
+              serviceInfo-r17 {
+                t-ServiceStart-r17 1
+              },
+              footprintInfo-r17 {
+                radius-r17 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 0,
+  criticality reject,
+  value RAB-AssignmentRequest: {
+    protocolIEs {
+      {
+        id 41,
+        criticality ignore,
+        value RAB-ReleaseList: {
+          {
+            {
+              id 40,
+              criticality ignore,
+              value RAB-ReleaseItem: {
+                rAB-ID '31'H -- 1 --,
+                cause radioNetwork : 1 -- rab-pre-empted --
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

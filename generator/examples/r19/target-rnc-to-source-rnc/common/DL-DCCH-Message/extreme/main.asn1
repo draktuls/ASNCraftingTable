@@ -1,0 +1,93 @@
+example DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '00000000'H,
+    rrc-MessageSequenceNumber 5
+  },
+  message mbmsModifiedServicesInformation : {
+    modifedServiceList {
+      {
+        mbms-TransmissionIdentity {
+          mbms-ServiceIdentity {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          },
+          mbms-SessionIdentity 'FF'H
+        },
+        mbms-RequiredUEAction none,
+        mbms-PreferredFrequency dcch : {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 0,
+            uarfcn-DL 1
+          }
+        },
+        continueMCCHReading TRUE
+      },
+      {
+        mbms-TransmissionIdentity {
+          mbms-ServiceIdentity {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          },
+          mbms-SessionIdentity 'FF'H
+        },
+        mbms-RequiredUEAction releasePTM-RB,
+        mbms-PreferredFrequency dcch : {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 16383,
+            uarfcn-DL 16382
+          }
+        },
+        continueMCCHReading FALSE
+      }
+    },
+    mbms-ReacquireMCCH true,
+    mbms-DynamicPersistenceLevel 4,
+    endOfModifiedMCCHInformation 16,
+    mbmsNumberOfNeighbourCells 8,
+    mbms-AllUnmodifiedPTMServices true,
+    mbms-PTMActivationTime 2046,
+    v770NonCriticalExtensions {
+      mbmsModifiedServicesInformation-v770ext {
+        modifiedServiceList {
+          {
+            mbsfnClusterFrequency 1
+          }
+        },
+        mib-ValueTag 6
+      },
+      v7c0NonCriticalExtensions {
+        mbmsModifiedServicesInformation-v7c0ext {
+          modifiedServiceList {
+            {
+              rbReleaseCause normalRelease
+            },
+            {
+              rbReleaseCause normalRelease
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

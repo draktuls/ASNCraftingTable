@@ -1,0 +1,5 @@
+-- Synthetic offline normal example; selected schema choices: tdd, minimumAllowedTFC-Number
+example TransportFormatCombinationControl ::= {
+  modeSpecificInfo tdd : { },
+  dpch-TFCS-InUplink minimumAllowedTFC-Number : 0
+}

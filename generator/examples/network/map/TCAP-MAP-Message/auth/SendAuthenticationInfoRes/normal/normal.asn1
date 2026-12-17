@@ -1,0 +1,20 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= end : {
+  dtid '214365'H -- !Ce --,
+  components {
+    basicROS : returnResult : {
+      invokeId present : 1,
+      result {
+        opcode local : 56,
+        result SendAuthenticationInfoRes: {
+          authenticationSetList tripletList : {
+            {
+              rand '112233445566778899AABBCCDDEEFF00'H,
+              sres '01020304'H,
+              kc '1122334455667788'H
+            }
+          }
+        }
+      }
+    }
+  }
+}

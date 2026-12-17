@@ -1,0 +1,5 @@
+example SystemInformationChangeIndication ::= {
+  bcch-ModificationInfo {
+    mib-ValueTag 4
+  }
+}

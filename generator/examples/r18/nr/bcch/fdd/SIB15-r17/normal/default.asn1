@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.SIB15-r17 ::= {
+  commonPLMNsWithDisasterCondition-r17 {
+    {
+      mcc {
+        0,
+        0,
+        1
+      },
+      mnc {
+        0,
+        1
+      }
+    }
+  }
+}

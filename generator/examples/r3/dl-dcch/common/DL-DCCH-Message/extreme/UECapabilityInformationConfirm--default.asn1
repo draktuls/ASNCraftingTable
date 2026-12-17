@@ -1,0 +1,10 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message ueCapabilityInformationConfirm : r3 : {
+    ueCapabilityInformationConfirm-r3 {
+      rrc-TransactionIdentifier 1
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

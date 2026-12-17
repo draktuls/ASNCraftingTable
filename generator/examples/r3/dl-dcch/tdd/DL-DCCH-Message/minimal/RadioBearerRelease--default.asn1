@@ -1,0 +1,12 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message radioBearerRelease : r3 : {
+    radioBearerRelease-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-DCH,
+      rb-InformationReleaseList {
+        1
+      },
+      modeSpecificPhysChInfo tdd : NULL
+    }
+  }
+}

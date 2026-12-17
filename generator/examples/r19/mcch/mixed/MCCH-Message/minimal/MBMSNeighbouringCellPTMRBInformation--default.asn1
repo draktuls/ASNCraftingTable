@@ -1,0 +1,13 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsNeighbouringCellPTMRBInformation : {
+    neighbouringCellIdentity 0,
+    neighbouringCellSCCPCHList {
+      {
+        secondaryCCPCH-Info 1,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 1
+        }
+      }
+    }
+  }
+}

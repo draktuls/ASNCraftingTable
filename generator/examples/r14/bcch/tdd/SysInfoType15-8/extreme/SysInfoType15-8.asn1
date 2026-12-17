@@ -1,0 +1,14 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType15-8; extreme; tdd.
+message InformationElements.SysInfoType15-8 ::= {
+  ue-positioning-GANSS-DataCipheringInfo {
+    cipheringKeyFlag '0'B,
+    cipheringSerialNumber 49151
+  },
+  ue-positioning-GANSS-realTimeIntegrity {
+    {
+      bad-ganss-satId 21,
+      bad-ganss-signalId '00'H
+    }
+  },
+  nonCriticalExtensions { }
+}

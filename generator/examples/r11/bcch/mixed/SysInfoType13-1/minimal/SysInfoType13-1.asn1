@@ -1,0 +1,5 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType13-1; minimal; fdd.
+message InformationElements.SysInfoType13-1 ::= {
+  ansi-41-RAND-Information '0'B
+}

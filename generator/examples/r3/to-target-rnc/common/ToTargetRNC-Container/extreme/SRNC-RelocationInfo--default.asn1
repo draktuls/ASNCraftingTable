@@ -1,0 +1,2404 @@
+value Internode-definitions.ToTargetRNC-Container ::= srncRelocation : r3 : {
+  sRNC-RelocationInfo-r3 {
+    stateOfRRC cell-DCH,
+    stateOfRRC-Procedure awaitRB-ReleaseComplete,
+    cipheringStatus started,
+    calculationTimeForCiphering {
+      cell-Id '0000000'H,
+      sfn 4094
+    },
+    cipheringInfoPerRB-List {
+      {
+        dl-HFN '0101010101010101010101010'B,
+        ul-HFN '11111111111111111111111'B
+      },
+      {
+        dl-HFN '1111111111111111111111'B,
+        ul-HFN '000000000000000000000'B
+      },
+      {
+        dl-HFN '111111111111111111111'B,
+        ul-HFN '00000'H
+      },
+      {
+        dl-HFN 'FFFFFF'H,
+        ul-HFN '0101010101010101010101010'B
+      }
+    },
+    count-C-List {
+      {
+        cn-DomainIdentity cs-domain,
+        count-C 'FFFFFFFF'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        count-C '00000000'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        count-C '00000000'H
+      },
+      {
+        cn-DomainIdentity ps-domain,
+        count-C 'AAAAAAAA'H
+      }
+    },
+    integrityProtectionStatus started,
+    srb-SpecificIntegrityProtInfo {
+      {
+        ul-RRC-HFN 'FFFFFFF'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 7,
+        dl-RRC-SequenceNumber 3
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 1,
+        dl-RRC-SequenceNumber 11
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 14,
+        dl-RRC-SequenceNumber 5
+      },
+      {
+        ul-RRC-HFN 'AAAAAAA'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 3,
+        dl-RRC-SequenceNumber 0
+      }
+    },
+    implementationSpecificParams 'AAAAAAAA'H,
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI 'FFFFF'H
+    },
+    c-RNTI '0000'H,
+    ue-RadioAccessCapability {
+      accessStratumReleaseIndicator r99,
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 supported : by1024
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb150,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am30
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b81920,
+          maxConvCodeBitsReceived b640,
+          turboDecodingSupport supported : b20480,
+          maxSimultaneousTransChs e8,
+          maxSimultaneousCCTrCH-Count 2,
+          maxReceivedTransportBlocks tb96,
+          maxNumberOfTFC tfc1024,
+          maxNumberOfTF tf64
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b3840,
+          maxConvCodeBitsTransmitted b3840,
+          turboEncodingSupport supported : b3840,
+          maxSimultaneousTransChs e32,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb48,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf64
+        }
+      },
+      rf-Capability {
+        fddRF-Capability {
+          ue-PowerClass 2,
+          txRxFrequencySeparation mhz174-8-205-2
+        },
+        tddRF-Capability {
+          ue-PowerClass 2,
+          radioFrequencyTDDBandList ab,
+          chipRateCapability mcps1-28
+        }
+      },
+      physicalChannelCapability {
+        fddPhysChCapability {
+          downlinkPhysChCapability {
+            maxNoDPCH-PDSCH-Codes 8,
+            maxNoPhysChBitsReceived b76800,
+            supportForSF-512 TRUE,
+            supportOfPDSCH FALSE,
+            simultaneousSCCPCH-DPCH-Reception supported : {
+              maxNoSCCPCH-RL rl1,
+              simultaneousSCCPCH-DPCH-DPDCH-Reception FALSE
+            }
+          },
+          uplinkPhysChCapability {
+            maxNoDPDCH-BitsTransmitted b57600,
+            supportOfPCPCH FALSE
+          }
+        },
+        tddPhysChCapability {
+          downlinkPhysChCapability {
+            maxTS-PerFrame 7,
+            maxPhysChPerFrame 56,
+            minimumSF sf16,
+            supportOfPDSCH FALSE,
+            maxPhysChPerTS 15
+          },
+          uplinkPhysChCapability {
+            maxTS-PerFrame 14,
+            maxPhysChPerTimeslot ts2,
+            minimumSF sf2,
+            supportOfPUSCH FALSE
+          }
+        }
+      },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM FALSE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability fdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap 'FFFF'H -- spare15 | spare14 | spare13 | spare12 | spare11 | spare10 | spare9 | spare8 | spare7 | spare6 | spare5 | spare4 | spare3 | spare2 | uea1 | uea0 --,
+        integrityProtectionAlgorithmCap 'AAAA'H -- spare15 | spare13 | spare11 | spare9 | spare7 | spare5 | spare3 | uia1 --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported networkBased,
+        supportForUE-GPS-TimingOfCellFrames TRUE,
+        supportForIPDL FALSE
+      },
+      measurementCapability {
+        downlinkCompressedMode {
+          fdd-Measurements FALSE,
+          tdd-Measurements FALSE,
+          gsm-Measurements {
+            gsm900 FALSE,
+            dcs1800 FALSE,
+            gsm1900 FALSE
+          },
+          multiCarrierMeasurements FALSE
+        },
+        uplinkCompressedMode {
+          fdd-Measurements FALSE,
+          tdd-Measurements FALSE,
+          gsm-Measurements {
+            gsm900 FALSE,
+            dcs1800 FALSE,
+            gsm1900 TRUE
+          },
+          multiCarrierMeasurements FALSE
+        }
+      }
+    },
+    ue-Positioning-LastKnownPos {
+      sfn 2047,
+      cell-id 'FFFFFFF'H,
+      positionEstimate ellipsoidPointAltitudeEllipse : {
+        latitudeSign south,
+        latitude 8388606,
+        longitude -2796203,
+        altitudeDirection depth,
+        altitude 10922,
+        uncertaintySemiMajor 1,
+        uncertaintySemiMinor 95,
+        orientationMajorAxis 44,
+        uncertaintyAltitude 126,
+        confidence 75
+      }
+    },
+    ue-RATSpecificCapability {
+      gsm : {
+        gsm-Classmark2 'FFFFFFFFFF'H,
+        gsm-Classmark3 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+      }
+    },
+    ura-Identity 'AAAA'H,
+    cn-CommonGSM-MAP-NAS-SysInfo 'FFFF'H,
+    cn-DomainInformationList {
+      {
+        cn-DomainIdentity ps-domain,
+        cn-DomainSpecificNAS-Info 'FFFFFFFFFFFFFFFF'H
+      }
+    },
+    ongoingMeasRepList {
+      {
+        measurementIdentity 8,
+        measurementCommandWithType setup : interFrequencyMeasurement : {
+          interFreqCellInfoList {
+            removedInterFreqCellList removeSomeInterFreqCells : {
+              7,
+              23
+            },
+            newInterFreqCellList {
+              {
+                interFreqCellID 1,
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 16382,
+                    uarfcn-DL 5461
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset -10,
+                  referenceTimeDifferenceToCell accuracy40 : 0,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 255
+                    },
+                    primaryCPICH-TX-Power 20,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  }
+                }
+              },
+              {
+                interFreqCellID 30,
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 4095,
+                    uarfcn-DL 0
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset 10,
+                  referenceTimeDifferenceToCell accuracy40 : 960,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 1
+                    },
+                    primaryCPICH-TX-Power -9,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  }
+                }
+              },
+              {
+                interFreqCellID 7,
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 12287,
+                    uarfcn-DL 16383
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset -7,
+                  referenceTimeDifferenceToCell accuracy40 : 480,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 510
+                    },
+                    primaryCPICH-TX-Power 49,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  }
+                }
+              }
+            },
+            cellsForInterFreqMeasList {
+              0
+            }
+          },
+          interFreqMeasQuantity {
+            reportingCriteria interFreqReportingCriteria : {
+              filterCoefficient fc3,
+              modeSpecificInfo fdd : {
+                freqQualityEstimateQuantity-FDD cpich-Ec-N0
+              }
+            }
+          },
+          interFreqReportingQuantity {
+            utra-Carrier-RSSI FALSE,
+            frequencyQualityEstimate FALSE,
+            nonFreqRelatedQuantities {
+              dummy noReport,
+              cellIdentity-reportingIndicator TRUE,
+              cellSynchronisationInfoReportingIndicator TRUE,
+              modeSpecificInfo fdd : {
+                cpich-Ec-N0-reportingIndicator FALSE,
+                cpich-RSCP-reportingIndicator FALSE,
+                pathloss-reportingIndicator FALSE
+              }
+            }
+          },
+          measurementValidity {
+            ue-State cell-DCH
+          },
+          interFreqSetUpdate onWithNoReporting : NULL,
+          reportCriteria periodicalReportingCriteria : {
+            periodicalReportingCriteria {
+              reportingAmount ra64,
+              reportingInterval ril1
+            },
+            reportingCellStatus withinActiveSet : e2
+          }
+        },
+        measurementReportingMode {
+          measurementReportTransferMode acknowledgedModeRLC,
+          periodicalOrEventTrigger eventTrigger
+        },
+        additionalMeasurementID-List {
+          2,
+          15
+        }
+      }
+    },
+    predefinedConfigStatusList {
+      other : storedWithDifferentValueTag : 14,
+      other : storedWithDifferentValueTag : 3,
+      other : storedWithDifferentValueTag : 11,
+      other : storedWithDifferentValueTag : 5,
+      other : storedWithDifferentValueTag : 0,
+      other : storedWithDifferentValueTag : 15,
+      other : storedWithDifferentValueTag : 7,
+      other : storedWithDifferentValueTag : 1,
+      other : storedWithDifferentValueTag : 14,
+      other : storedWithDifferentValueTag : 3,
+      other : storedWithDifferentValueTag : 11,
+      other : storedWithDifferentValueTag : 5,
+      other : storedWithDifferentValueTag : 0,
+      other : storedWithDifferentValueTag : 15,
+      other : storedWithDifferentValueTag : 7,
+      other : storedWithDifferentValueTag : 1
+    },
+    srb-InformationList {
+      {
+        rb-Identity 8,
+        rlc-InfoChoice rlc-Info : {
+          ul-RLC-Mode ul-AM-RLC-Mode : {
+            transmissionRLC-Discard noDiscard : dat2,
+            transmissionWindowSize tw4095,
+            timerRST tr50,
+            max-RST rst24,
+            pollingInfo {
+              timerPollProhibit tpp20,
+              timerPoll tp220,
+              poll-PDU pdu4,
+              poll-SDU sdu4,
+              lastTransmissionPDU-Poll TRUE,
+              lastRetransmissionPDU-Poll FALSE,
+              pollWindow pw50,
+              timerPollPeriodic tper200
+            }
+          },
+          dl-RLC-Mode dl-AM-RLC-Mode : {
+            inSequenceDelivery TRUE,
+            receivingWindowSize rw8,
+            dl-RLC-StatusInfo {
+              timerStatusProhibit tsp320,
+              missingPDU-Indicator FALSE,
+              timerStatusPeriodic tsp200
+            }
+          }
+        },
+        rb-MappingInfo {
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 24,
+              logicalChannelIdentity 11,
+              rlc-SizeList explicitList : {
+                {
+                  rlc-SizeIndex 24
+                },
+                {
+                  rlc-SizeIndex 11
+                },
+                {
+                  rlc-SizeIndex 1
+                }
+              },
+              mac-LogicalChannelPriority 8
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch-and-dsch : {
+                  dch-transport-ch-id 2,
+                  dsch-transport-ch-id 16
+                },
+                logicalChannelIdentity 5
+              }
+            }
+          },
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 11,
+              logicalChannelIdentity 5,
+              rlc-SizeList explicitList : {
+                {
+                  rlc-SizeIndex 24
+                },
+                {
+                  rlc-SizeIndex 11
+                }
+              },
+              mac-LogicalChannelPriority 4
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch-and-dsch : {
+                  dch-transport-ch-id 2,
+                  dsch-transport-ch-id 16
+                },
+                logicalChannelIdentity 5
+              },
+              {
+                dl-TransportChannelType dch-and-dsch : {
+                  dch-transport-ch-id 31,
+                  dsch-transport-ch-id 2
+                },
+                logicalChannelIdentity 1
+              }
+            }
+          },
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 1,
+              logicalChannelIdentity 1,
+              rlc-SizeList explicitList : {
+                {
+                  rlc-SizeIndex 24
+                }
+              },
+              mac-LogicalChannelPriority 2
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch-and-dsch : {
+                  dch-transport-ch-id 2,
+                  dsch-transport-ch-id 16
+                },
+                logicalChannelIdentity 5
+              }
+            }
+          }
+        }
+      }
+    },
+    rab-InformationList {
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '00'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator 'F'H,
+          re-EstablishmentTimer useT314
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 32,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat2,
+                transmissionWindowSize tw3584,
+                timerRST tr1000,
+                max-RST rst6,
+                pollingInfo {
+                  timerPollProhibit tpp320,
+                  timerPoll tp480,
+                  poll-PDU pdu2,
+                  poll-SDU sdu4,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw60,
+                  timerPollPeriodic tper750
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw512,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp950,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp100
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 16,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat35,
+                transmissionWindowSize tw32,
+                timerRST tr400,
+                max-RST rst1,
+                pollingInfo {
+                  timerPollProhibit tpp20,
+                  timerPoll tp220,
+                  poll-PDU pdu64,
+                  poll-SDU sdu16,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw90,
+                  timerPollPeriodic tper300
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw8,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp160,
+                  missingPDU-Indicator TRUE,
+                  timerStatusPeriodic tsp2000
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 32,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 1,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    },
+                    {
+                      rlc-SizeIndex 16
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  },
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 11,
+                      dsch-transport-ch-id 31
+                    },
+                    logicalChannelIdentity 4
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 2,
+                  logicalChannelIdentity 15,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 2,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header absent,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 2,
+                    f-MAX-TIME 255,
+                    max-HEADER 65534,
+                    tcp-SPACE 129,
+                    non-TCP-SPACE 65534,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat4,
+                transmissionWindowSize tw2047,
+                timerRST tr100,
+                max-RST rst32,
+                pollingInfo {
+                  timerPollProhibit tpp950,
+                  timerPoll tp10,
+                  poll-PDU pdu2,
+                  poll-SDU sdu1,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw70,
+                  timerPollPeriodic tper100
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw3584,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp480,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp400
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 32,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity ps-domain,
+          nas-Synchronisation-Indicator 'F'H,
+          re-EstablishmentTimer useT314
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 32,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat2,
+                transmissionWindowSize tw3584,
+                timerRST tr1000,
+                max-RST rst6,
+                pollingInfo {
+                  timerPollProhibit tpp320,
+                  timerPoll tp480,
+                  poll-PDU pdu2,
+                  poll-SDU sdu4,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw60,
+                  timerPollPeriodic tper750
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw512,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp950,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp100
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '00'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator 'F'H,
+          re-EstablishmentTimer useT315
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 32,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat2,
+                transmissionWindowSize tw3584,
+                timerRST tr1000,
+                max-RST rst6,
+                pollingInfo {
+                  timerPollProhibit tpp320,
+                  timerPoll tp480,
+                  poll-PDU pdu2,
+                  poll-SDU sdu4,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw60,
+                  timerPollPeriodic tper750
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw512,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp950,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp100
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 16,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat35,
+                transmissionWindowSize tw32,
+                timerRST tr400,
+                max-RST rst1,
+                pollingInfo {
+                  timerPollProhibit tpp20,
+                  timerPoll tp220,
+                  poll-PDU pdu64,
+                  poll-SDU sdu16,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw90,
+                  timerPollPeriodic tper300
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw8,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp160,
+                  missingPDU-Indicator TRUE,
+                  timerStatusPeriodic tsp2000
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 32,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 1,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    },
+                    {
+                      rlc-SizeIndex 16
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  },
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 11,
+                      dsch-transport-ch-id 31
+                    },
+                    logicalChannelIdentity 4
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 2,
+                  logicalChannelIdentity 15,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 2,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header absent,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 2,
+                    f-MAX-TIME 255,
+                    max-HEADER 65534,
+                    tcp-SPACE 129,
+                    non-TCP-SPACE 65534,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat4,
+                transmissionWindowSize tw2047,
+                timerRST tr100,
+                max-RST rst32,
+                pollingInfo {
+                  timerPollProhibit tpp950,
+                  timerPoll tp10,
+                  poll-PDU pdu2,
+                  poll-SDU sdu1,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw70,
+                  timerPollPeriodic tper100
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw3584,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp480,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp400
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 32,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '00'H,
+          cn-DomainIdentity ps-domain,
+          nas-Synchronisation-Indicator '0'H,
+          re-EstablishmentTimer useT314
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 32,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat2,
+                transmissionWindowSize tw3584,
+                timerRST tr1000,
+                max-RST rst6,
+                pollingInfo {
+                  timerPollProhibit tpp320,
+                  timerPoll tp480,
+                  poll-PDU pdu2,
+                  poll-SDU sdu4,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE,
+                  pollWindow pw60,
+                  timerPollPeriodic tper750
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw512,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp950,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp100
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 16,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat35,
+                transmissionWindowSize tw32,
+                timerRST tr400,
+                max-RST rst1,
+                pollingInfo {
+                  timerPollProhibit tpp20,
+                  timerPoll tp220,
+                  poll-PDU pdu64,
+                  poll-SDU sdu16,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw90,
+                  timerPollPeriodic tper300
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw8,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp160,
+                  missingPDU-Indicator TRUE,
+                  timerStatusPeriodic tsp2000
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 32,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 1,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    },
+                    {
+                      rlc-SizeIndex 32
+                    },
+                    {
+                      rlc-SizeIndex 16
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  },
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 11,
+                      dsch-transport-ch-id 31
+                    },
+                    logicalChannelIdentity 4
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 2,
+                  logicalChannelIdentity 15,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 1
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 24,
+                      dsch-transport-ch-id 2
+                    },
+                    logicalChannelIdentity 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ul-CommonTransChInfo {
+      tfc-Subset allowedTFC-List : {
+        511,
+        1
+      },
+      prach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 14
+                },
+                gainFactorBetaD 11,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 10
+            }
+          }
+        }
+      },
+      modeSpecificInfo fdd : {
+        ul-TFCS normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 1,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo fdd : {
+                    gainFactorBetaC 0
+                  },
+                  gainFactorBetaD 1,
+                  referenceTFC-ID 0
+                },
+                powerOffsetPp-m -4
+              }
+            }
+          }
+        }
+      }
+    },
+    ul-TransChInfoList {
+      {
+        ul-TransportChannelType dch,
+        transportChannelIdentity 1,
+        transportFormatSet dedicatedTransChTFS : {
+          tti tti10 : {
+            {
+              rlc-Size bitMode : sizeType2 : {
+                part1 11,
+                part2 3
+              },
+              numberOfTbSizeList {
+                small : 3,
+                small : 16
+              },
+              logicalChannelList explicitList : {
+                {
+                  rb-Identity 2,
+                  logChOfRb 0
+                },
+                {
+                  rb-Identity 31,
+                  logChOfRb 0
+                }
+              }
+            },
+            {
+              rlc-Size bitMode : sizeType2 : {
+                part1 5,
+                part2 1
+              },
+              numberOfTbSizeList {
+                small : 3,
+                small : 16
+              },
+              logicalChannelList explicitList : {
+                {
+                  rb-Identity 2,
+                  logChOfRb 0
+                }
+              }
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType convolutional : half,
+            rateMatchingAttribute 1,
+            crc-Size crc16
+          }
+        }
+      }
+    },
+    modeSpecificInfo fdd : {
+      cpch-SetID 1,
+      transChDRAC-Info {
+        {
+          transmissionTimeValidity 86,
+          timeDurationBeforeRetry 64,
+          drac-ClassIdentity 4
+        },
+        {
+          transmissionTimeValidity 1,
+          timeDurationBeforeRetry 192,
+          drac-ClassIdentity 2
+        },
+        {
+          transmissionTimeValidity 256,
+          timeDurationBeforeRetry 86,
+          drac-ClassIdentity 7
+        }
+      }
+    },
+    dl-CommonTransChInfo {
+      sccpch-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 1,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -2
+            }
+          },
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 14,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m 6
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 15
+                },
+                gainFactorBetaD 3,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 0
+            }
+          }
+        }
+      },
+      modeSpecificInfo fdd : {
+        dl-Parameters dl-DCH-TFCS : normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 1,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo fdd : {
+                    gainFactorBetaC 11
+                  },
+                  gainFactorBetaD 1,
+                  referenceTFC-ID 1
+                },
+                powerOffsetPp-m 6
+              }
+            },
+            {
+              ctfc2 1,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo fdd : {
+                    gainFactorBetaC 5
+                  },
+                  gainFactorBetaD 14,
+                  referenceTFC-ID 2
+                },
+                powerOffsetPp-m 0
+              }
+            }
+          }
+        }
+      }
+    },
+    dl-TransChInfoList {
+      {
+        dl-TransportChannelType dch,
+        dl-transportChannelIdentity 32,
+        tfs-SignallingMode sameAsULTrCH : {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 24
+        },
+        dch-QualityTarget {
+          bler-QualityValue 0
+        }
+      },
+      {
+        dl-TransportChannelType dsch,
+        dl-transportChannelIdentity 16,
+        tfs-SignallingMode sameAsULTrCH : {
+          ul-TransportChannelType usch,
+          ul-TransportChannelIdentity 11
+        },
+        dch-QualityTarget {
+          bler-QualityValue -32
+        }
+      },
+      {
+        dl-TransportChannelType dch,
+        dl-transportChannelIdentity 2,
+        tfs-SignallingMode sameAsULTrCH : {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 1
+        },
+        dch-QualityTarget {
+          bler-QualityValue -62
+        }
+      },
+      {
+        dl-TransportChannelType dsch,
+        dl-transportChannelIdentity 31,
+        tfs-SignallingMode sameAsULTrCH : {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 32
+        },
+        dch-QualityTarget {
+          bler-QualityValue -1
+        }
+      }
+    },
+    measurementReport {
+      measurementIdentity 8,
+      measuredResults ue-positioning-MeasuredResults : {
+        ue-positioning-OTDOA-Measurement {
+          sfn 1023,
+          modeSpecificInfo fdd : {
+            referenceCellIDentity {
+              primaryScramblingCode 1
+            },
+            ue-RX-TX-TimeDifferenceType2Info {
+              ue-RX-TX-TimeDifferenceType2 8190,
+              neighbourQuality {
+                uE-Positioning-OTDOA-Quality {
+                  stdResolution '00'B,
+                  numberOfOTDOA-Measurements '111'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              }
+            }
+          },
+          neighbourList {
+            {
+              modeSpecificInfo fdd : {
+                neighbourIdentity {
+                  primaryScramblingCode 383
+                },
+                uE-RX-TX-TimeDifferenceType2Info {
+                  ue-RX-TX-TimeDifferenceType2 8190,
+                  neighbourQuality {
+                    uE-Positioning-OTDOA-Quality {
+                      stdResolution '11'B,
+                      numberOfOTDOA-Measurements '000'B,
+                      stdOfOTDOA-Measurements '11111'B
+                    }
+                  }
+                }
+              },
+              neighbourQuality {
+                uE-Positioning-OTDOA-Quality {
+                  stdResolution '00'B,
+                  numberOfOTDOA-Measurements '010'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              },
+              sfn-SFN-ObsTimeDifference2 65534
+            },
+            {
+              modeSpecificInfo fdd : {
+                neighbourIdentity {
+                  primaryScramblingCode 170
+                },
+                uE-RX-TX-TimeDifferenceType2Info {
+                  ue-RX-TX-TimeDifferenceType2 2047,
+                  neighbourQuality {
+                    uE-Positioning-OTDOA-Quality {
+                      stdResolution '11'B,
+                      numberOfOTDOA-Measurements '111'B,
+                      stdOfOTDOA-Measurements '11111'B
+                    }
+                  }
+                }
+              },
+              neighbourQuality {
+                uE-Positioning-OTDOA-Quality {
+                  stdResolution '10'B,
+                  numberOfOTDOA-Measurements '111'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              },
+              sfn-SFN-ObsTimeDifference2 16383
+            },
+            {
+              modeSpecificInfo fdd : {
+                neighbourIdentity {
+                  primaryScramblingCode 0
+                },
+                uE-RX-TX-TimeDifferenceType2Info {
+                  ue-RX-TX-TimeDifferenceType2 6143,
+                  neighbourQuality {
+                    uE-Positioning-OTDOA-Quality {
+                      stdResolution '11'B,
+                      numberOfOTDOA-Measurements '000'B,
+                      stdOfOTDOA-Measurements '00000'B
+                    }
+                  }
+                }
+              },
+              neighbourQuality {
+                uE-Positioning-OTDOA-Quality {
+                  stdResolution '11'B,
+                  numberOfOTDOA-Measurements '111'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              },
+              sfn-SFN-ObsTimeDifference2 49151
+            }
+          }
+        },
+        ue-positioning-PositionEstimateInfo {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 12287,
+              ls-part 4294967294
+            },
+            modeSpecificInfo fdd : {
+              referenceIdentity {
+                primaryScramblingCode 511
+              }
+            },
+            sfn 1023
+          },
+          positionEstimate ellipsoidPointAltitudeEllipse : {
+            latitudeSign north,
+            latitude 8388606,
+            longitude -2796203,
+            altitudeDirection height,
+            altitude 32766,
+            uncertaintySemiMajor 127,
+            uncertaintySemiMinor 126,
+            orientationMajorAxis 22,
+            uncertaintyAltitude 126,
+            confidence 0
+          }
+        },
+        ue-positioning-GPS-Measurement {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 1,
+              ls-part 0
+            },
+            modeSpecificInfo fdd : {
+              referenceIdentity {
+                primaryScramblingCode 510
+              }
+            },
+            sfn 4094
+          },
+          gps-MeasurementParamList {
+            {
+              satelliteID 0,
+              c-N0 15,
+              doppler -32767,
+              wholeGPS-Chips 0,
+              fractionalGPS-Chips 255,
+              multipathIndicator nm,
+              pseudorangeRMS-Error 15
+            },
+            {
+              satelliteID 63,
+              c-N0 47,
+              doppler 32767,
+              wholeGPS-Chips 1022,
+              fractionalGPS-Chips 767,
+              multipathIndicator medium,
+              pseudorangeRMS-Error 47
+            },
+            {
+              satelliteID 31,
+              c-N0 21,
+              doppler -16384,
+              wholeGPS-Chips 511,
+              fractionalGPS-Chips 341,
+              multipathIndicator low,
+              pseudorangeRMS-Error 21
+            },
+            {
+              satelliteID 1,
+              c-N0 0,
+              doppler 16384,
+              wholeGPS-Chips 1,
+              fractionalGPS-Chips 0,
+              multipathIndicator nm,
+              pseudorangeRMS-Error 0
+            }
+          }
+        },
+        ue-positioning-Error {
+          errorReason notEnoughGPS-Satellites,
+          ue-positioning-GPS-additionalAssistanceDataRequest {
+            almanacRequest FALSE,
+            utcModelRequest FALSE,
+            ionosphericModelRequest FALSE,
+            navigationModelRequest TRUE,
+            dgpsCorrectionsRequest TRUE,
+            referenceLocationRequest TRUE,
+            referenceTimeRequest TRUE,
+            aquisitionAssistanceRequest FALSE,
+            realTimeIntegrityRequest FALSE,
+            navModelAddDataRequest {
+              gps-Week 511,
+              gps-Toe 85,
+              tToeLimit 5,
+              satDataList {
+                {
+                  satID 0,
+                  iode 254
+                }
+              }
+            }
+          }
+        }
+      },
+      measuredResultsOnRACH {
+        currentCell {
+          modeSpecificInfo fdd : {
+            measurementQuantity cpich-Ec-N0 : 62
+          }
+        },
+        monitoredCells {
+          {
+            sfn-SFN-ObsTimeDifference type1 : 12582911,
+            modeSpecificInfo fdd : {
+              primaryCPICH-Info {
+                primaryScramblingCode 383
+              },
+              measurementQuantity cpich-Ec-N0 : 1
+            }
+          }
+        }
+      },
+      additionalMeasuredResults {
+        ue-positioning-MeasuredResults : {
+          ue-positioning-OTDOA-Measurement {
+            sfn 4095,
+            modeSpecificInfo fdd : {
+              referenceCellIDentity {
+                primaryScramblingCode 0
+              },
+              ue-RX-TX-TimeDifferenceType2Info {
+                ue-RX-TX-TimeDifferenceType2 8190,
+                neighbourQuality {
+                  uE-Positioning-OTDOA-Quality {
+                    stdResolution '00'B,
+                    numberOfOTDOA-Measurements '111'B,
+                    stdOfOTDOA-Measurements '11111'B
+                  }
+                }
+              }
+            },
+            neighbourList {
+              {
+                modeSpecificInfo fdd : {
+                  neighbourIdentity {
+                    primaryScramblingCode 170
+                  },
+                  uE-RX-TX-TimeDifferenceType2Info {
+                    ue-RX-TX-TimeDifferenceType2 2047,
+                    neighbourQuality {
+                      uE-Positioning-OTDOA-Quality {
+                        stdResolution '11'B,
+                        numberOfOTDOA-Measurements '111'B,
+                        stdOfOTDOA-Measurements '00000'B
+                      }
+                    }
+                  }
+                },
+                neighbourQuality {
+                  uE-Positioning-OTDOA-Quality {
+                    stdResolution '00'B,
+                    numberOfOTDOA-Measurements '010'B,
+                    stdOfOTDOA-Measurements '00000'B
+                  }
+                },
+                sfn-SFN-ObsTimeDifference2 49151
+              },
+              {
+                modeSpecificInfo fdd : {
+                  neighbourIdentity {
+                    primaryScramblingCode 0
+                  },
+                  uE-RX-TX-TimeDifferenceType2Info {
+                    ue-RX-TX-TimeDifferenceType2 6143,
+                    neighbourQuality {
+                      uE-Positioning-OTDOA-Quality {
+                        stdResolution '11'B,
+                        numberOfOTDOA-Measurements '000'B,
+                        stdOfOTDOA-Measurements '11111'B
+                      }
+                    }
+                  }
+                },
+                neighbourQuality {
+                  uE-Positioning-OTDOA-Quality {
+                    stdResolution '10'B,
+                    numberOfOTDOA-Measurements '111'B,
+                    stdOfOTDOA-Measurements '01010'B
+                  }
+                },
+                sfn-SFN-ObsTimeDifference2 21845
+              }
+            }
+          },
+          ue-positioning-PositionEstimateInfo {
+            referenceTime utran-GPSReferenceTimeResult : {
+              ue-GPSTimingOfCell {
+                ms-part 8191,
+                ls-part 4294967294
+              },
+              modeSpecificInfo fdd : {
+                referenceIdentity {
+                  primaryScramblingCode 255
+                }
+              },
+              sfn 1
+            },
+            positionEstimate ellipsoidPointAltitudeEllipse : {
+              latitudeSign north,
+              latitude 8388607,
+              longitude -4194305,
+              altitudeDirection height,
+              altitude 8191,
+              uncertaintySemiMajor 95,
+              uncertaintySemiMinor 126,
+              orientationMajorAxis 1,
+              uncertaintyAltitude 127,
+              confidence 100
+            }
+          },
+          ue-positioning-GPS-Measurement {
+            referenceTime utran-GPSReferenceTimeResult : {
+              ue-GPSTimingOfCell {
+                ms-part 0,
+                ls-part 3221225471
+              },
+              modeSpecificInfo fdd : {
+                referenceIdentity {
+                  primaryScramblingCode 1
+                }
+              },
+              sfn 4095
+            },
+            gps-MeasurementParamList {
+              {
+                satelliteID 0,
+                c-N0 21,
+                doppler 32767,
+                wholeGPS-Chips 340,
+                fractionalGPS-Chips 767,
+                multipathIndicator low,
+                pseudorangeRMS-Error 15
+              }
+            }
+          },
+          ue-positioning-Error {
+            errorReason notEnoughGPS-Satellites,
+            ue-positioning-GPS-additionalAssistanceDataRequest {
+              almanacRequest FALSE,
+              utcModelRequest FALSE,
+              ionosphericModelRequest FALSE,
+              navigationModelRequest FALSE,
+              dgpsCorrectionsRequest TRUE,
+              referenceLocationRequest FALSE,
+              referenceTimeRequest TRUE,
+              aquisitionAssistanceRequest FALSE,
+              realTimeIntegrityRequest FALSE,
+              navModelAddDataRequest {
+                gps-Week 0,
+                gps-Toe 255,
+                tToeLimit 3,
+                satDataList {
+                  {
+                    satID 15,
+                    iode 254
+                  },
+                  {
+                    satID 47,
+                    iode 63
+                  },
+                  {
+                    satID 21,
+                    iode 191
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      eventResults intraFreqEventResults : {
+        eventID e1i,
+        cellMeasurementEventResults fdd : {
+          {
+            primaryScramblingCode 510
+          },
+          {
+            primaryScramblingCode 127
+          }
+        }
+      },
+      v390nonCriticalExtensions {
+        measurementReport-v390ext {
+          measuredResults-v390ext {
+            ue-positioning-MeasuredResults-v390ext {
+              ue-Positioning-OTDOA-Measurement-v390ext {
+                neighbourList-v390ext {
+                  {
+                    modeSpecificInfo fdd : {
+                      frequencyInfo {
+                        modeSpecificInfo fdd : {
+                          uarfcn-UL 8191,
+                          uarfcn-DL 12287
+                        }
+                      }
+                    }
+                  },
+                  {
+                    modeSpecificInfo fdd : {
+                      frequencyInfo {
+                        modeSpecificInfo fdd : {
+                          uarfcn-UL 1,
+                          uarfcn-DL 5461
+                        }
+                      }
+                    }
+                  },
+                  {
+                    modeSpecificInfo fdd : {
+                      frequencyInfo {
+                        modeSpecificInfo fdd : {
+                          uarfcn-UL 16382,
+                          uarfcn-DL 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        laterNonCriticalExtensions {
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  },
+  v380NonCriticalExtensions {
+    sRNC-RelocationInfo-v380ext {
+      cn-DomainIdentity cs-domain,
+      cipheringStatusList {
+        {
+          cn-DomainIdentity cs-domain,
+          cipheringStatus started
+        },
+        {
+          cn-DomainIdentity ps-domain,
+          cipheringStatus started
+        },
+        {
+          cn-DomainIdentity cs-domain,
+          cipheringStatus started
+        }
+      }
+    },
+    v390NonCriticalExtensions {
+      sRNC-RelocationInfo-v390ext {
+        cn-DomainInformationList-v390ext {
+          {
+            cn-DRX-CycleLengthCoeff 7
+          }
+        },
+        ue-RadioAccessCapability-v370ext {
+          ue-RadioAccessCapabBandFDDList {
+            {
+              radioFrequencyBandFDD fdd2100,
+              fddRF-Capability {
+                ue-PowerClass class2,
+                txRxFrequencySeparation mhz174-8-205-2
+              },
+              measurementCapability {
+                compressedModeMeasCapabFDDList {
+                  {
+                    radioFrequencyBandFDD fdd2100,
+                    dl-MeasurementsFDD TRUE,
+                    ul-MeasurementsFDD FALSE
+                  },
+                  {
+                    radioFrequencyBandFDD fdd2100,
+                    dl-MeasurementsFDD FALSE,
+                    ul-MeasurementsFDD FALSE
+                  },
+                  {
+                    radioFrequencyBandFDD fdd1900,
+                    dl-MeasurementsFDD TRUE,
+                    ul-MeasurementsFDD TRUE
+                  },
+                  {
+                    radioFrequencyBandFDD fdd2100,
+                    dl-MeasurementsFDD FALSE,
+                    ul-MeasurementsFDD FALSE
+                  }
+                },
+                compressedModeMeasCapabTDDList {
+                  {
+                    radioFrequencyBandTDD b,
+                    dl-MeasurementsTDD FALSE,
+                    ul-MeasurementsTDD FALSE
+                  },
+                  {
+                    radioFrequencyBandTDD b,
+                    dl-MeasurementsTDD FALSE,
+                    ul-MeasurementsTDD FALSE
+                  },
+                  {
+                    radioFrequencyBandTDD b,
+                    dl-MeasurementsTDD FALSE,
+                    ul-MeasurementsTDD TRUE
+                  }
+                },
+                compressedModeMeasCapabGSMList {
+                  {
+                    radioFrequencyBandGSM gsm900P,
+                    dl-MeasurementsGSM FALSE,
+                    ul-MeasurementsGSM FALSE
+                  },
+                  {
+                    radioFrequencyBandGSM gsm480,
+                    dl-MeasurementsGSM FALSE,
+                    ul-MeasurementsGSM FALSE
+                  },
+                  {
+                    radioFrequencyBandGSM gsm1800,
+                    dl-MeasurementsGSM FALSE,
+                    ul-MeasurementsGSM FALSE
+                  }
+                },
+                compressedModeMeasCapabMC {
+                  dl-MeasurementsMC FALSE,
+                  ul-MeasurementsMC FALSE
+                }
+              }
+            }
+          }
+        },
+        ue-RadioAccessCapability-v380ext {
+          ue-PositioningCapabilityExt-v380 {
+            rx-tx-TimeDifferenceType2Capable TRUE
+          }
+        },
+        dl-PhysChCapabilityFDD-v380ext {
+          supportOfDedicatedPilotsForChEstimation true
+        },
+        failureCauseWithProtErr protocolError : {
+          diagnosticsType type1 : {
+            protocolErrorCause messageTypeNonexistent
+          }
+        }
+      },
+      v3a0NonCriticalExtensions {
+        sRNC-RelocationInfo-v3a0ext {
+          cipheringInfoForSRB1-v3a0ext {
+            dl-UM-SN '1111111'B
+          },
+          ue-RadioAccessCapability-v3a0ext {
+            ue-PositioningCapabilityExt-v3a0 {
+              validity-CellPCH-UraPCH true
+            }
+          },
+          startValueForCiphering-v3a0ext 'FFFFF'H
+        },
+        v3b0NonCriticalExtensions {
+          sRNC-RelocationInfo-v3b0ext {
+            cn-DomainIdentity cs-domain,
+            startValueForCiphering-v3b0ext {
+              {
+                cn-DomainIdentity cs-domain,
+                start-Value 'FFFFF'H
+              },
+              {
+                cn-DomainIdentity cs-domain,
+                start-Value '00000'H
+              },
+              {
+                cn-DomainIdentity cs-domain,
+                start-Value '00000'H
+              }
+            }
+          },
+          v3c0NonCriticalExtensions {
+            sRNC-RelocationInfo-v3c0ext {
+              rb-IdentityForHOMessage 2
+            },
+            laterNonCriticalExtensions {
+              sRNC-RelocationInfo-v3d0ext {
+                uESpecificBehaviourInformation1idle 'F'H,
+                uESpecificBehaviourInformation1interRAT '00'H
+              },
+              v3g0NonCriticalExtensions {
+                sRNC-RelocationInfo-v3g0ext {
+                  ue-RadioAccessCapability-v3g0ext {
+                    ue-PositioningCapabilityExt-v3g0 {
+                      sfn-sfnType2Capability true
+                    }
+                  }
+                },
+                nonCriticalExtensions { }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

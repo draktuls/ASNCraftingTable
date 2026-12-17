@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message uplinkDirectTransfer : {
+    cn-DomainIdentity ps-domain,
+    nas-Message '080102'H
+  }
+}

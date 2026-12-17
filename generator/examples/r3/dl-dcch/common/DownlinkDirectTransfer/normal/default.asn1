@@ -1,0 +1,7 @@
+example DownlinkDirectTransfer ::= r3 : {
+  downlinkDirectTransfer-r3 {
+    rrc-TransactionIdentifier 0,
+    cn-DomainIdentity cs-domain,
+    nas-Message '00'H
+  }
+}

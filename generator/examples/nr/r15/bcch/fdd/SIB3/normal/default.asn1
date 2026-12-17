@@ -1,0 +1,8 @@
+value NR-RRC-Definitions.SIB3 ::= {
+  intraFreqNeighCellList {
+    {
+      physCellId 42,
+      q-OffsetCell dB0
+    }
+  }
+}

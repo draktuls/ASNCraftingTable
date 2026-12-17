@@ -1,0 +1,11 @@
+example MeasurementReport ::= {
+  measurementIdentity 8,
+  measuredResults intraFreqMeasuredResultsList : {
+    {
+      modeSpecificInfo tdd : {
+        cellParametersID 21,
+        primaryCCPCH-RSCP 70
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+value NBIOT-RRC-Definitions.DL-CCCH-Message-NB ::= {
+  message c1 : rrcConnectionSetup-r13 : {
+    rrc-TransactionIdentifier 3,
+    criticalExtensions c1 : rrcConnectionSetup-r13 : {
+      radioResourceConfigDedicated-r13 {
+        srb-ToAddModList-r13 {
+          {
+            rlc-Config-r13 defaultValue : NULL,
+            logicalChannelConfig-r13 defaultValue : NULL
+          }
+        }
+      }
+    }
+  }
+}

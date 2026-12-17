@@ -1,0 +1,2 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType11ter; normal; fdd.
+message InformationElements.SysInfoType11ter ::= { }

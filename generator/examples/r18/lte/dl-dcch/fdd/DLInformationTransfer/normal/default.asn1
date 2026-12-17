@@ -1,0 +1,6 @@
+value EUTRA-RRC-Definitions.DLInformationTransfer ::= {
+  rrc-TransactionIdentifier 3,
+  criticalExtensions c1 : dlInformationTransfer-r8 : {
+    dedicatedInfoType dedicatedInfoNAS : '075504'H
+  }
+}

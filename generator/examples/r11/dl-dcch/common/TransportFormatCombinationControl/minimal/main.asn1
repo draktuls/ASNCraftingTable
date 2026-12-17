@@ -1,0 +1,4 @@
+example TransportFormatCombinationControl ::= {
+  modeSpecificInfo fdd : NULL,
+  dpch-TFCS-InUplink minimumAllowedTFC-Number : 0
+}

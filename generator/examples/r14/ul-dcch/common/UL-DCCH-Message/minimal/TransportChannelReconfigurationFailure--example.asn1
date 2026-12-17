@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message transportChannelReconfigurationFailure : {
+    rrc-TransactionIdentifier 0,
+    failureCause configurationUnsupported : NULL
+  }
+}

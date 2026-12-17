@@ -1,0 +1,11 @@
+example SignallingConnectionReleaseIndication ::= {
+  cn-DomainIdentity ps-domain,
+  laterNonCriticalExtensions {
+    v860nonCriticalExtentions {
+      signallingConnectionReleaseIndication-v860ext {
+        signallingConnectionReleaseIndicationCause anyOtherCause
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

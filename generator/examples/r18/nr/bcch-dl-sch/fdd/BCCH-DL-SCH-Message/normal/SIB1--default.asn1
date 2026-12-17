@@ -1,0 +1,113 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformationBlockType1 : {
+    cellAccessRelatedInfo {
+      plmn-IdentityInfoList {
+        {
+          plmn-IdentityList {
+            {
+              mcc {
+                0,
+                0,
+                1
+              },
+              mnc {
+                0,
+                1
+              }
+            }
+          },
+          trackingAreaCode '123456'H,
+          cellIdentity '123456789'H,
+          cellReservedForOperatorUse notReserved
+        }
+      }
+    },
+    si-SchedulingInfo {
+      schedulingInfoList {
+        {
+          si-BroadcastStatus broadcasting,
+          si-Periodicity rf16,
+          sib-MappingInfo {
+            {
+              type sibType2
+            },
+            {
+              type sibType3
+            }
+          }
+        },
+        {
+          si-BroadcastStatus notBroadcasting,
+          si-Periodicity rf32,
+          sib-MappingInfo {
+            {
+              type sibType4
+            }
+          }
+        }
+      },
+      si-WindowLength s20
+    },
+    servingCellConfigCommon {
+      downlinkConfigCommon {
+        frequencyInfoDL {
+          frequencyBandList {
+            {
+              freqBandIndicatorNR 3
+            }
+          },
+          offsetToPointA 0,
+          scs-SpecificCarrierList {
+            {
+              offsetToCarrier 0,
+              subcarrierSpacing kHz15,
+              carrierBandwidth 52
+            }
+          }
+        },
+        initialDownlinkBWP {
+          genericParameters {
+            locationAndBandwidth 14025,
+            subcarrierSpacing kHz15
+          }
+        },
+        bcch-Config {
+          modificationPeriodCoeff n4
+        },
+        pcch-Config {
+          defaultPagingCycle rf64,
+          nAndPagingFrameOffset oneT : NULL,
+          ns two
+        }
+      },
+      uplinkConfigCommon {
+        frequencyInfoUL {
+          frequencyBandList {
+            {
+              freqBandIndicatorNR 3
+            }
+          },
+          scs-SpecificCarrierList {
+            {
+              offsetToCarrier 0,
+              subcarrierSpacing kHz15,
+              carrierBandwidth 52
+            }
+          }
+        },
+        initialUplinkBWP {
+          genericParameters {
+            locationAndBandwidth 14025,
+            subcarrierSpacing kHz15
+          }
+        },
+        timeAlignmentTimerCommon ms1920
+      },
+      ssb-PositionsInBurst {
+        inOneGroup '80'H
+      },
+      ssb-PeriodicityServingCell ms20,
+      ss-PBCH-BlockPower -20
+    }
+  }
+}

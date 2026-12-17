@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerReleaseComplete : {
+    rrc-TransactionIdentifier 1,
+    count-C-ActivationTime 12
+  }
+}

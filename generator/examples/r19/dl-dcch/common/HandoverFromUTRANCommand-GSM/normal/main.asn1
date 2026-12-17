@@ -1,0 +1,8 @@
+-- Synthetic offline normal example; selected schema choices: r3, single-GSM-Message
+example HandoverFromUTRANCommand-GSM ::= r3 : {
+  handoverFromUTRANCommand-GSM-r3 {
+    rrc-TransactionIdentifier 0,
+    frequency-band dcs1800BandUsed,
+    gsm-message single-GSM-Message : { }
+  }
+}

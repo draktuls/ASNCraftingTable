@@ -1,0 +1,25 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= outcome : {
+  procedureCode 0,
+  criticality reject,
+  value RAB-AssignmentResponse: {
+    protocolIEs {
+      {
+        id 52,
+        criticality ignore,
+        value RAB-SetupOrModifiedList: {
+          {
+            {
+              id 51,
+              criticality ignore,
+              value RAB-SetupOrModifiedItem: {
+                rAB-ID '21'H -- ! --,
+                transportLayerAddress 'C0000201'H,
+                iuTransportAssociation gTP-TEI : '01020304'H
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

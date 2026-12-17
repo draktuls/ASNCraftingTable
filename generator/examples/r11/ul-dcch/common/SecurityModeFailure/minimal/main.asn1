@@ -1,0 +1,4 @@
+example SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

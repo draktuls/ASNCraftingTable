@@ -1,0 +1,4 @@
+-- Synthetic offline minimal example for CounterCheckResponse; opaque NAS/integrity fields are placeholders where applicable.
+example CounterCheckResponse ::= {
+  rrc-TransactionIdentifier 0
+}

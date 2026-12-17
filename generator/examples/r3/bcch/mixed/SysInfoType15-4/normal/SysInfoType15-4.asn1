@@ -1,0 +1,5 @@
+-- Shared FDD/TDD encoding.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType15-4; normal; fdd.
+message InformationElements.SysInfoType15-4 ::= {
+  ue-positioning-OTDOA-AssistanceData { }
+}

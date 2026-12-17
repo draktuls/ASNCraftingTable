@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib20-v1310 : {
+          sc-mcch-RepetitionPeriod-r13 rf16,
+          sc-mcch-Offset-r13 0,
+          sc-mcch-FirstSubframe-r13 0,
+          sc-mcch-ModificationPeriod-r13 rf256
+        }
+      }
+    }
+  }
+}

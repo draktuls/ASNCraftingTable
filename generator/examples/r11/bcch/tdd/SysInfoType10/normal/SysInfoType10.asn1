@@ -1,0 +1,9 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType10; normal; tdd.
+message InformationElements.SysInfoType10 ::= {
+  dummy {
+    {
+      transmissionProbability 4,
+      maximumBitRate 0
+    }
+  }
+}

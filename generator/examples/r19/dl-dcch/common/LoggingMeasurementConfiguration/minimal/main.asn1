@@ -1,0 +1,7 @@
+-- Synthetic offline minimal example; selected schema choices: r10
+example LoggingMeasurementConfiguration ::= {
+  rrc-TransactionIdentifier 0,
+  criticalExtensions r10 : {
+    loggingMeasurementConfiguration-r10-IEs { }
+  }
+}

@@ -1,0 +1,7 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message activeSetUpdate : r3 : {
+    activeSetUpdate-r3 {
+      rrc-TransactionIdentifier 0
+    }
+  }
+}

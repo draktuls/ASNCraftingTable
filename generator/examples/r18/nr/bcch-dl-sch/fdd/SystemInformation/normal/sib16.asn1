@@ -1,0 +1,13 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib16-v1700 : {
+        freqPriorityListSlicing-r17 {
+          {
+            dl-ImplicitCarrierFreq-r17 3
+          }
+        }
+      }
+    }
+  }
+}

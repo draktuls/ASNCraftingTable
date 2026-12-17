@@ -1,0 +1,73 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 4,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellReconfigurationFailure: {
+    protocolIEs {
+      {
+        id 13,
+        criticality ignore,
+        value Cause: radioNetwork : ul-sf-not-supported
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 0,
+            ddMode fdd
+          },
+          triggeringMessage successful-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 31,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 65534,
+              repetitionNumber 254
+            },
+            {
+              iECriticality notify,
+              iE-ID 16383,
+              repetitionNumber 63
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 191
+            },
+            {
+              iECriticality ignore,
+              iE-ID 21845,
+              repetitionNumber 85
+            },
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 0
+            },
+            {
+              iECriticality reject,
+              iE-ID 65535,
+              repetitionNumber 255
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 127
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

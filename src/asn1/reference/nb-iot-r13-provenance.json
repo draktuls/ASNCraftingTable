@@ -1,0 +1,18 @@
+{
+  "standard": "3GPP TS 36.331 V13.17.0 Release 13",
+  "url": "https://www.3gpp.org/ftp/Specs/archive/36_series/36.331/36331-dh0.zip",
+  "archive_sha256": "2270cf019d0a6067fee35485f2160902b52a6095d08c982fc6e2e4942f1cd6aa",
+  "asn1_lf_sha256": "8e6974d6d22e2f32af5e4dbf56d32d1d2f17eede6dddeb29cba38d148287d922",
+  "extraction": "ASN.1 paragraphs reconstructed from official DOCX XML, preserving tabs; selected section ranges and active ASN1START/ASN1STOP markers, LF normalized.",
+  "modules": [
+    "EUTRA-RRC-Definitions",
+    "PC5-RRC-Definitions",
+    "NBIOT-RRC-Definitions",
+    "EUTRA-UE-Variables",
+    "NBIOT-UE-Variables",
+    "EUTRA-Sidelink-Preconf",
+    "EUTRA-InterNodeDefinitions",
+    "NBIOT-InterNodeDefinitions"
+  ],
+  "runtime_namespace_prefix": "NB13Ref-"
+}

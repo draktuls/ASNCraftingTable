@@ -1,0 +1,13 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message transportChannelReconfigurationFailure : {
+    rrc-TransactionIdentifier 3,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageTypeNonexistent
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

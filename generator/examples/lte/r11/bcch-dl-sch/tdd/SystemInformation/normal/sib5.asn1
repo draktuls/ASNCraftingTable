@@ -1,0 +1,20 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib5 : {
+        interFreqCarrierFreqList {
+          {
+            dl-CarrierFreq 1650,
+            q-RxLevMin -46,
+            t-ReselectionEUTRA 0,
+            threshX-High 5,
+            threshX-Low 2,
+            allowedMeasBandwidth mbw25,
+            presenceAntennaPort1 FALSE,
+            neighCellConfig '00'B
+          }
+        }
+      }
+    }
+  }
+}

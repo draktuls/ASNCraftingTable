@@ -1,0 +1,4 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-3; normal; fdd.
+message InformationElements.SysInfoType15-3 ::= {
+  transmissionTOW 0
+}

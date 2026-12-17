@@ -1,0 +1,23 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message measurementControlFailure : {
+    rrc-TransactionIdentifier 2,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause messageExtensionNotComprehended
+      }
+    },
+    laterNonCriticalExtensions {
+      v590NonCriticalExtensions {
+        measurementControlFailure-v590ext {
+          rrc-TransactionIdentifier-MSP-v590ext 1
+        },
+        vc50NonCriticalExtensions {
+          measurementControlFailure-vc50ext {
+            measurementIdentity 31
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

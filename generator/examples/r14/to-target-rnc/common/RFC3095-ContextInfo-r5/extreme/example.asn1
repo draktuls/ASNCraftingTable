@@ -1,0 +1,771 @@
+example RFC3095-ContextInfo-r5 ::= r5 : {
+  rFC3095-ContextInfoList-r5 {
+    {
+      rb-Identity 24,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 11,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967294,
+            dl-curr-time 4294967295,
+            dl-syn-offset-id 21845,
+            dl-syn-slope-ts 4294967294,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 2147483647,
+            ul-curr-time 3221225471,
+            ul-syn-offset-id 32767,
+            ul-syn-slope-ts 4294967294,
+            ul-ref-sn-1 65534
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            dl-mode u,
+            dl-ref-ir 'FFFF'H,
+            dl-ref-time 1073741823,
+            dl-curr-time 2147483647,
+            dl-syn-offset-id 0,
+            dl-syn-slope-ts 1073741823,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            ul-mode u,
+            ul-ref-ir 'FF'H,
+            ul-ref-time 1,
+            ul-curr-time 1431655765,
+            ul-syn-offset-id 1,
+            ul-syn-slope-ts 1073741823,
+            ul-ref-sn-1 16383
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 1,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 3221225471,
+            dl-curr-time 1,
+            dl-syn-offset-id 65535,
+            dl-syn-slope-ts 3221225471,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            ul-mode r,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967294,
+            ul-curr-time 0,
+            ul-syn-offset-id 65534,
+            ul-syn-slope-ts 3221225471,
+            ul-ref-sn-1 49151
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16382,
+            dl-mode r,
+            dl-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1431655765,
+            dl-curr-time 4294967294,
+            dl-syn-offset-id 32767,
+            dl-syn-slope-ts 1431655765,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 1073741823,
+            ul-curr-time 4294967295,
+            ul-syn-offset-id 16383,
+            ul-syn-slope-ts 1431655765,
+            ul-ref-sn-1 21845
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 0,
+            dl-curr-time 1073741823,
+            dl-syn-offset-id 1,
+            dl-syn-slope-ts 0,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 1,
+            ul-mode o,
+            ul-ref-ir 'FFFF'H,
+            ul-ref-time 3221225471,
+            ul-curr-time 2147483647,
+            ul-syn-offset-id 49151,
+            ul-syn-slope-ts 0,
+            ul-ref-sn-1 0
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967295,
+            dl-curr-time 3221225471,
+            dl-syn-offset-id 65534,
+            dl-syn-slope-ts 4294967295,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 16382,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 1431655765,
+            ul-curr-time 1,
+            ul-syn-offset-id 21845,
+            ul-syn-slope-ts 4294967295,
+            ul-ref-sn-1 65535
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 1,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967294,
+            dl-curr-time 4294967295,
+            dl-syn-offset-id 21845,
+            dl-syn-slope-ts 4294967294,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 2147483647,
+            ul-curr-time 3221225471,
+            ul-syn-offset-id 32767,
+            ul-syn-slope-ts 4294967294,
+            ul-ref-sn-1 65534
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            dl-mode u,
+            dl-ref-ir 'FFFF'H,
+            dl-ref-time 1073741823,
+            dl-curr-time 2147483647,
+            dl-syn-offset-id 0,
+            dl-syn-slope-ts 1073741823,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            ul-mode u,
+            ul-ref-ir 'FF'H,
+            ul-ref-time 1,
+            ul-curr-time 1431655765,
+            ul-syn-offset-id 1,
+            ul-syn-slope-ts 1073741823,
+            ul-ref-sn-1 16383
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 32,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 16,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967294,
+            dl-curr-time 4294967295,
+            dl-syn-offset-id 21845,
+            dl-syn-slope-ts 4294967294,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 2147483647,
+            ul-curr-time 3221225471,
+            ul-syn-offset-id 32767,
+            ul-syn-slope-ts 4294967294,
+            ul-ref-sn-1 65534
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            dl-mode u,
+            dl-ref-ir 'FFFF'H,
+            dl-ref-time 1073741823,
+            dl-curr-time 2147483647,
+            dl-syn-offset-id 0,
+            dl-syn-slope-ts 1073741823,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            ul-mode u,
+            ul-ref-ir 'FF'H,
+            ul-ref-time 1,
+            ul-curr-time 1431655765,
+            ul-syn-offset-id 1,
+            ul-syn-slope-ts 1073741823,
+            ul-ref-sn-1 16383
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 1,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 3221225471,
+            dl-curr-time 1,
+            dl-syn-offset-id 65535,
+            dl-syn-slope-ts 3221225471,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            ul-mode r,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967294,
+            ul-curr-time 0,
+            ul-syn-offset-id 65534,
+            ul-syn-slope-ts 3221225471,
+            ul-ref-sn-1 49151
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16382,
+            dl-mode r,
+            dl-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1431655765,
+            dl-curr-time 4294967294,
+            dl-syn-offset-id 32767,
+            dl-syn-slope-ts 1431655765,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 1073741823,
+            ul-curr-time 4294967295,
+            ul-syn-offset-id 16383,
+            ul-syn-slope-ts 1431655765,
+            ul-ref-sn-1 21845
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 0,
+            dl-curr-time 1073741823,
+            dl-syn-offset-id 1,
+            dl-syn-slope-ts 0,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 1,
+            ul-mode o,
+            ul-ref-ir 'FFFF'H,
+            ul-ref-time 3221225471,
+            ul-curr-time 2147483647,
+            ul-syn-offset-id 49151,
+            ul-syn-slope-ts 0,
+            ul-ref-sn-1 0
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 2,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 31,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967294,
+            dl-curr-time 4294967295,
+            dl-syn-offset-id 21845,
+            dl-syn-slope-ts 4294967294,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 2147483647,
+            ul-curr-time 3221225471,
+            ul-syn-offset-id 32767,
+            ul-syn-slope-ts 4294967294,
+            ul-ref-sn-1 65534
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            dl-mode u,
+            dl-ref-ir 'FFFF'H,
+            dl-ref-time 1073741823,
+            dl-curr-time 2147483647,
+            dl-syn-offset-id 0,
+            dl-syn-slope-ts 1073741823,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            ul-mode u,
+            ul-ref-ir 'FF'H,
+            ul-ref-time 1,
+            ul-curr-time 1431655765,
+            ul-syn-offset-id 1,
+            ul-syn-slope-ts 1073741823,
+            ul-ref-sn-1 16383
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 1,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 3221225471,
+            dl-curr-time 1,
+            dl-syn-offset-id 65535,
+            dl-syn-slope-ts 3221225471,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            ul-mode r,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967294,
+            ul-curr-time 0,
+            ul-syn-offset-id 65534,
+            ul-syn-slope-ts 3221225471,
+            ul-ref-sn-1 49151
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16382,
+            dl-mode r,
+            dl-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1431655765,
+            dl-curr-time 4294967294,
+            dl-syn-offset-id 32767,
+            dl-syn-slope-ts 1431655765,
+            dl-dyn-changed TRUE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 8191,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 1073741823,
+            ul-curr-time 4294967295,
+            ul-syn-offset-id 16383,
+            ul-syn-slope-ts 1431655765,
+            ul-ref-sn-1 21845
+          }
+        }
+      }
+    },
+    {
+      rb-Identity 8,
+      rfc3095-Context-List {
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            dl-mode o,
+            dl-ref-ir 'FF'H,
+            dl-ref-time 2147483647,
+            dl-curr-time 1431655765,
+            dl-syn-offset-id 16383,
+            dl-syn-slope-ts 2147483647,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 4095,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFF'H,
+            ul-ref-time 0,
+            ul-curr-time 4294967294,
+            ul-syn-offset-id 0,
+            ul-syn-slope-ts 2147483647,
+            ul-ref-sn-1 32767
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 0,
+            dl-mode u,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 1,
+            dl-curr-time 0,
+            dl-syn-offset-id 49151,
+            dl-syn-slope-ts 1,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 12287,
+            ul-mode o,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 4294967295,
+            ul-curr-time 1073741823,
+            ul-syn-offset-id 65535,
+            ul-syn-slope-ts 1,
+            ul-ref-sn-1 1
+          }
+        },
+        {
+          dl-RFC3095-Context {
+            rfc3095-Context-Identity 16383,
+            dl-mode o,
+            dl-ref-ir 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+            dl-ref-time 4294967294,
+            dl-curr-time 4294967295,
+            dl-syn-offset-id 21845,
+            dl-syn-slope-ts 4294967294,
+            dl-dyn-changed FALSE
+          },
+          ul-RFC3095-Context {
+            rfc3095-Context-Identity 5461,
+            ul-mode u,
+            ul-ref-ir 'FFFFFFFFFFFFFFFFFFFFFF'H,
+            ul-ref-time 2147483647,
+            ul-curr-time 3221225471,
+            ul-syn-offset-id 32767,
+            ul-syn-slope-ts 4294967294,
+            ul-ref-sn-1 65534
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

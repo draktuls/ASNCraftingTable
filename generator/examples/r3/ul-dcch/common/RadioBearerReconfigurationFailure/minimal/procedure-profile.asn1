@@ -1,0 +1,5 @@
+-- Reject the supplied FDD command during an incompatible simultaneous reconfiguration.
+message PDU-definitions.RadioBearerReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause incompatibleSimultaneousReconfiguration : NULL
+}

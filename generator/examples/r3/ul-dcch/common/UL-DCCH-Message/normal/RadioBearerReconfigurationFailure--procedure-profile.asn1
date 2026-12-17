@@ -1,0 +1,14 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '8899AABB'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message radioBearerReconfigurationFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause informationElementMissing
+      }
+    }
+  }
+}

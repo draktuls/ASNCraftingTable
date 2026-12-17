@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib4 : {
+        intraFreqNeighCellList {
+          {
+            physCellId 42,
+            q-OffsetCell dB0
+          }
+        }
+      }
+    }
+  }
+}

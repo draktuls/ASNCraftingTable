@@ -1,0 +1,119 @@
+example SRNC-RelocationInfo-r3 ::= r3 : {
+  sRNC-RelocationInfo-r3 {
+    stateOfRRC cell-DCH,
+    stateOfRRC-Procedure awaitNoRRC-Message,
+    cipheringStatus started,
+    integrityProtectionStatus started,
+    srb-SpecificIntegrityProtInfo {
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      },
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 0,
+        dl-RRC-SequenceNumber 0
+      }
+    },
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI '00000'H
+    },
+    ue-RadioAccessCapability {
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 notSupported : NULL
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb10,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am4
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b640,
+          maxConvCodeBitsReceived b640,
+          turboDecodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          maxSimultaneousCCTrCH-Count 1,
+          maxReceivedTransportBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b640,
+          maxConvCodeBitsTransmitted b640,
+          turboEncodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        }
+      },
+      rf-Capability { },
+      physicalChannelCapability { },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM FALSE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability tdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0000'H --  --,
+        integrityProtectionAlgorithmCap '0000'H --  --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported networkBased,
+        supportForUE-GPS-TimingOfCellFrames FALSE,
+        supportForIPDL FALSE
+      }
+    },
+    cn-CommonGSM-MAP-NAS-SysInfo '00'H,
+    predefinedConfigStatusList {
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL,
+      storedWithValueTagSameAsPrevius : NULL
+    },
+    srb-InformationList {
+      {
+        rlc-InfoChoice rlc-Info : { },
+        rb-MappingInfo {
+          { }
+        }
+      }
+    },
+    modeSpecificInfo fdd : { }
+  }
+}

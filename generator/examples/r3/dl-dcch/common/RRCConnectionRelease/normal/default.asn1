@@ -1,0 +1,6 @@
+example RRCConnectionRelease ::= r3 : {
+  rrcConnectionRelease-r3 {
+    rrc-TransactionIdentifier 0,
+    releaseCause congestion
+  }
+}

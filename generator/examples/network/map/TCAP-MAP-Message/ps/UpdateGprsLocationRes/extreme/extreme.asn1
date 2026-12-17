@@ -1,0 +1,17 @@
+value TCAP-MAP-Messages.TCAP-MAP-Message ::= end : {
+  dtid '214365'H -- !Ce --,
+  components {
+    basicROS : returnResult : {
+      invokeId present : 1,
+      result {
+        opcode local : 23,
+        result UpdateGprsLocationRes: {
+          hlr-Number '912120550501F0'H,
+          add-Capability NULL,
+          sgsn-mmeSeparationSupported NULL,
+          mmeRegisteredforSMS NULL
+        }
+      }
+    }
+  }
+}

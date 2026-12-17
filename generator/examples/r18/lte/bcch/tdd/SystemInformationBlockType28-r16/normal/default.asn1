@@ -1,0 +1,5 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType28-r16 ::= {
+  segmentNumber-r16 0,
+  segmentType-r16 lastSegment,
+  segmentContainer-r16 '00241540'H
+}

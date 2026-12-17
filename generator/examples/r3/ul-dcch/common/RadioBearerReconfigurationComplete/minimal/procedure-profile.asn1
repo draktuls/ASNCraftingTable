@@ -1,0 +1,4 @@
+-- Acknowledge the supplied FDD RB5 priority change.
+message PDU-definitions.RadioBearerReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 1
+}

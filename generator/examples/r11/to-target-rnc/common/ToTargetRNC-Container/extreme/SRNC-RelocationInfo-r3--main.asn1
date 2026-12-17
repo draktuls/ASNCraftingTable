@@ -1,0 +1,3424 @@
+value Internode-definitions.ToTargetRNC-Container ::= srncRelocation : r3 : {
+  sRNC-RelocationInfo-r3 {
+    stateOfRRC cell-PCH,
+    stateOfRRC-Procedure awaitHandoverComplete,
+    cipheringStatus started,
+    calculationTimeForCiphering {
+      cell-Id 'AAAAAAA'H,
+      sfn 4094
+    },
+    cipheringInfoPerRB-List {
+      {
+        dl-HFN 'FFFFFF'H,
+        ul-HFN '1111111111111111111111'B
+      },
+      {
+        dl-HFN '000000000000000000000'B,
+        ul-HFN '111111111111111111111'B
+      }
+    },
+    count-C-List {
+      {
+        cn-DomainIdentity cs-domain,
+        count-C 'FFFFFFFF'H
+      }
+    },
+    integrityProtectionStatus started,
+    srb-SpecificIntegrityProtInfo {
+      {
+        ul-RRC-HFN '0000000'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 1,
+        dl-RRC-SequenceNumber 15
+      },
+      {
+        ul-RRC-HFN 'AAAAAAA'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 14,
+        dl-RRC-SequenceNumber 7
+      },
+      {
+        ul-RRC-HFN 'FFFFFFF'H,
+        dl-RRC-HFN 'FFFFFFF'H,
+        ul-RRC-SequenceNumber 3,
+        dl-RRC-SequenceNumber 1
+      },
+      {
+        ul-RRC-HFN 'FFFFFFF'H,
+        dl-RRC-HFN '0000000'H,
+        ul-RRC-SequenceNumber 11,
+        dl-RRC-SequenceNumber 14
+      }
+    },
+    implementationSpecificParams '00'H,
+    u-RNTI {
+      srnc-Identity '000'H,
+      s-RNTI 'AAAAA'H
+    },
+    c-RNTI 'AAAA'H,
+    ue-RadioAccessCapability {
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 supported : by4096
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb500,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am8
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b1280,
+          maxConvCodeBitsReceived b81920,
+          turboDecodingSupport supported : b20480,
+          maxSimultaneousTransChs e8,
+          maxSimultaneousCCTrCH-Count 1,
+          maxReceivedTransportBlocks tb8,
+          maxNumberOfTFC tfc48,
+          maxNumberOfTF tf64
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b640,
+          maxConvCodeBitsTransmitted b20480,
+          turboEncodingSupport supported : b640,
+          maxSimultaneousTransChs e4,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb96,
+          maxNumberOfTFC tfc32,
+          maxNumberOfTF tf64
+        }
+      },
+      rf-Capability {
+        fddRF-Capability {
+          ue-PowerClass 1,
+          txRxFrequencySeparation default-TxRx-separation
+        },
+        tddRF-Capability {
+          ue-PowerClass 3,
+          radioFrequencyTDDBandList ac,
+          chipRateCapability mcps3-84
+        }
+      },
+      physicalChannelCapability {
+        fddPhysChCapability {
+          downlinkPhysChCapability {
+            maxNoDPCH-PDSCH-Codes 3,
+            maxNoPhysChBitsReceived b4800,
+            supportForSF-512 TRUE,
+            dummy FALSE,
+            dummy2 supported : {
+              maxNoSCCPCH-RL rl1,
+              simultaneousSCCPCH-DPCH-DPDCH-Reception FALSE
+            }
+          },
+          uplinkPhysChCapability {
+            maxNoDPDCH-BitsTransmitted b9600,
+            dummy FALSE
+          }
+        },
+        tddPhysChCapability {
+          downlinkPhysChCapability {
+            maxTS-PerFrame 7,
+            maxPhysChPerFrame 223,
+            minimumSF sf1,
+            supportOfPDSCH FALSE,
+            maxPhysChPerTS 1
+          },
+          uplinkPhysChCapability {
+            maxTS-PerFrame 13,
+            maxPhysChPerTimeslot ts1,
+            minimumSF sf1,
+            supportOfPUSCH FALSE
+          }
+        }
+      },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM TRUE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability fdd-tdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0000'H --  --,
+        integrityProtectionAlgorithmCap '0000'H --  --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported TRUE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported bothNetworkAndUE-Based,
+        supportForUE-GPS-TimingOfCellFrames TRUE,
+        supportForIPDL FALSE
+      },
+      measurementCapability {
+        downlinkCompressedMode {
+          fdd-Measurements FALSE,
+          tdd-Measurements FALSE,
+          gsm-Measurements {
+            gsm900 FALSE,
+            dcs1800 TRUE,
+            gsm1900 TRUE
+          },
+          multiCarrierMeasurements FALSE
+        },
+        uplinkCompressedMode {
+          fdd-Measurements TRUE,
+          tdd-Measurements FALSE,
+          gsm-Measurements {
+            gsm900 FALSE,
+            dcs1800 FALSE,
+            gsm1900 FALSE
+          },
+          multiCarrierMeasurements FALSE
+        }
+      }
+    },
+    ue-Positioning-LastKnownPos {
+      sfn 3071,
+      cell-id 'FFFFFFF'H,
+      positionEstimate ellipsoidPointAltitudeEllipse : {
+        latitudeSign north,
+        latitude 8388607,
+        longitude -8388608,
+        altitudeDirection height,
+        altitude 0,
+        uncertaintySemiMajor 126,
+        uncertaintySemiMinor 42,
+        orientationMajorAxis 1,
+        uncertaintyAltitude 42,
+        confidence 33
+      }
+    },
+    ue-RATSpecificCapability {
+      gsm : {
+        gsm-Classmark2 'FFFFFFFFFF'H,
+        gsm-Classmark3 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+      }
+    },
+    ura-Identity '0000'H,
+    cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFFFFFFFFFF'H,
+    cn-DomainInformationList {
+      {
+        cn-DomainIdentity ps-domain,
+        cn-DomainSpecificNAS-Info 'FF'H
+      }
+    },
+    ongoingMeasRepList {
+      {
+        measurementIdentity 15,
+        measurementCommandWithType setup : interFrequencyMeasurement : {
+          interFreqCellInfoList {
+            removedInterFreqCellList removeSomeInterFreqCells : {
+              23
+            },
+            newInterFreqCellList {
+              {
+                interFreqCellID 30,
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 4095,
+                    uarfcn-DL 1
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset -7,
+                  referenceTimeDifferenceToCell accuracy40 : 720,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 510
+                    },
+                    primaryCPICH-TX-Power 5,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  }
+                }
+              }
+            },
+            cellsForInterFreqMeasList {
+              10
+            }
+          },
+          interFreqMeasQuantity {
+            reportingCriteria interFreqReportingCriteria : {
+              filterCoefficient fc19,
+              modeSpecificInfo fdd : {
+                freqQualityEstimateQuantity-FDD cpich-Ec-N0
+              }
+            }
+          },
+          interFreqReportingQuantity {
+            utra-Carrier-RSSI TRUE,
+            frequencyQualityEstimate TRUE,
+            nonFreqRelatedQuantities {
+              dummy type1,
+              cellIdentity-reportingIndicator FALSE,
+              cellSynchronisationInfoReportingIndicator TRUE,
+              modeSpecificInfo fdd : {
+                cpich-Ec-N0-reportingIndicator FALSE,
+                cpich-RSCP-reportingIndicator FALSE,
+                pathloss-reportingIndicator TRUE
+              }
+            }
+          },
+          measurementValidity {
+            ue-State all-But-Cell-DCH
+          },
+          interFreqSetUpdate onWithNoReporting : NULL,
+          reportCriteria periodicalReportingCriteria : {
+            periodicalReportingCriteria {
+              reportingInterval ril0
+            },
+            reportingCellStatus withinActiveSet : e2
+          }
+        },
+        measurementReportingMode {
+          measurementReportTransferMode acknowledgedModeRLC,
+          periodicalOrEventTrigger periodical
+        },
+        additionalMeasurementID-List {
+          16
+        }
+      }
+    },
+    predefinedConfigStatusList {
+      other : storedWithDifferentValueTag : 11,
+      other : storedWithDifferentValueTag : 5,
+      other : storedWithDifferentValueTag : 0,
+      other : storedWithDifferentValueTag : 15,
+      other : storedWithDifferentValueTag : 7,
+      other : storedWithDifferentValueTag : 1,
+      other : storedWithDifferentValueTag : 14,
+      other : storedWithDifferentValueTag : 3,
+      other : storedWithDifferentValueTag : 11,
+      other : storedWithDifferentValueTag : 5,
+      other : storedWithDifferentValueTag : 0,
+      other : storedWithDifferentValueTag : 15,
+      other : storedWithDifferentValueTag : 7,
+      other : storedWithDifferentValueTag : 1,
+      other : storedWithDifferentValueTag : 14,
+      other : storedWithDifferentValueTag : 3
+    },
+    srb-InformationList {
+      {
+        rb-Identity 1,
+        rlc-InfoChoice rlc-Info : {
+          ul-RLC-Mode ul-AM-RLC-Mode : {
+            transmissionRLC-Discard noDiscard : dat2,
+            transmissionWindowSize tw3584,
+            timerRST tr1000,
+            max-RST rst1,
+            pollingInfo {
+              timerPollProhibit tpp220,
+              timerPoll tp10,
+              poll-PDU pdu2,
+              poll-SDU sdu1,
+              lastTransmissionPDU-Poll FALSE,
+              lastRetransmissionPDU-Poll FALSE,
+              pollWindow pw80,
+              timerPollPeriodic tper200
+            }
+          },
+          dl-RLC-Mode dl-AM-RLC-Mode : {
+            inSequenceDelivery TRUE,
+            receivingWindowSize rw128,
+            dl-RLC-StatusInfo {
+              timerStatusProhibit tsp1000,
+              missingPDU-Indicator FALSE,
+              timerStatusPeriodic tsp400
+            }
+          }
+        },
+        rb-MappingInfo {
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 11,
+              logicalChannelIdentity 14,
+              rlc-SizeList explicitList : {
+                {
+                  rlc-SizeIndex 1
+                }
+              },
+              mac-LogicalChannelPriority 3
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch-and-dsch : {
+                  dch-transport-ch-id 32,
+                  dsch-transport-ch-id 32
+                },
+                logicalChannelIdentity 14
+              }
+            }
+          }
+        }
+      }
+    },
+    rab-InformationList {
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator 'F'H,
+          re-EstablishmentTimer useT314
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 8,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 128,
+                    max-HEADER 65534,
+                    tcp-SPACE 254,
+                    non-TCP-SPACE 21847,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat6,
+                transmissionWindowSize tw512,
+                timerRST tr400,
+                max-RST rst1,
+                pollingInfo {
+                  timerPollProhibit tpp1000,
+                  timerPoll tp10,
+                  poll-PDU pdu128,
+                  poll-SDU sdu16,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw50,
+                  timerPollPeriodic tper300
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp220,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp300
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 24
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 2,
+                      dsch-transport-ch-id 11
+                    },
+                    logicalChannelIdentity 11
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 2,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 24
+                    },
+                    {
+                      rlc-SizeIndex 11
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 2,
+                      dsch-transport-ch-id 11
+                    },
+                    logicalChannelIdentity 11
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator '0'H,
+          re-EstablishmentTimer useT314
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 8,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 128,
+                    max-HEADER 65534,
+                    tcp-SPACE 254,
+                    non-TCP-SPACE 21847,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat6,
+                transmissionWindowSize tw512,
+                timerRST tr400,
+                max-RST rst1,
+                pollingInfo {
+                  timerPollProhibit tpp1000,
+                  timerPoll tp10,
+                  poll-PDU pdu128,
+                  poll-SDU sdu16,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw50,
+                  timerPollPeriodic tper300
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp220,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp300
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 24
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 2,
+                      dsch-transport-ch-id 11
+                    },
+                    logicalChannelIdentity 11
+                  }
+                }
+              },
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 2,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 24
+                    },
+                    {
+                      rlc-SizeIndex 11
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 2,
+                      dsch-transport-ch-id 11
+                    },
+                    logicalChannelIdentity 11
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 24,
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn65535,
+              pdcp-PDU-Header absent,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 128,
+                    max-HEADER 65534,
+                    tcp-SPACE 254,
+                    non-TCP-SPACE 21847,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 2,
+                    max-HEADER 16428,
+                    tcp-SPACE 66,
+                    non-TCP-SPACE 3,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat1,
+                transmissionWindowSize tw8,
+                timerRST tr100,
+                max-RST rst32,
+                pollingInfo {
+                  timerPollProhibit tpp320,
+                  timerPoll tp1000,
+                  poll-PDU pdu8,
+                  poll-SDU sdu4,
+                  lastTransmissionPDU-Poll FALSE,
+                  lastRetransmissionPDU-Poll FALSE,
+                  pollWindow pw99,
+                  timerPollPeriodic tper100
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw1,
+                dl-RLC-StatusInfo {
+                  timerStatusProhibit tsp10,
+                  missingPDU-Indicator FALSE,
+                  timerStatusPeriodic tsp100
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 16,
+                  logicalChannelIdentity 11,
+                  rlc-SizeList explicitList : {
+                    {
+                      rlc-SizeIndex 24
+                    }
+                  },
+                  mac-LogicalChannelPriority 7
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch-and-dsch : {
+                      dch-transport-ch-id 2,
+                      dsch-transport-ch-id 11
+                    },
+                    logicalChannelIdentity 11
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ul-CommonTransChInfo {
+      tfc-Subset allowedTFC-List : {
+        1023
+      },
+      prach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 1
+                },
+                gainFactorBetaD 11,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m -2
+            }
+          }
+        }
+      },
+      modeSpecificInfo fdd : {
+        ul-TFCS normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 1,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo fdd : {
+                    gainFactorBetaC 5
+                  },
+                  gainFactorBetaD 5,
+                  referenceTFC-ID 1
+                },
+                powerOffsetPp-m -5
+              }
+            }
+          }
+        }
+      }
+    },
+    ul-TransChInfoList {
+      {
+        ul-TransportChannelType dch,
+        transportChannelIdentity 31,
+        transportFormatSet dedicatedTransChTFS : {
+          tti tti10 : {
+            {
+              rlc-Size bitMode : sizeType2 : {
+                part1 15,
+                part2 5
+              },
+              numberOfTbSizeList {
+                small : 5
+              },
+              logicalChannelList explicitList : {
+                {
+                  rb-Identity 16,
+                  logChOfRb 0
+                }
+              }
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType convolutional : half,
+            rateMatchingAttribute 255,
+            crc-Size crc8
+          }
+        }
+      }
+    },
+    modeSpecificInfo fdd : { },
+    dl-CommonTransChInfo {
+      sccpch-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 5
+                },
+                gainFactorBetaD 0,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 0
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo fdd : {
+                  gainFactorBetaC 0
+                },
+                gainFactorBetaD 15,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -5
+            }
+          }
+        }
+      },
+      modeSpecificInfo fdd : {
+        dl-Parameters dl-DCH-TFCS : normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 3,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo fdd : {
+                    gainFactorBetaC 14
+                  },
+                  gainFactorBetaD 7,
+                  referenceTFC-ID 1
+                },
+                powerOffsetPp-m -5
+              }
+            }
+          }
+        }
+      }
+    },
+    dl-TransChInfoList {
+      {
+        dl-TransportChannelType dch,
+        dl-transportChannelIdentity 16,
+        tfs-SignallingMode sameAsULTrCH : {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 11
+        },
+        dch-QualityTarget {
+          bler-QualityValue -1
+        }
+      }
+    },
+    measurementReport {
+      measurementIdentity 1,
+      measuredResults ue-positioning-MeasuredResults : {
+        ue-positioning-OTDOA-Measurement {
+          sfn 2047,
+          modeSpecificInfo fdd : {
+            referenceCellIDentity {
+              primaryScramblingCode 127
+            },
+            ue-RX-TX-TimeDifferenceType2Info {
+              ue-RX-TX-TimeDifferenceType2 4095,
+              neighbourQuality {
+                ue-Positioning-OTDOA-Quality {
+                  stdResolution '10'B,
+                  numberOfOTDOA-Measurements '010'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              }
+            }
+          },
+          neighbourList {
+            {
+              modeSpecificInfo fdd : {
+                neighbourIdentity {
+                  primaryScramblingCode 511
+                },
+                uE-RX-TX-TimeDifferenceType2Info {
+                  ue-RX-TX-TimeDifferenceType2 1,
+                  neighbourQuality {
+                    ue-Positioning-OTDOA-Quality {
+                      stdResolution '11'B,
+                      numberOfOTDOA-Measurements '000'B,
+                      stdOfOTDOA-Measurements '01010'B
+                    }
+                  }
+                }
+              },
+              neighbourQuality {
+                ue-Positioning-OTDOA-Quality {
+                  stdResolution '11'B,
+                  numberOfOTDOA-Measurements '111'B,
+                  stdOfOTDOA-Measurements '11111'B
+                }
+              },
+              sfn-SFN-ObsTimeDifference2 16383
+            }
+          }
+        },
+        ue-positioning-PositionEstimateInfo {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 5461,
+              ls-part 1431655765
+            },
+            modeSpecificInfo fdd : {
+              referenceIdentity {
+                primaryScramblingCode 510
+              }
+            },
+            sfn 3071
+          },
+          positionEstimate ellipsoidPointAltitudeEllipse : {
+            latitudeSign north,
+            latitude 2097151,
+            longitude -8388608,
+            altitudeDirection height,
+            altitude 16383,
+            uncertaintySemiMajor 63,
+            uncertaintySemiMinor 127,
+            orientationMajorAxis 89,
+            uncertaintyAltitude 0,
+            confidence 0
+          }
+        },
+        ue-positioning-GPS-Measurement {
+          referenceTime utran-GPSReferenceTimeResult : {
+            ue-GPSTimingOfCell {
+              ms-part 16383,
+              ls-part 0
+            },
+            modeSpecificInfo fdd : {
+              referenceIdentity {
+                primaryScramblingCode 1
+              }
+            },
+            sfn 0
+          },
+          gps-MeasurementParamList {
+            {
+              satelliteID 0,
+              c-N0 21,
+              doppler 16384,
+              wholeGPS-Chips 766,
+              fractionalGPS-Chips 1022,
+              multipathIndicator low,
+              pseudorangeRMS-Error 1
+            }
+          }
+        },
+        ue-positioning-Error {
+          errorReason notEnoughGPS-Satellites,
+          ue-positioning-GPS-additionalAssistanceDataRequest {
+            almanacRequest FALSE,
+            utcModelRequest FALSE,
+            ionosphericModelRequest FALSE,
+            navigationModelRequest TRUE,
+            dgpsCorrectionsRequest FALSE,
+            referenceLocationRequest FALSE,
+            referenceTimeRequest TRUE,
+            aquisitionAssistanceRequest FALSE,
+            realTimeIntegrityRequest TRUE,
+            navModelAddDataRequest {
+              gps-Week 511,
+              gps-Toe 0,
+              tToeLimit 15,
+              satDataList {
+                {
+                  satID 62,
+                  iode 0
+                }
+              }
+            }
+          }
+        }
+      },
+      measuredResultsOnRACH {
+        currentCell {
+          modeSpecificInfo fdd : {
+            measurementQuantity cpich-Ec-N0 : 21
+          }
+        },
+        monitoredCells {
+          {
+            sfn-SFN-ObsTimeDifference type1 : 5592405,
+            modeSpecificInfo fdd : {
+              primaryCPICH-Info {
+                primaryScramblingCode 127
+              },
+              measurementQuantity cpich-Ec-N0 : 63
+            }
+          }
+        }
+      },
+      additionalMeasuredResults {
+        ue-positioning-MeasuredResults : {
+          ue-positioning-OTDOA-Measurement {
+            sfn 0,
+            modeSpecificInfo fdd : {
+              referenceCellIDentity {
+                primaryScramblingCode 255
+              },
+              ue-RX-TX-TimeDifferenceType2Info {
+                ue-RX-TX-TimeDifferenceType2 8191,
+                neighbourQuality {
+                  ue-Positioning-OTDOA-Quality {
+                    stdResolution '11'B,
+                    numberOfOTDOA-Measurements '000'B,
+                    stdOfOTDOA-Measurements '00000'B
+                  }
+                }
+              }
+            },
+            neighbourList {
+              {
+                modeSpecificInfo fdd : {
+                  neighbourIdentity {
+                    primaryScramblingCode 255
+                  },
+                  uE-RX-TX-TimeDifferenceType2Info {
+                    ue-RX-TX-TimeDifferenceType2 2047,
+                    neighbourQuality {
+                      ue-Positioning-OTDOA-Quality {
+                        stdResolution '11'B,
+                        numberOfOTDOA-Measurements '000'B,
+                        stdOfOTDOA-Measurements '00000'B
+                      }
+                    }
+                  }
+                },
+                neighbourQuality {
+                  ue-Positioning-OTDOA-Quality {
+                    stdResolution '00'B,
+                    numberOfOTDOA-Measurements '000'B,
+                    stdOfOTDOA-Measurements '01010'B
+                  }
+                },
+                sfn-SFN-ObsTimeDifference2 32767
+              }
+            }
+          },
+          ue-positioning-PositionEstimateInfo {
+            referenceTime utran-GPSReferenceTimeResult : {
+              ue-GPSTimingOfCell {
+                ms-part 8191,
+                ls-part 1431655765
+              },
+              modeSpecificInfo fdd : {
+                referenceIdentity {
+                  primaryScramblingCode 510
+                }
+              },
+              sfn 3071
+            },
+            positionEstimate ellipsoidPointAltitudeEllipse : {
+              latitudeSign south,
+              latitude 1,
+              longitude -2796203,
+              altitudeDirection height,
+              altitude 10922,
+              uncertaintySemiMajor 1,
+              uncertaintySemiMinor 63,
+              orientationMajorAxis 66,
+              uncertaintyAltitude 31,
+              confidence 50
+            }
+          },
+          ue-positioning-GPS-Measurement {
+            referenceTime utran-GPSReferenceTimeResult : {
+              ue-GPSTimingOfCell {
+                ms-part 8191,
+                ls-part 3221225471
+              },
+              modeSpecificInfo fdd : {
+                referenceIdentity {
+                  primaryScramblingCode 511
+                }
+              },
+              sfn 0
+            },
+            gps-MeasurementParamList {
+              {
+                satelliteID 15,
+                c-N0 47,
+                doppler -10923,
+                wholeGPS-Chips 255,
+                fractionalGPS-Chips 255,
+                multipathIndicator low,
+                pseudorangeRMS-Error 47
+              }
+            }
+          },
+          ue-positioning-Error {
+            errorReason notProcessedAndTimeout,
+            ue-positioning-GPS-additionalAssistanceDataRequest {
+              almanacRequest TRUE,
+              utcModelRequest FALSE,
+              ionosphericModelRequest TRUE,
+              navigationModelRequest TRUE,
+              dgpsCorrectionsRequest FALSE,
+              referenceLocationRequest TRUE,
+              referenceTimeRequest FALSE,
+              aquisitionAssistanceRequest TRUE,
+              realTimeIntegrityRequest FALSE,
+              navModelAddDataRequest {
+                gps-Week 1023,
+                gps-Toe 63,
+                tToeLimit 3,
+                satDataList {
+                  {
+                    satID 0,
+                    iode 191
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      eventResults intraFreqEventResults : {
+        eventID e1e,
+        cellMeasurementEventResults fdd : {
+          {
+            primaryScramblingCode 1
+          }
+        }
+      },
+      v390nonCriticalExtensions {
+        measurementReport-v390ext {
+          measuredResults-v390ext {
+            ue-positioning-MeasuredResults-v390ext {
+              ue-Positioning-OTDOA-Measurement-v390ext {
+                neighbourList-v390ext {
+                  {
+                    modeSpecificInfo fdd : {
+                      frequencyInfo {
+                        modeSpecificInfo fdd : {
+                          uarfcn-UL 0,
+                          uarfcn-DL 16382
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        laterNonCriticalExtensions {
+          v4b0NonCriticalExtensions {
+            measurementReport-v4b0ext {
+              interFreqEventResults-LCR {
+                eventID e2c,
+                interFreqCellList {
+                  {
+                    frequencyInfo {
+                      modeSpecificInfo fdd : {
+                        uarfcn-UL 4095,
+                        uarfcn-DL 12287
+                      }
+                    },
+                    nonFreqRelatedEventResults {
+                      {
+                        tstd-Indicator FALSE,
+                        cellParametersID 31,
+                        sctd-Indicator FALSE
+                      }
+                    }
+                  },
+                  {
+                    frequencyInfo {
+                      modeSpecificInfo fdd : {
+                        uarfcn-UL 12287,
+                        uarfcn-DL 5461
+                      }
+                    },
+                    nonFreqRelatedEventResults {
+                      {
+                        tstd-Indicator FALSE,
+                        cellParametersID 31,
+                        sctd-Indicator FALSE
+                      }
+                    }
+                  }
+                }
+              },
+              additionalMeasuredResults-LCR {
+                ue-positioniing-MeasuredResults : {
+                  ue-positioning-OTDOA-Measurement {
+                    sfn 4094,
+                    modeSpecificInfo fdd : {
+                      referenceCellIDentity {
+                        primaryScramblingCode 1
+                      },
+                      ue-RX-TX-TimeDifferenceType2Info {
+                        ue-RX-TX-TimeDifferenceType2 6143,
+                        neighbourQuality {
+                          ue-Positioning-OTDOA-Quality {
+                            stdResolution '00'B,
+                            numberOfOTDOA-Measurements '000'B,
+                            stdOfOTDOA-Measurements '11111'B
+                          }
+                        }
+                      }
+                    },
+                    neighbourList {
+                      {
+                        modeSpecificInfo fdd : {
+                          neighbourIdentity {
+                            primaryScramblingCode 383
+                          },
+                          uE-RX-TX-TimeDifferenceType2Info {
+                            ue-RX-TX-TimeDifferenceType2 0,
+                            neighbourQuality {
+                              ue-Positioning-OTDOA-Quality {
+                                stdResolution '11'B,
+                                numberOfOTDOA-Measurements '111'B,
+                                stdOfOTDOA-Measurements '01010'B
+                              }
+                            }
+                          }
+                        },
+                        neighbourQuality {
+                          ue-Positioning-OTDOA-Quality {
+                            stdResolution '00'B,
+                            numberOfOTDOA-Measurements '111'B,
+                            stdOfOTDOA-Measurements '00000'B
+                          }
+                        },
+                        sfn-SFN-ObsTimeDifference2 65535
+                      }
+                    }
+                  },
+                  ue-positioning-PositionEstimateInfo {
+                    referenceTime utran-GPSReferenceTimeResult : {
+                      ue-GPSTimingOfCell {
+                        ms-part 16382,
+                        ls-part 0
+                      },
+                      modeSpecificInfo fdd : {
+                        referenceIdentity {
+                          primaryScramblingCode 170
+                        }
+                      },
+                      sfn 1365
+                    },
+                    positionEstimate ellipsoidPointAltitudeEllipse : {
+                      latitudeSign south,
+                      latitude 6291455,
+                      longitude 8388607,
+                      altitudeDirection depth,
+                      altitude 8191,
+                      uncertaintySemiMajor 63,
+                      uncertaintySemiMinor 42,
+                      orientationMajorAxis 22,
+                      uncertaintyAltitude 95,
+                      confidence 75
+                    }
+                  },
+                  ue-positioning-GPS-Measurement {
+                    referenceTime utran-GPSReferenceTimeResult : {
+                      ue-GPSTimingOfCell {
+                        ms-part 16383,
+                        ls-part 1073741823
+                      },
+                      modeSpecificInfo fdd : {
+                        referenceIdentity {
+                          primaryScramblingCode 1
+                        }
+                      },
+                      sfn 1365
+                    },
+                    gps-MeasurementParamList {
+                      {
+                        satelliteID 63,
+                        c-N0 62,
+                        doppler 0,
+                        wholeGPS-Chips 340,
+                        fractionalGPS-Chips 0,
+                        multipathIndicator low,
+                        pseudorangeRMS-Error 31
+                      },
+                      {
+                        satelliteID 31,
+                        c-N0 15,
+                        doppler -32767,
+                        wholeGPS-Chips 0,
+                        fractionalGPS-Chips 1023,
+                        multipathIndicator low,
+                        pseudorangeRMS-Error 1
+                      }
+                    }
+                  },
+                  ue-positioning-Error {
+                    errorReason notEnoughGPS-Satellites,
+                    ue-positioning-GPS-additionalAssistanceDataRequest {
+                      almanacRequest FALSE,
+                      utcModelRequest FALSE,
+                      ionosphericModelRequest TRUE,
+                      navigationModelRequest FALSE,
+                      dgpsCorrectionsRequest FALSE,
+                      referenceLocationRequest FALSE,
+                      referenceTimeRequest TRUE,
+                      aquisitionAssistanceRequest TRUE,
+                      realTimeIntegrityRequest TRUE,
+                      navModelAddDataRequest {
+                        gps-Week 511,
+                        gps-Toe 85,
+                        tToeLimit 15,
+                        satDataList {
+                          {
+                            satID 31,
+                            iode 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            v590NonCriticalExtensions {
+              measurementReport-v590ext {
+                measuredResults-v590ext intraFrequencyMeasuredResultsList : {
+                  {
+                    deltaRSCP -3
+                  }
+                }
+              },
+              v5b0NonCriticalExtensions {
+                measurementReport-v5b0ext {
+                  interRATCellInfoIndication 1
+                },
+                v690NonCriticalExtensions {
+                  measurementReport-v690ext {
+                    measuredResultsOnRACHinterFreq {
+                      interFreqCellIndication-SIB11 1,
+                      interFreqCellIndication-SIB12 0,
+                      interFreqRACHRepCellsList {
+                        23
+                      }
+                    }
+                  },
+                  v770NonCriticalExtensions {
+                    measurementReport-v770ext {
+                      measuredResults ue-positioning-MeasuredResults : {
+                        ue-positioning-PositionEstimateInfo {
+                          referenceTimeOptions r7 : {
+                            referenceTime utran-GANSSReferenceTimeResult : {
+                              ue-GANSSTimingOfCellFrames {
+                                ms-Part 26,
+                                ls-Part 1073741823
+                              },
+                              gANSS-TimeId 3,
+                              gANSS-TimeUncertainty 0,
+                              mode fdd : {
+                                primary-CPICH-Info {
+                                  primaryScramblingCode 383
+                                }
+                              },
+                              referenceSfn 1
+                            },
+                            positionEstimate ellipsoidPointAltitudeEllipse : {
+                              latitudeSign north,
+                              latitude 6291455,
+                              longitude -1,
+                              altitudeDirection height,
+                              altitude 10922,
+                              uncertaintySemiMajor 63,
+                              uncertaintySemiMinor 1,
+                              orientationMajorAxis 66,
+                              uncertaintyAltitude 127,
+                              confidence 25
+                            }
+                          },
+                          positionData '0000'H,
+                          velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                            verticalSpeedDirection upward,
+                            bearing 358,
+                            horizontalSpeed 1,
+                            verticalSpeed 127,
+                            horizontalUncertaintySpeed 85,
+                            verticalUncertaintySpeed 0
+                          },
+                          ue-Positioning-GPS-ReferenceTimeUncertainty 127
+                        },
+                        ue-positioning-GPS-Measurement {
+                          ue-Positioning-GPS-ReferenceTimeUncertainty 42
+                        },
+                        ue-positioning-Error {
+                          errorReason notProcessedAndTimeout,
+                          ue-positioning-GPS-additionalAssistanceDataRequest {
+                            almanacRequest FALSE,
+                            utcModelRequest TRUE,
+                            ionosphericModelRequest FALSE,
+                            navigationModelRequest FALSE,
+                            dgpsCorrectionsRequest FALSE,
+                            referenceLocationRequest TRUE,
+                            referenceTimeRequest FALSE,
+                            aquisitionAssistanceRequest FALSE,
+                            realTimeIntegrityRequest FALSE,
+                            navModelAddDataRequest {
+                              gps-Week 341,
+                              gps-Toe 254,
+                              tToeLimit 1,
+                              satDataList { }
+                            }
+                          },
+                          ue-positioning-GANSS-additionalAssistanceDataRequest {
+                            ganssReferenceTime FALSE,
+                            ganssreferenceLocation FALSE,
+                            ganssIonosphericModel FALSE,
+                            ganssRequestedGenericAssistanceDataList {
+                              {
+                                ganssId 1,
+                                ganssRealTimeIntegrity FALSE,
+                                ganssDifferentialCorrection 'FF'H,
+                                ganssAlmanac FALSE,
+                                ganssNavigationModel FALSE,
+                                ganssTimeModelGNSS-GNSS 'FF'H,
+                                ganssReferenceMeasurementInfo FALSE,
+                                ganssDataBits {
+                                  ganssTod 21599,
+                                  dataBitAssistance {
+                                    ganssSignalID 'FF'H,
+                                    ganssDataBitInterval 5,
+                                    ganssSatelliteInfo {
+                                      31
+                                    }
+                                  }
+                                },
+                                ganssUTCModel FALSE,
+                                ganssNavigationModelAdditionalData {
+                                  ganssWeek 4095,
+                                  ganssToe 1,
+                                  t-toeLimit 10,
+                                  satellitesListRelatedDataList {
+                                    {
+                                      satId 47,
+                                      iod 341
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        ue-positioning-Ganss-MeasuredResults {
+                          referenceTime utran-GANSSReferenceTimeResult : {
+                            ue-GANSSTimingOfCellFrames {
+                              ms-Part 60,
+                              ls-Part 0
+                            },
+                            gANSS-TimeId 2,
+                            gANSS-TimeUncertainty 126,
+                            mode fdd : {
+                              primary-CPICH-Info {
+                                primaryScramblingCode 511
+                              }
+                            },
+                            referenceSfn 1
+                          },
+                          ganssGenericMeasurementInfo {
+                            {
+                              ganssId 1,
+                              ganssMeasurementSignalList {
+                                {
+                                  ganssSignalId 1,
+                                  ganssCodePhaseAmbiguity 7,
+                                  ganssMeasurementParameters {
+                                    {
+                                      satId 15,
+                                      cSurNzero 47,
+                                      multipathIndicator high,
+                                      carrierQualityIndication '10'B,
+                                      ganssCodePhase 699050,
+                                      ganssIntegerCodePhase 63,
+                                      codePhaseRmsError 62,
+                                      doppler -32768,
+                                      adr 0
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      additionalMeasuredResults {
+                        {
+                          measuredResults ue-positioning-MeasuredResults : {
+                            ue-positioning-PositionEstimateInfo {
+                              referenceTimeOptions r7 : {
+                                referenceTime utran-GANSSReferenceTimeResult : {
+                                  ue-GANSSTimingOfCellFrames {
+                                    ms-Part 79,
+                                    ls-Part 0
+                                  },
+                                  gANSS-TimeId 2,
+                                  gANSS-TimeUncertainty 0,
+                                  mode fdd : {
+                                    primary-CPICH-Info {
+                                      primaryScramblingCode 383
+                                    }
+                                  },
+                                  referenceSfn 1
+                                },
+                                positionEstimate ellipsoidPointAltitudeEllipse : {
+                                  latitudeSign north,
+                                  latitude 1,
+                                  longitude -1,
+                                  altitudeDirection depth,
+                                  altitude 1,
+                                  uncertaintySemiMajor 42,
+                                  uncertaintySemiMinor 63,
+                                  orientationMajorAxis 1,
+                                  uncertaintyAltitude 1,
+                                  confidence 33
+                                }
+                              },
+                              positionData 'FFFF'H,
+                              velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                                verticalSpeedDirection upward,
+                                bearing 179,
+                                horizontalSpeed 1023,
+                                verticalSpeed 191,
+                                horizontalUncertaintySpeed 1,
+                                verticalUncertaintySpeed 0
+                              },
+                              ue-Positioning-GPS-ReferenceTimeUncertainty 95
+                            },
+                            ue-positioning-GPS-Measurement {
+                              ue-Positioning-GPS-ReferenceTimeUncertainty 0
+                            },
+                            ue-positioning-Error {
+                              errorReason notEnoughOTDOA-Cells,
+                              ue-positioning-GPS-additionalAssistanceDataRequest {
+                                almanacRequest FALSE,
+                                utcModelRequest FALSE,
+                                ionosphericModelRequest TRUE,
+                                navigationModelRequest TRUE,
+                                dgpsCorrectionsRequest FALSE,
+                                referenceLocationRequest FALSE,
+                                referenceTimeRequest FALSE,
+                                aquisitionAssistanceRequest FALSE,
+                                realTimeIntegrityRequest TRUE,
+                                navModelAddDataRequest {
+                                  gps-Week 511,
+                                  gps-Toe 85,
+                                  tToeLimit 0,
+                                  satDataList {
+                                    {
+                                      satID 63,
+                                      iode 254
+                                    }
+                                  }
+                                }
+                              },
+                              ue-positioning-GANSS-additionalAssistanceDataRequest {
+                                ganssReferenceTime FALSE,
+                                ganssreferenceLocation TRUE,
+                                ganssIonosphericModel FALSE,
+                                ganssRequestedGenericAssistanceDataList {
+                                  {
+                                    ganssId 3,
+                                    ganssRealTimeIntegrity FALSE,
+                                    ganssDifferentialCorrection 'FF'H,
+                                    ganssAlmanac TRUE,
+                                    ganssNavigationModel FALSE,
+                                    ganssTimeModelGNSS-GNSS '00'H,
+                                    ganssReferenceMeasurementInfo TRUE,
+                                    ganssDataBits {
+                                      ganssTod 86398,
+                                      dataBitAssistance {
+                                        ganssSignalID '00'H,
+                                        ganssDataBitInterval 3,
+                                        ganssSatelliteInfo {
+                                          63
+                                        }
+                                      }
+                                    },
+                                    ganssUTCModel FALSE,
+                                    ganssNavigationModelAdditionalData {
+                                      ganssWeek 3071,
+                                      ganssToe 125,
+                                      t-toeLimit 10,
+                                      satellitesListRelatedDataList {
+                                        {
+                                          satId 21,
+                                          iod 1023
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            ue-positioning-Ganss-MeasuredResults {
+                              referenceTime utran-GANSSReferenceTimeResult : {
+                                ue-GANSSTimingOfCellFrames {
+                                  ms-Part 26,
+                                  ls-Part 2147483647
+                                },
+                                gANSS-TimeId 1,
+                                gANSS-TimeUncertainty 0,
+                                mode fdd : {
+                                  primary-CPICH-Info {
+                                    primaryScramblingCode 510
+                                  }
+                                },
+                                referenceSfn 4094
+                              },
+                              ganssGenericMeasurementInfo {
+                                {
+                                  ganssId 1,
+                                  ganssMeasurementSignalList {
+                                    {
+                                      ganssSignalId 1,
+                                      ganssCodePhaseAmbiguity 30,
+                                      ganssMeasurementParameters {
+                                        {
+                                          satId 47,
+                                          cSurNzero 47,
+                                          multipathIndicator medium,
+                                          carrierQualityIndication '00'B,
+                                          ganssCodePhase 699050,
+                                          ganssIntegerCodePhase 0,
+                                          codePhaseRmsError 21,
+                                          doppler -32768,
+                                          adr 1
+                                        },
+                                        {
+                                          satId 21,
+                                          cSurNzero 21,
+                                          multipathIndicator nm,
+                                          carrierQualityIndication '00'B,
+                                          ganssCodePhase 0,
+                                          ganssIntegerCodePhase 63,
+                                          codePhaseRmsError 0,
+                                          doppler 32767,
+                                          adr 33554430
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      eventResults ue-positioning-MeasurementEventResults : event7a : {
+                        referenceTimeOptions r7 : {
+                          referenceTime utran-GANSSReferenceTimeResult : {
+                            ue-GANSSTimingOfCellFrames {
+                              ms-Part 60,
+                              ls-Part 4294967294
+                            },
+                            gANSS-TimeId 5,
+                            gANSS-TimeUncertainty 1,
+                            mode fdd : {
+                              primary-CPICH-Info {
+                                primaryScramblingCode 1
+                              }
+                            },
+                            referenceSfn 1
+                          },
+                          positionEstimate ellipsoidPointAltitudeEllipse : {
+                            latitudeSign north,
+                            latitude 4194303,
+                            longitude -4194305,
+                            altitudeDirection height,
+                            altitude 16383,
+                            uncertaintySemiMajor 63,
+                            uncertaintySemiMinor 42,
+                            orientationMajorAxis 1,
+                            uncertaintyAltitude 127,
+                            confidence 33
+                          }
+                        },
+                        positionData 'FFFF'H,
+                        velocityEstimate horizontalWithVerticalVelocityAndUncertainty : {
+                          verticalSpeedDirection upward,
+                          bearing 179,
+                          horizontalSpeed 1023,
+                          verticalSpeed 191,
+                          horizontalUncertaintySpeed 0,
+                          verticalUncertaintySpeed 255
+                        },
+                        ue-Positioning-GPS-ReferenceTimeUncertainty 63
+                      },
+                      ue-Positioning-OTDOA-MeasuredResults {
+                        neighbourList {
+                          {
+                            uarfcn 0
+                          }
+                        }
+                      }
+                    },
+                    v860NonCriticalExtensions {
+                      measurementReport-v860ext {
+                        activationTime 255,
+                        measuredResults ue-positioning-MeasuredResults : {
+                          ue-positioning-Error {
+                            ue-positioning-GANSS-additionalAssistanceDataRequest {
+                              ganssAddIonoModelReq '11'B,
+                              ganssEOPreq true,
+                              ganssRequestedGenericAssistanceDataList {
+                                {
+                                  sbasId waas,
+                                  ganssAddNavigationModel true,
+                                  ganssAddUTCmodel true,
+                                  ganssAuxInfo true,
+                                  ganssAddADchoices {
+                                    orbitModelID 1,
+                                    clockModelID 1,
+                                    utcModelID 3,
+                                    almanacModelID 5
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          ue-positioning-Ganss-MeasurementResults {
+                            ganssGenericMeasurementInfo {
+                              {
+                                ganssMeasurementSignalList {
+                                  {
+                                    ganssCodePhaseAmbiguityExt 103,
+                                    ganssMeasurementParameters {
+                                      {
+                                        ganssIntegerCodePhaseExt 85
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        additionalMeasuredResults {
+                          {
+                            measuredResults ue-positioning-MeasuredResults : {
+                              ue-positioning-Error {
+                                ue-positioning-GANSS-additionalAssistanceDataRequest {
+                                  ganssAddIonoModelReq '10'B,
+                                  ganssEOPreq true,
+                                  ganssRequestedGenericAssistanceDataList {
+                                    {
+                                      sbasId egnos,
+                                      ganssAddNavigationModel true,
+                                      ganssAddUTCmodel true,
+                                      ganssAuxInfo true,
+                                      ganssAddADchoices {
+                                        orbitModelID 6,
+                                        clockModelID 6,
+                                        utcModelID 0,
+                                        almanacModelID 1
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              ue-positioning-Ganss-MeasurementResults {
+                                ganssGenericMeasurementInfo {
+                                  {
+                                    ganssMeasurementSignalList {
+                                      {
+                                        ganssCodePhaseAmbiguityExt 33,
+                                        ganssMeasurementParameters {
+                                          {
+                                            ganssIntegerCodePhaseExt 95
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            measuredResults ue-positioning-MeasuredResults : {
+                              ue-positioning-Error {
+                                ue-positioning-GANSS-additionalAssistanceDataRequest {
+                                  ganssAddIonoModelReq '11'B,
+                                  ganssEOPreq true,
+                                  ganssRequestedGenericAssistanceDataList {
+                                    {
+                                      sbasId egnos,
+                                      ganssAddNavigationModel true,
+                                      ganssAddUTCmodel true,
+                                      ganssAuxInfo true,
+                                      ganssAddADchoices {
+                                        orbitModelID 6,
+                                        clockModelID 6,
+                                        utcModelID 0,
+                                        almanacModelID 1
+                                      }
+                                    },
+                                    {
+                                      sbasId waas,
+                                      ganssAddNavigationModel true,
+                                      ganssAddUTCmodel true,
+                                      ganssAuxInfo true,
+                                      ganssAddADchoices {
+                                        orbitModelID 1,
+                                        clockModelID 1,
+                                        utcModelID 7,
+                                        almanacModelID 6
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              ue-positioning-Ganss-MeasurementResults {
+                                ganssGenericMeasurementInfo {
+                                  {
+                                    ganssMeasurementSignalList {
+                                      {
+                                        ganssCodePhaseAmbiguityExt 33,
+                                        ganssMeasurementParameters {
+                                          {
+                                            ganssIntegerCodePhaseExt 95
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        eventResults ue-positioning-MeasurementEventResults : event7d : {
+                          ganssGenericMeasurementInfo {
+                            {
+                              ganssMeasurementSignalList {
+                                {
+                                  ganssCodePhaseAmbiguityExt 79,
+                                  ganssMeasurementParameters {
+                                    {
+                                      ganssIntegerCodePhaseExt 65
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        eutra-MeasuredResults {
+                          eutraMeasuredResultList {
+                            {
+                              earfcn 65534,
+                              measuredEUTRACells {
+                                {
+                                  physicalCellIdentity 502,
+                                  rSRP 72,
+                                  rSRQ 0
+                                },
+                                {
+                                  physicalCellIdentity 125,
+                                  rSRP 32,
+                                  rSRQ 33
+                                }
+                              }
+                            }
+                          }
+                        },
+                        eutra-EventResults {
+                          eventID e3b,
+                          eutra-EventResultsList {
+                            {
+                              earfcn 16383,
+                              reportedCells {
+                                0,
+                                503
+                              }
+                            }
+                          }
+                        }
+                      },
+                      v920NonCriticalExtensions {
+                        measurementReport-v920ext {
+                          cSGProximityIndication {
+                            cSGproximityInd leaving,
+                            radioAccessTechnology uTRA : {
+                              cSGFrequencyInfoUTRA {
+                                modeSpecificInfo fdd : {
+                                  uarfcn-UL 12287,
+                                  uarfcn-DL 16383
+                                }
+                              }
+                            }
+                          },
+                          measuredResults intraFreqMeasuredResultsList : {
+                            {
+                              csgIdentity '111111111111111111111111111'B,
+                              csgMemberIndication member
+                            }
+                          },
+                          measuredResultsOnSecUlFreq {
+                            intraFreqMeasuredResultsList {
+                              {
+                                cellIdentity 'FFFFFFF'H,
+                                cellSynchronisationInfo {
+                                  modeSpecificInfo fdd : {
+                                    countC-SFN-Frame-difference {
+                                      countC-SFN-High 1,
+                                      off 0
+                                    },
+                                    tm 12799
+                                  }
+                                },
+                                modeSpecificInfo fdd : {
+                                  primaryCPICH-Info {
+                                    primaryScramblingCode 127
+                                  },
+                                  cpich-Ec-N0 47,
+                                  cpich-RSCP 95,
+                                  deltaRSCPPerCell {
+                                    deltaRSCP -4
+                                  },
+                                  pathloss 172
+                                }
+                              }
+                            }
+                          },
+                          additionalMeasuredResults {
+                            intraFreqMeasuredResultsList : {
+                              {
+                                csgIdentity '000000000000000000000000000'B,
+                                csgMemberIndication member
+                              }
+                            }
+                          },
+                          additionalMeasuredResultsOnSecUlFreq {
+                            {
+                              intraFreqMeasuredResultsList {
+                                {
+                                  cellIdentity '0000000'H,
+                                  cellSynchronisationInfo {
+                                    modeSpecificInfo fdd : {
+                                      countC-SFN-Frame-difference {
+                                        countC-SFN-High 7,
+                                        off 255
+                                      },
+                                      tm 1
+                                    }
+                                  },
+                                  modeSpecificInfo fdd : {
+                                    primaryCPICH-Info {
+                                      primaryScramblingCode 511
+                                    },
+                                    cpich-Ec-N0 1,
+                                    cpich-RSCP 1,
+                                    deltaRSCPPerCell {
+                                      deltaRSCP -5
+                                    },
+                                    pathloss 77
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          eventResultsOnSecUlFreq {
+                            intraFreqEventResults {
+                              eventID e1i,
+                              cellMeasurementEventResultsOnSecUlFreq fdd : {
+                                {
+                                  primaryScramblingCode 0
+                                }
+                              }
+                            }
+                          },
+                          eutra-MeasuredResults {
+                            eutraMeasuredResultList-v920ext {
+                              {
+                                measuredEUTRACells-v920ext {
+                                  {
+                                    eutraSIacquisitionResults {
+                                      cgiInfo {
+                                        plmn-Identity {
+                                          mcc {
+                                            9,
+                                            4,
+                                            1
+                                          },
+                                          mnc {
+                                            1,
+                                            8
+                                          }
+                                        },
+                                        cellIdentity 'FFFFFFF'H,
+                                        trackingAreaCode 'FFFF'H
+                                      },
+                                      csgIdentity '111111111111111111111111111'B,
+                                      csgMemberIndication member
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        v970NonCriticalExtensions {
+                          measurementReport-v970ext-IE {
+                            measurementIdentity 18
+                          },
+                          va40NonCriticalExtensions {
+                            measurementReport-va40ext {
+                              eventResults interFreqEventResults : {
+                                detectedSetTrigger true
+                              },
+                              loggedMeasAvailable true,
+                              loggedANRResultsAvailable true
+                            },
+                            vb50NonCriticalExtensions {
+                              measurementReport-vb50ext {
+                                measuredResultsOnRACHEUTRAFreq {
+                                  eutraFrequencyIndication-SIB19 0,
+                                  eutraFrequencyIndicator 'F'H
+                                },
+                                eutra-EventResultsForCELLFACH {
+                                  eutraFrequencyIndicator 'F'H
+                                },
+                                cSGProximityIndication {
+                                  cSGFrequencyInfoEUTRA 65536
+                                },
+                                eutra-MeasuredResults {
+                                  eutraMeasuredResultList {
+                                    {
+                                      earfcn 163839
+                                    }
+                                  }
+                                },
+                                eutra-EventResults {
+                                  eutra-EventResultsList {
+                                    {
+                                      earfcn 65537
+                                    }
+                                  }
+                                }
+                              },
+                              nonCriticalExtensions { }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  v380NonCriticalExtensions {
+    sRNC-RelocationInfo-v380ext {
+      cn-DomainIdentity cs-domain,
+      cipheringStatusList {
+        {
+          cn-DomainIdentity cs-domain,
+          cipheringStatus started
+        }
+      }
+    },
+    v390NonCriticalExtensions {
+      sRNC-RelocationInfo-v390ext {
+        cn-DomainInformationList-v390ext {
+          {
+            cn-DRX-CycleLengthCoeff 8
+          }
+        },
+        ue-RadioAccessCapability-v370ext {
+          ue-RadioAccessCapabBandFDDList {
+            {
+              radioFrequencyBandFDD fdd1900,
+              fddRF-Capability {
+                ue-PowerClass class1,
+                txRxFrequencySeparation default-TxRx-separation
+              },
+              measurementCapability {
+                compressedModeMeasCapabFDDList {
+                  {
+                    radioFrequencyBandFDD extension-indicator,
+                    dl-MeasurementsFDD FALSE,
+                    ul-MeasurementsFDD FALSE
+                  }
+                },
+                compressedModeMeasCapabTDDList {
+                  {
+                    radioFrequencyBandTDD a,
+                    dl-MeasurementsTDD FALSE,
+                    ul-MeasurementsTDD TRUE
+                  }
+                },
+                compressedModeMeasCapabGSMList {
+                  {
+                    radioFrequencyBandGSM gsm850,
+                    dl-MeasurementsGSM FALSE,
+                    ul-MeasurementsGSM TRUE
+                  }
+                },
+                compressedModeMeasCapabMC {
+                  dl-MeasurementsMC FALSE,
+                  ul-MeasurementsMC FALSE
+                }
+              }
+            },
+            {
+              radioFrequencyBandFDD bandV,
+              fddRF-Capability {
+                ue-PowerClass class3,
+                txRxFrequencySeparation default-TxRx-separation
+              },
+              measurementCapability {
+                compressedModeMeasCapabFDDList {
+                  {
+                    radioFrequencyBandFDD extension-indicator,
+                    dl-MeasurementsFDD FALSE,
+                    ul-MeasurementsFDD FALSE
+                  }
+                },
+                compressedModeMeasCapabTDDList {
+                  {
+                    radioFrequencyBandTDD a,
+                    dl-MeasurementsTDD FALSE,
+                    ul-MeasurementsTDD TRUE
+                  }
+                },
+                compressedModeMeasCapabGSMList {
+                  {
+                    radioFrequencyBandGSM gsm850,
+                    dl-MeasurementsGSM FALSE,
+                    ul-MeasurementsGSM TRUE
+                  }
+                },
+                compressedModeMeasCapabMC {
+                  dl-MeasurementsMC FALSE,
+                  ul-MeasurementsMC TRUE
+                }
+              }
+            }
+          }
+        },
+        ue-RadioAccessCapability-v380ext {
+          ue-PositioningCapabilityExt-v380 {
+            rx-tx-TimeDifferenceType2Capable FALSE
+          }
+        },
+        dl-PhysChCapabilityFDD-v380ext { },
+        failureCauseWithProtErr protocolError : {
+          diagnosticsType type1 : {
+            protocolErrorCause ie-ValueNotComprehended
+          }
+        }
+      },
+      v3a0NonCriticalExtensions {
+        sRNC-RelocationInfo-v3a0ext {
+          cipheringInfoForSRB1-v3a0ext {
+            dl-UM-SN '1111111'B
+          },
+          ue-RadioAccessCapability-v3a0ext {
+            ue-PositioningCapabilityExt-v3a0 {
+              validity-CellPCH-UraPCH true
+            }
+          },
+          startValueForCiphering-v3a0ext 'AAAAA'H
+        },
+        v3b0NonCriticalExtensions {
+          sRNC-RelocationInfo-v3b0ext {
+            cn-DomainIdentity ps-domain,
+            startValueForCiphering-v3b0ext {
+              {
+                cn-DomainIdentity cs-domain,
+                start-Value 'FFFFF'H
+              },
+              {
+                cn-DomainIdentity ps-domain,
+                start-Value '00000'H
+              }
+            }
+          },
+          v3c0NonCriticalExtensions {
+            sRNC-RelocationInfo-v3c0ext {
+              rb-IdentityForHOMessage 24
+            },
+            laterNonCriticalExtensions {
+              sRNC-RelocationInfo-v3d0ext {
+                uESpecificBehaviourInformation1idle 'F'H,
+                uESpecificBehaviourInformation1interRAT 'AA'H
+              },
+              v3g0NonCriticalExtensions {
+                sRNC-RelocationInfo-v3g0ext {
+                  ue-RadioAccessCapability-v3g0ext {
+                    ue-PositioningCapabilityExt-v3g0 {
+                      sfn-sfnType2Capability true
+                    }
+                  }
+                },
+                v4b0NonCriticalExtensions {
+                  sRNC-RelocationInfo-v4b0ext {
+                    ue-RadioAccessCapability-v4b0ext {
+                      pdcp-Capability-r4-ext {
+                        supportForRfc3095 supported : {
+                          maxROHC-ContextSessions s2,
+                          reverseCompressionDepth 1
+                        }
+                      },
+                      tdd-CapabilityExt {
+                        rf-Capability {
+                          tddRF-Capability {
+                            ue-PowerClass 3,
+                            radioFrequencyBandTDDList b,
+                            chipRateCapability mcps1-28
+                          }
+                        },
+                        physicalChannelCapability-LCR {
+                          tdd128-PhysChCapability {
+                            downlinkPhysChCapability {
+                              maxTS-PerSubFrame 1,
+                              maxPhysChPerFrame 96,
+                              minimumSF sf1,
+                              supportOfPDSCH FALSE,
+                              maxPhysChPerTS 16,
+                              supportOf8PSK TRUE
+                            },
+                            uplinkPhysChCapability {
+                              maxTS-PerSubFrame 5,
+                              maxPhysChPerTimeslot ts1,
+                              minimumSF sf2,
+                              supportOfPUSCH FALSE,
+                              supportOf8PSK FALSE
+                            }
+                          }
+                        },
+                        measurementCapability-r4-ext {
+                          downlinkCompressedMode-LCR {
+                            tdd128-Measurements FALSE
+                          },
+                          uplinkCompressedMode-LCR {
+                            tdd128-Measurements FALSE
+                          }
+                        }
+                      },
+                      accessStratumReleaseIndicator rel-5
+                    }
+                  },
+                  v590NonCriticalExtensions {
+                    sRNC-RelocationInfo-v590ext {
+                      ue-RadioAccessCapability-v590ext {
+                        dl-CapabilityWithSimultaneousHS-DSCHConfig kbps64,
+                        pdcp-Capability-r5-ext {
+                          supportForRfc3095ContextRelocation TRUE,
+                          maxHcContextSpace by65536
+                        },
+                        rlc-Capability-r5-ext {
+                          totalRLC-AM-BufferSize kb300
+                        },
+                        physicalChannelCapability {
+                          fdd-hspdsch supported : {
+                            hsdsch-physical-layer-category 48,
+                            dummy TRUE,
+                            dummy2 TRUE
+                          },
+                          tdd384-hspdsch supported : 22,
+                          tdd128-hspdsch supported : 2
+                        },
+                        multiModeRAT-Capability-v590ext {
+                          supportOfUTRAN-ToGERAN-NACC TRUE
+                        }
+                      },
+                      ue-RATSpecificCapability-v590ext {
+                        geranIu-RadioAccessCapability '1111111111111111111111111111111'B
+                      }
+                    },
+                    v5a0NonCriticalExtensions {
+                      sRNC-RelocationInfo-v5a0ext {
+                        storedCompressedModeInfo {
+                          storedTGP-SequenceList {
+                            {
+                              tgpsi 4,
+                              current-tgps-Status active : {
+                                tgcfn 127
+                              },
+                              tgps-ConfigurationParams {
+                                tgmp gsm-CarrierRSSIMeasurement,
+                                tgprc 511,
+                                tgsn 1,
+                                tgl1 2,
+                                tgl2 13,
+                                tgd 270,
+                                tgpl1 144,
+                                rpp mode0,
+                                itp mode1,
+                                ul-DL-Mode ul-and-dl : {
+                                  ul sf-2,
+                                  dl higherLayerScheduling
+                                },
+                                dl-FrameType dl-FrameTypeA,
+                                deltaSIR1 0,
+                                deltaSIRAfter1 1,
+                                deltaSIR2 29,
+                                deltaSIRAfter2 15,
+                                nidentifyAbort 2,
+                                treconfirmAbort 20
+                              }
+                            },
+                            {
+                              tgpsi 2,
+                              current-tgps-Status active : {
+                                tgcfn 1
+                              },
+                              tgps-ConfigurationParams {
+                                tgmp fdd-Measurement,
+                                tgprc 255,
+                                tgsn 13,
+                                tgl1 13,
+                                tgl2 4,
+                                tgd 142,
+                                tgpl1 72,
+                                rpp mode1,
+                                itp mode0,
+                                ul-DL-Mode ul-and-dl : {
+                                  ul higherLayerScheduling,
+                                  dl sf-2
+                                },
+                                dl-FrameType dl-FrameTypeA,
+                                deltaSIR1 30,
+                                deltaSIRAfter1 29,
+                                deltaSIR2 7,
+                                deltaSIRAfter2 1,
+                                nidentifyAbort 127,
+                                treconfirmAbort 10
+                              }
+                            }
+                          },
+                          codeChangeStatusList {
+                            {
+                              primaryCPICH-Info {
+                                primaryScramblingCode 255
+                              },
+                              scramblingCodeChange codeChange
+                            }
+                          }
+                        }
+                      },
+                      v5b0NonCriticalExtensions {
+                        sRNC-RelocationInfo-v5b0ext {
+                          interRATCellInfoIndication 0
+                        },
+                        v5c0NonCriticalExtensions {
+                          sRNC-RelocationInfo-v5c0ext {
+                            ue-RadioAccessCapability-v5c0ext {
+                              pdcp-Capability-r5-ext2 {
+                                losslessDLRLC-PDUSizeChange true
+                              }
+                            }
+                          },
+                          v690NonCriticalExtensions {
+                            sRNC-RelocationInfo-v690ext {
+                              ueCapabilityContainer UE-CapabilityContainer-IEs: {
+                                ue-RadioAccessCapability-v690ext {
+                                  physicalchannelcapability-edch {
+                                    fdd-edch supported : {
+                                      edch-PhysicalLayerCategory 15
+                                    }
+                                  },
+                                  deviceType doesNotBenefitFromBatteryConsumptionOptimisation
+                                },
+                                ue-RATSpecificCapability-v690ext {
+                                  supportOfInter-RAT-PS-Handover doesSupporInter-RAT-PS-Handover,
+                                  gsm-MS-RadioAccessCapability 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+                                },
+                                v6b0NonCriticalExtensions {
+                                  ue-RadioAccessCapability-v6b0ext {
+                                    supportForSIB11bis true
+                                  },
+                                  v6e0NonCriticalExtensions {
+                                    ue-RadioAccessCapability-v6e0ext {
+                                      supportForFDPCH true
+                                    },
+                                    v770NonCriticalExtensions {
+                                      ue-RadioAccessCapability-v770ext {
+                                        pdcp-Capability {
+                                          supportForCSVoiceoverHSPA true
+                                        },
+                                        rlc-Capability {
+                                          supportOfTwoLogicalChannel FALSE
+                                        },
+                                        rf-Capability {
+                                          tdd384RF-Capability b,
+                                          tdd768RF-Capability {
+                                            ue-PowerClass 1,
+                                            radioFrequencyBandTDDList bc
+                                          },
+                                          tdd128RF-Capability a
+                                        },
+                                        physicalChannelCapability {
+                                          fddPhysChCapability {
+                                            downlinkPhysChCapability {
+                                              hsdsch-physical-layer-category-ext 7,
+                                              hsscchlessHsdschOperation true,
+                                              enhancedFdpch true,
+                                              hsdschReception-CellFach true,
+                                              hsdschReception-CellUraPch true
+                                            },
+                                            uplinkPhysChCapability {
+                                              edch-PhysicalLayerCategory-extension 7,
+                                              discontinuousDpcchTransmission true,
+                                              slotFormat4 true
+                                            }
+                                          },
+                                          tddPhysChCapability-384 {
+                                            uplinkPhysChCapability {
+                                              tdd384-edch supported : {
+                                                tdd-edch-PhysicalLayerCategory 12
+                                              }
+                                            }
+                                          },
+                                          tddPhysChCapability-768 {
+                                            downlinkPhysChCapability {
+                                              maxTS-PerFrame 10,
+                                              maxPhysChPerFrame 1,
+                                              minimumSF sf1,
+                                              supportOfPDSCH FALSE,
+                                              tdd768-hspdsch supported : 2,
+                                              maxPhysChPerTS 2
+                                            },
+                                            uplinkPhysChCapability {
+                                              maxTS-PerFrame 7,
+                                              maxPhysChPerTimeslot ts1,
+                                              minimumSF sf4,
+                                              supportOfPUSCH FALSE,
+                                              tdd384-edch supported : {
+                                                tdd-edch-PhysicalLayerCategory 1
+                                              }
+                                            }
+                                          },
+                                          tddPhysChCapability-128 {
+                                            downlinkPhysChCapability {
+                                              multiCarrier-physical-layer-category 1
+                                            },
+                                            uplinkPhysChCapability {
+                                              maxPhysChPerTimeslot 1,
+                                              tdd128-edch supported : {
+                                                tdd-edch-PhysicalLayerCategory 2
+                                              }
+                                            }
+                                          }
+                                        },
+                                        multiModeRAT-Capability {
+                                          supportOfPSHandoverToGAN doesSupportPSHandoverToGAN
+                                        },
+                                        ue-PositioningCapability {
+                                          ue-GANSSPositioning-Capability {
+                                            networkAssistedGANSS-supportedList {
+                                              {
+                                                gANSS-Id qzss,
+                                                gANSS-Mode both,
+                                                gANSS-SignalId 5,
+                                                supportForUE-GANSS-TimingOfCellFrames FALSE,
+                                                supportForUE-GANSS-CarrierPhaseMeasurement FALSE
+                                              }
+                                            }
+                                          }
+                                        },
+                                        mac-ehsSupport true,
+                                        ue-specificCapabilityInformation nFMc-TwoRx-UniTx-Discontiguous
+                                      },
+                                      v790NonCriticalExtensions {
+                                        ue-RadioAccessCapability-v790ext {
+                                          supportForEDPCCHPowerBoosting true
+                                        },
+                                        v860NonCriticalExtensions {
+                                          ue-RadioAccessCapability-v860ext {
+                                            rf-Capability {
+                                              tdd128RF-Capability {
+                                                p,
+                                                j
+                                              },
+                                              tdd384RF-Capability {
+                                                o
+                                              },
+                                              tdd768RF-Capability {
+                                                p,
+                                                j
+                                              }
+                                            },
+                                            physicalChannelCapability {
+                                              fddPhysChCapability {
+                                                downlinkPhysChCapability {
+                                                  hsdsch-physical-layer-category-ext2 23,
+                                                  supportOfTargetCellPreConfig true,
+                                                  supportOfHsdschDrxOperation true
+                                                }
+                                              },
+                                              tddPhysChCapability-128 {
+                                                downlinkPhysChCapability {
+                                                  hSDSCH-physical-layer-category-extension 1,
+                                                  multiCarrier-physical-layer-category-extension 35,
+                                                  supportOfSFModeForHSPDSCHDualStream sf1
+                                                }
+                                              }
+                                            },
+                                            multiModeRAT-Capability {
+                                              supportOfEUTRAFDD doesSupportEUTRAFDD,
+                                              supportOfInterRATHOToEUTRAFDD doesSupportInterRATHOToEUTRAFDD,
+                                              supportOfEUTRATDD doesSupportEUTRATDD,
+                                              supportOfInterRATHOToEUTRATDD doesSupportInterRATHOToEUTRATDD,
+                                              eutraFeatureGroupIndicators 'A'H
+                                            },
+                                            ue-PositioningCapability {
+                                              ue-GANSSPositioning-Capability-v860ext {
+                                                networkAssistedGANSS-supportedList {
+                                                  {
+                                                    sbas-Ids 'FF'H,
+                                                    gANSS-SignalIds '00'H,
+                                                    non-native-AD-choices-supported true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            measurementCapability {
+                                              downlinkCompressedMode {
+                                                adjacentFrequencyMeasurements true
+                                              }
+                                            },
+                                            measurementCapabilityTDD {
+                                              idleIntervalMeasCapabEUTRAList {
+                                                {
+                                                  radioFrequencyBandEUTRA 1,
+                                                  idleInterval FALSE
+                                                },
+                                                {
+                                                  radioFrequencyBandEUTRA 64,
+                                                  idleInterval FALSE
+                                                }
+                                              }
+                                            },
+                                            supportOfCommonEDCH true,
+                                            supportOfMACiis true,
+                                            supportOfSPSOperation true,
+                                            supportOfControlChannelDRXOperation true,
+                                            supportOfCSG true,
+                                            ue-RadioAccessCapabBandFDDList3 {
+                                              {
+                                                radioFrequencyBandFDD bandV,
+                                                radioFrequencyBandFDD2 extension-indicator,
+                                                measurementCapability3 {
+                                                  compressedModeMeasCapabEUTRAList {
+                                                    {
+                                                      radioFrequencyBandEUTRA 48,
+                                                      compressedMode TRUE
+                                                    },
+                                                    {
+                                                      radioFrequencyBandEUTRA 22,
+                                                      compressedMode FALSE
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          ue-RATSpecificCapability-v860ext {
+                                            eutra-RadioAccessCapability {
+                                              ue-EUTRA-Capability 'FFFFFFFFFFFFFFFFFFFF'H
+                                            }
+                                          },
+                                          v880NonCriticalExtensions {
+                                            ue-RadioAccessCapability-v880ext {
+                                              supportForPriorityReselectionInUTRAN true
+                                            },
+                                            v890NonCriticalExtensions {
+                                              ue-RadioAccessCapability-v890ext {
+                                                supportCellSpecificTxDiversityinDC-Operation true
+                                              },
+                                              v920NonCriticalExtensions {
+                                                ue-RadioAccessCapability-v920ext {
+                                                  ue-RadioAccessCapabBandCombList {
+                                                    192,
+                                                    86
+                                                  },
+                                                  physicalChannelCapability {
+                                                    fddPhysChCapability {
+                                                      downlinkPhysChCapability {
+                                                        hsdsch-physical-layer-category-ext3 25,
+                                                        supportOfMimoOnlySingleStream true
+                                                      },
+                                                      uplinkPhysChCapability {
+                                                        edch-PhysicalLayerCategory-extension2 8
+                                                      }
+                                                    }
+                                                  },
+                                                  rlc-Capability {
+                                                    totalRLC-AM-BufferSize kb1150
+                                                  },
+                                                  supportOfenhancedTS0 true,
+                                                  measurementCapability {
+                                                    downlinkCompressedMode {
+                                                      interBandMeasurements true
+                                                    }
+                                                  },
+                                                  csgProximityIndicationCapability {
+                                                    supportOfIntraFreqProximityIndication true,
+                                                    supportOfInterFreqProximityIndication true,
+                                                    supportOfE-UtraProximityIndication true
+                                                  },
+                                                  neighCellSI-AcquisitionCapability {
+                                                    supportOfIntraFreqSIAcquisitionForHO true,
+                                                    supportOfInterFreqSIAcquisitionForHO true,
+                                                    supportOfE-UtraSIAcquisitionForHO true
+                                                  }
+                                                },
+                                                v970NonCriticalExtensions {
+                                                  ue-RadioAccessCapability-v970ext {
+                                                    ue-ExtendedMeasurementSupport true
+                                                  },
+                                                  va40NonCriticalExtensions {
+                                                    ue-RadioAccessCapability-va40ext {
+                                                      ue-RadioAccessCapabBandCombList-va40ext {
+                                                        {
+                                                          carrierCombination12 FALSE,
+                                                          carrierCombination21 FALSE,
+                                                          carrierCombination13 FALSE,
+                                                          carrierCombination31 FALSE,
+                                                          carrierCombination22 TRUE
+                                                        }
+                                                      },
+                                                      physicalChannelCapability {
+                                                        fddPhysChCapability {
+                                                          downlinkPhysChCapability {
+                                                            hsdsch-physical-layer-category-ext4 29,
+                                                            hsdsch-physical-layer-category-ext5 31
+                                                          }
+                                                        },
+                                                        tddPhysChCapability-128 {
+                                                          downlinkPhysChCapability {
+                                                            multiCarrier-physical-layer-category-extension2 37
+                                                          },
+                                                          uplinkPhysChCapability {
+                                                            multiCarrier-EdchPhysicalLayerCategory-128 4,
+                                                            maxNumberCarrierForMCHSUPA-TDD nf-3
+                                                          }
+                                                        }
+                                                      },
+                                                      rlc-Capability {
+                                                        totalRLC-AM-BufferSize kb1800
+                                                      },
+                                                      measurementCapability {
+                                                        interFrequencyDetectedSetMeasurements true,
+                                                        downlinkCompressedMode {
+                                                          enhancedInterFrequencyMeasurements true,
+                                                          freqSpecificCompressedMode true
+                                                        }
+                                                      },
+                                                      supportOfMUMIMO uplink,
+                                                      supportForDualCellMimoInDifferentBands true,
+                                                      ue-BasedNetworkPerformanceMeasurementsParameters {
+                                                        supportOfLoggedMeasurementsIdlePCH true
+                                                      },
+                                                      supportOfUTRANANR true,
+                                                      ue-RadioAccessCapabBandFDDList4 {
+                                                        {
+                                                          radioFrequencyBandFDD fdd1900,
+                                                          radioFrequencyBandFDD2 bandXIX,
+                                                          radioFrequencyBandFDD3 bandXXV,
+                                                          additionalSecondaryCells a2,
+                                                          nonContiguousMultiCellCombinationList {
+                                                            {
+                                                              aggregatedCells nc-2c,
+                                                              gapSize fiveMHz,
+                                                              nonContiguousMultiCellCombination22 true,
+                                                              nonContiguousMultiCellCombination31-13 true
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          radioFrequencyBandFDD bandV,
+                                                          radioFrequencyBandFDD2 bandXIII,
+                                                          radioFrequencyBandFDD3 extension-indicator,
+                                                          additionalSecondaryCells a1,
+                                                          nonContiguousMultiCellCombinationList {
+                                                            {
+                                                              aggregatedCells nc-2c,
+                                                              gapSize fiveMHz,
+                                                              nonContiguousMultiCellCombination22 true,
+                                                              nonContiguousMultiCellCombination31-13 true
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    va60NonCriticalExtensions {
+                                                      ue-RadioAccessCapability-va60ext {
+                                                        ue-RadioAccessCapabBandFDDList4 {
+                                                          {
+                                                            supportofULOLTD true
+                                                          },
+                                                          {
+                                                            supportofULOLTD true
+                                                          }
+                                                        }
+                                                      },
+                                                      va80NonCriticalExtensions {
+                                                        ue-RadioAccessCapability-va80ext {
+                                                          ue-RadioAccessCapabBandFDDList4 {
+                                                            {
+                                                              radioFrequencyBandFDD bandVI,
+                                                              radioFrequencyBandFDD2 bandVIII,
+                                                              radioFrequencyBandFDD3 bandXXV,
+                                                              additionalSecondaryCells a1,
+                                                              nonContiguousMultiCellCombinationList {
+                                                                {
+                                                                  aggregatedCells nc-3c,
+                                                                  gapSize tenMHz,
+                                                                  nonContiguousMultiCellCombination22 true,
+                                                                  nonContiguousMultiCellCombination31-13 true
+                                                                }
+                                                              },
+                                                              supportofULOLTD true
+                                                            },
+                                                            {
+                                                              radioFrequencyBandFDD fdd1900,
+                                                              radioFrequencyBandFDD2 extension-indicator,
+                                                              radioFrequencyBandFDD3 bandXXVI,
+                                                              additionalSecondaryCells a2,
+                                                              nonContiguousMultiCellCombinationList {
+                                                                {
+                                                                  aggregatedCells nc-3c,
+                                                                  gapSize tenMHz,
+                                                                  nonContiguousMultiCellCombination22 true,
+                                                                  nonContiguousMultiCellCombination31-13 true
+                                                                },
+                                                                {
+                                                                  aggregatedCells nc-2c,
+                                                                  gapSize fiveMHz,
+                                                                  nonContiguousMultiCellCombination22 true,
+                                                                  nonContiguousMultiCellCombination31-13 true
+                                                                }
+                                                              },
+                                                              supportofULOLTD true
+                                                            }
+                                                          }
+                                                        },
+                                                        laterNonCriticalExtensions {
+                                                          v9c0NonCriticalExtensions {
+                                                            ue-RadioAccessCapability-v9c0ext {
+                                                              voiceOverUTRA-PS-HS-Support true,
+                                                              srvcc-SupportFromUTRA-to-UTRA true,
+                                                              srvcc-SupportFromUTRA-to-GERAN true,
+                                                              ue-supportMac-ehsWindowSizeExtension true
+                                                            },
+                                                            vaa0NonCriticalExtensions {
+                                                              ue-RadioAccessCapability-vaa0ext {
+                                                                supportOfUMRLCre-establish-via-reconfig true,
+                                                                rf-capability {
+                                                                  supportOfMFBI true
+                                                                }
+                                                              },
+                                                              vb50NonCriticalExtensions {
+                                                                ue-RadioAccessCapability-vb50ext {
+                                                                  multiModeRAT-Capability {
+                                                                    supportOfEUTRAFDDMeasurementReportingInCELLFACH doesSupportOfEUTRAFDDMeasurementReportingInCELLFACH,
+                                                                    supportOfEUTRATDDMeasurementReportingInCELLFACH doesSupportOfEUTRATDDMeasurementReportingInCELLFACH
+                                                                  },
+                                                                  supportOfCommonERGCHBasedInterferenceControl true,
+                                                                  supportOfFallbackToR99PRACH true,
+                                                                  supportOfConcurrentDeployment true,
+                                                                  supportOfTTIalignmentAndPerHARQProcess true,
+                                                                  ue-RadioAccessCapabBandCombList-vb50ext {
+                                                                    {
+                                                                      carrierCombination14 TRUE,
+                                                                      carrierCombination41 FALSE,
+                                                                      carrierCombination15 FALSE,
+                                                                      carrierCombination51 FALSE,
+                                                                      carrierCombination16 FALSE,
+                                                                      carrierCombination61 FALSE,
+                                                                      carrierCombination17 FALSE,
+                                                                      carrierCombination71 TRUE,
+                                                                      carrierCombination23 TRUE,
+                                                                      carrierCombination32 FALSE,
+                                                                      carrierCombination24 FALSE,
+                                                                      carrierCombination42 TRUE,
+                                                                      carrierCombination25 FALSE,
+                                                                      carrierCombination52 FALSE,
+                                                                      carrierCombination26 FALSE,
+                                                                      carrierCombination62 FALSE,
+                                                                      carrierCombination33 FALSE,
+                                                                      carrierCombination34 FALSE,
+                                                                      carrierCombination43 FALSE,
+                                                                      carrierCombination44 FALSE,
+                                                                      carrierCombination35 FALSE,
+                                                                      carrierCombination53 TRUE
+                                                                    },
+                                                                    {
+                                                                      carrierCombination14 FALSE,
+                                                                      carrierCombination41 TRUE,
+                                                                      carrierCombination15 FALSE,
+                                                                      carrierCombination51 FALSE,
+                                                                      carrierCombination16 FALSE,
+                                                                      carrierCombination61 FALSE,
+                                                                      carrierCombination17 FALSE,
+                                                                      carrierCombination71 FALSE,
+                                                                      carrierCombination23 FALSE,
+                                                                      carrierCombination32 FALSE,
+                                                                      carrierCombination24 FALSE,
+                                                                      carrierCombination42 FALSE,
+                                                                      carrierCombination25 TRUE,
+                                                                      carrierCombination52 TRUE,
+                                                                      carrierCombination26 FALSE,
+                                                                      carrierCombination62 FALSE,
+                                                                      carrierCombination33 TRUE,
+                                                                      carrierCombination34 FALSE,
+                                                                      carrierCombination43 FALSE,
+                                                                      carrierCombination44 FALSE,
+                                                                      carrierCombination35 FALSE,
+                                                                      carrierCombination53 FALSE
+                                                                    }
+                                                                  },
+                                                                  multiflowCapabBandCombList {
+                                                                    {
+                                                                      numberOfCellsBandA 1,
+                                                                      numberOfFrequenciesBandA 2,
+                                                                      numberOfCellsBandB 4,
+                                                                      numberOfFrequenciesBandB 1
+                                                                    },
+                                                                    {
+                                                                      numberOfCellsBandA 6,
+                                                                      numberOfFrequenciesBandA 1,
+                                                                      numberOfCellsBandB 2,
+                                                                      numberOfFrequenciesBandB 2
+                                                                    }
+                                                                  },
+                                                                  physicalChannelCapability {
+                                                                    fddPhysChCapability {
+                                                                      downlinkPhysChCapability {
+                                                                        hsdsch-physical-layer-category-ext6 33,
+                                                                        hsdsch-physical-layer-category-ext7 35,
+                                                                        hsdsch-physical-layer-category-ext8 37,
+                                                                        supportOf4x4MimoDualStreamRestriction true,
+                                                                        supportOfHS-DSCHSecondDRXOperation true,
+                                                                        supportOfNodeBTrigHS-DPCCHTransmission true
+                                                                      },
+                                                                      uplinkPhysChCapability {
+                                                                        edch-PhysicalLayerCategory-extension3 11
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  rlc-Capability {
+                                                                    totalRLC-AM-BufferSize kb4500
+                                                                  },
+                                                                  multiflowCapability {
+                                                                    mimoInDifferentBands single-stream,
+                                                                    longerHARQProcessing true
+                                                                  },
+                                                                  ue-RadioAccessCapabBandFDDList6 {
+                                                                    {
+                                                                      radioFrequencyBandFDD fdd1900,
+                                                                      radioFrequencyBandFDD2 extension-indicator,
+                                                                      radioFrequencyBandFDD3 extension-indicator,
+                                                                      additionalSecondaryCells2 a5,
+                                                                      supportOfULCLTD true,
+                                                                      multiflowCapability {
+                                                                        numberOfCells 5,
+                                                                        numberOfFrequencies 3,
+                                                                        mimo dual-stream,
+                                                                        nonContiguousCapability {
+                                                                          gapSize tenMHz
+                                                                        }
+                                                                      },
+                                                                      mimo4x4CapabilityBand true,
+                                                                      supportOfULMIMO true,
+                                                                      measurementCapability5 {
+                                                                        compressedModeMeasCapabEUTRAList {
+                                                                          {
+                                                                            radioFrequencyBandEUTRA 160
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      freqSpecificCompressedModeForNonContiguous true
+                                                                    }
+                                                                  },
+                                                                  measurementCapability {
+                                                                    interFrequencyMeasOnConfigCarriersWithoutCompMode true,
+                                                                    cellsExcludedFromDetectedSetMeasurements true
+                                                                  },
+                                                                  measurementCapabilityTDD {
+                                                                    idleIntervalMeasCapabEUTRAList {
+                                                                      {
+                                                                        radioFrequencyBandEUTRA 208
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  rsrvcc-SupportFromUTRA-CS-to-EUTRA-FDD true,
+                                                                  rsrvcc-SupportFromUTRA-CS-to-EUTRA-TDD true,
+                                                                  supportOfHSDPCCHPowerOffsetExtension true,
+                                                                  supportOfSTTDOnDLControlChannelsWhenMultiflowOperationIsActive true
+                                                                },
+                                                                vb70NonCriticalExtensions {
+                                                                  ue-RadioAccessCapability-vb70ext {
+                                                                    measurementCapability {
+                                                                      widebandRSRQFDDMeasurements true,
+                                                                      widebandRSRQTDDMeasurements true
+                                                                    },
+                                                                    ue-RadioAccessCapabBandFDDList7 {
+                                                                      {
+                                                                        radioFrequencyBandFDD fdd2100,
+                                                                        radioFrequencyBandFDD2 extension-indicator,
+                                                                        radioFrequencyBandFDD3 bandXXV,
+                                                                        measurementCapability6 {
+                                                                          compressedModeMeasCapabEUTRAList {
+                                                                            {
+                                                                              radioFrequencyBandEUTRA 2,
+                                                                              compressedMode FALSE
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  vae0NonCriticalExtensions {
+                                                                    ue-RadioAccessCapability-vae0ext {
+                                                                      multiModeRAT-Capability {
+                                                                        eutraSupportOfMFBI true
+                                                                      }
+                                                                    },
+                                                                    vb80NonCriticalExtensions {
+                                                                      ue-RadioAccessCapability-vb80ext {
+                                                                        physicalChannelCapability {
+                                                                          fddPhysChCapability {
+                                                                            downlinkPhysChCapability {
+                                                                              non-ContiguousMulti-CellWithMIMO true
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      vc50NonCriticalExtensions {
+                                                                        ue-RadioAccessCapability-vc50ext { },
+                                                                        vd20NonCriticalExtensions {
+                                                                          ue-RadioAccessCapability-vd20ext {
+                                                                            ue-RadioAccessCapabBandCombList {
+                                                                              {
+                                                                                dualBandDualCellEdchIndication true
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          nonCriticalExtensions { }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              ueCapabilityContainer-RSC RRCConnectionSetupComplete-r3-add-ext-IEs: {
+                                rrcConnectionSetupComplete-v650ext {
+                                  ue-RadioAccessCapability-v650ext {
+                                    ue-RadioAccessCapabBandFDDList2 {
+                                      {
+                                        radioFrequencyBandFDD2 bandVIII,
+                                        fddRF-Capability {
+                                          ue-PowerClass class3,
+                                          txRxFrequencySeparation default-TxRx-separation
+                                        },
+                                        measurementCapability2 {
+                                          compressedModeMeasCapabFDDList {
+                                            {
+                                              radioFrequencyBandFDD bandVI,
+                                              radioFrequencyBandFDD2 bandIX,
+                                              dl-MeasurementsFDD FALSE,
+                                              ul-MeasurementsFDD FALSE
+                                            }
+                                          },
+                                          compressedModeMeasCapabTDDList {
+                                            {
+                                              radioFrequencyBandTDD d,
+                                              dl-MeasurementsTDD TRUE,
+                                              ul-MeasurementsTDD TRUE
+                                            },
+                                            {
+                                              radioFrequencyBandTDD b,
+                                              dl-MeasurementsTDD FALSE,
+                                              ul-MeasurementsTDD FALSE
+                                            }
+                                          },
+                                          compressedModeMeasCapabGSMList {
+                                            {
+                                              radioFrequencyBandGSM gsm900P,
+                                              dl-MeasurementsGSM FALSE,
+                                              ul-MeasurementsGSM FALSE
+                                            }
+                                          },
+                                          compressedModeMeasCapabMC {
+                                            dl-MeasurementsMC TRUE,
+                                            ul-MeasurementsMC FALSE
+                                          }
+                                        }
+                                      }
+                                    },
+                                    ue-RadioAccessCapabBandFDDList-ext {
+                                      {
+                                        radioFrequencyBandFDD fdd1800,
+                                        compressedModeMeasCapabFDDList-ext {
+                                          {
+                                            radioFrequencyBandFDD2 bandXIX,
+                                            dl-MeasurementsFDD FALSE,
+                                            ul-MeasurementsFDD TRUE
+                                          },
+                                          {
+                                            radioFrequencyBandFDD2 bandXIII,
+                                            dl-MeasurementsFDD FALSE,
+                                            ul-MeasurementsFDD FALSE
+                                          }
+                                        }
+                                      },
+                                      {
+                                        radioFrequencyBandFDD fdd2100,
+                                        compressedModeMeasCapabFDDList-ext {
+                                          {
+                                            radioFrequencyBandFDD2 bandXIX,
+                                            dl-MeasurementsFDD FALSE,
+                                            ul-MeasurementsFDD TRUE
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                v680NonCriticalExtensions {
+                                  rrcConnectionSetupComplete-v680ext {
+                                    ue-RadioAccessCapability-v680ext {
+                                      multiModeRAT-Capability-v680ext {
+                                        supportOfHandoverToGAN doesSupportHandoverToGAN
+                                      }
+                                    }
+                                  },
+                                  v7e0NonCriticalExtensions {
+                                    rrcConnectionSetupComplete-v7e0ext {
+                                      ue-RadioAccessCapability {
+                                        supportForTwoDRXSchemesInPCH true,
+                                        supportEDPDCHPowerInterpolation true
+                                      }
+                                    },
+                                    v7f0NonCriticalExtensions {
+                                      rrcConnectionSetupComplete-v7f0ext {
+                                        ue-RadioAccessCapability {
+                                          supportofTxDivOnNonMIMOChannel true,
+                                          physicalChannelCapability-LCR {
+                                            tdd128-PhysChCapability {
+                                              downlinkPhysChCapability {
+                                                maxTS-PerSubFrame 1,
+                                                maxPhysChPerFrame 2,
+                                                minimumSF sf1,
+                                                supportOfPDSCH FALSE,
+                                                maxPhysChPerTS 15,
+                                                supportOf8PSK FALSE
+                                              },
+                                              uplinkPhysChCapability {
+                                                maxTS-PerSubFrame 2,
+                                                maxPhysChPerTimeslot ts1,
+                                                minimumSF sf4,
+                                                supportOfPUSCH TRUE,
+                                                supportOf8PSK FALSE
+                                              }
+                                            }
+                                          },
+                                          ue-RadioAccessCapabilityComp-TDD128 {
+                                            hSDSCH-physical-layer-category 32,
+                                            multiCarrier-physical-layer-category 1,
+                                            tdd-edch-PhysicalLayerCategory 2,
+                                            dl-CapabilityWithSimultaneousHS-DSCHConfig kbps64,
+                                            supportForCSVoiceoverHSPA true,
+                                            totalRLC-AM-BufferSize kb300
+                                          }
+                                        }
+                                      },
+                                      va40NonCriticalExtensions {
+                                        rrcConnectionSetupCompleteBand-va40ext {
+                                          ue-RadioAccessCapabBand {
+                                            ue-RadioAccessCapabBandFDDList5 {
+                                              {
+                                                radioFrequencyBandFDD3 bandXXVI,
+                                                fddRF-Capability {
+                                                  ue-PowerClass class1,
+                                                  txRxFrequencySeparation default-TxRx-separation
+                                                },
+                                                measurementCapability4 {
+                                                  compressedModeMeasCapabFDDList2 {
+                                                    {
+                                                      radioFrequencyBandFDD extension-indicator,
+                                                      radioFrequencyBandFDD2 bandXI,
+                                                      dl-MeasurementsFDD FALSE,
+                                                      ul-MeasurementsFDD FALSE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabFDDList3 {
+                                                    {
+                                                      radioFrequencyBandFDD3 bandXXV,
+                                                      dl-MeasurementsFDD FALSE,
+                                                      ul-MeasurementsFDD FALSE
+                                                    },
+                                                    {
+                                                      radioFrequencyBandFDD3 bandXXVI,
+                                                      dl-MeasurementsFDD FALSE,
+                                                      ul-MeasurementsFDD TRUE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabTDDList {
+                                                    {
+                                                      radioFrequencyBandTDD b,
+                                                      dl-MeasurementsTDD FALSE,
+                                                      ul-MeasurementsTDD TRUE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabGSMList {
+                                                    {
+                                                      radioFrequencyBandGSM gsm450,
+                                                      dl-MeasurementsGSM FALSE,
+                                                      ul-MeasurementsGSM FALSE
+                                                    },
+                                                    {
+                                                      radioFrequencyBandGSM gsm1900,
+                                                      dl-MeasurementsGSM TRUE,
+                                                      ul-MeasurementsGSM FALSE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabMC {
+                                                    dl-MeasurementsMC FALSE,
+                                                    ul-MeasurementsMC FALSE
+                                                  },
+                                                  compressedModeMeasCapabEUTRAList {
+                                                    {
+                                                      radioFrequencyBandEUTRA 64,
+                                                      compressedMode FALSE
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            ue-RadioAccessCapabBandFDDList-ext2 {
+                                              {
+                                                radioFrequencyBandFDD bandVII,
+                                                radioFrequencyBandFDD2 bandXIII,
+                                                compressedModeMeasCapabFDDList3 {
+                                                  {
+                                                    radioFrequencyBandFDD3 bandXXVI,
+                                                    dl-MeasurementsFDD FALSE,
+                                                    ul-MeasurementsFDD TRUE
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        nonCriticalExtensions { }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              ueCapabilityContainer-UCI UECapabilityInformation-r3-add-ext-IEs: {
+                                ueCapabilityInformation-v650ext {
+                                  ue-RadioAccessCapability-v650ext {
+                                    ue-RadioAccessCapabBandFDDList2 {
+                                      {
+                                        radioFrequencyBandFDD2 bandXI,
+                                        fddRF-Capability {
+                                          ue-PowerClass class2,
+                                          txRxFrequencySeparation default-TxRx-separation
+                                        },
+                                        measurementCapability2 {
+                                          compressedModeMeasCapabFDDList {
+                                            {
+                                              radioFrequencyBandFDD bandVI,
+                                              radioFrequencyBandFDD2 bandXIX,
+                                              dl-MeasurementsFDD FALSE,
+                                              ul-MeasurementsFDD FALSE
+                                            },
+                                            {
+                                              radioFrequencyBandFDD fdd1900,
+                                              radioFrequencyBandFDD2 bandXIII,
+                                              dl-MeasurementsFDD TRUE,
+                                              ul-MeasurementsFDD TRUE
+                                            }
+                                          },
+                                          compressedModeMeasCapabTDDList {
+                                            {
+                                              radioFrequencyBandTDD a,
+                                              dl-MeasurementsTDD FALSE,
+                                              ul-MeasurementsTDD FALSE
+                                            }
+                                          },
+                                          compressedModeMeasCapabGSMList {
+                                            {
+                                              radioFrequencyBandGSM gsm1800,
+                                              dl-MeasurementsGSM FALSE,
+                                              ul-MeasurementsGSM FALSE
+                                            }
+                                          },
+                                          compressedModeMeasCapabMC {
+                                            dl-MeasurementsMC FALSE,
+                                            ul-MeasurementsMC FALSE
+                                          }
+                                        }
+                                      }
+                                    },
+                                    ue-RadioAccessCapabBandFDDList-ext {
+                                      {
+                                        radioFrequencyBandFDD extension-indicator,
+                                        compressedModeMeasCapabFDDList-ext {
+                                          {
+                                            radioFrequencyBandFDD2 bandXV,
+                                            dl-MeasurementsFDD FALSE,
+                                            ul-MeasurementsFDD FALSE
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                v680NonCriticalExtensions {
+                                  ueCapabilityInformation-v680ext {
+                                    ue-RadioAccessCapability-v680ext {
+                                      multiModeRAT-Capability-v680ext {
+                                        supportOfHandoverToGAN doesSupportHandoverToGAN
+                                      }
+                                    }
+                                  },
+                                  v7e0NonCriticalExtensions {
+                                    ueCapabilityInformation-v7e0ext {
+                                      ue-RadioAccessCapability {
+                                        supportForTwoDRXSchemesInPCH true,
+                                        supportEDPDCHPowerInterpolation true
+                                      }
+                                    },
+                                    v7f0NonCriticalExtensions {
+                                      ueCapabilityInformation-v7f0ext {
+                                        ue-RadioAccessCapability {
+                                          supportofTxDivOnNonMIMOChannel true,
+                                          physicalChannelCapability-LCR {
+                                            tdd128-PhysChCapability {
+                                              downlinkPhysChCapability {
+                                                maxTS-PerSubFrame 2,
+                                                maxPhysChPerFrame 2,
+                                                minimumSF sf16,
+                                                supportOfPDSCH FALSE,
+                                                maxPhysChPerTS 16,
+                                                supportOf8PSK FALSE
+                                              },
+                                              uplinkPhysChCapability {
+                                                maxTS-PerSubFrame 1,
+                                                maxPhysChPerTimeslot ts1,
+                                                minimumSF sf2,
+                                                supportOfPUSCH TRUE,
+                                                supportOf8PSK TRUE
+                                              }
+                                            }
+                                          },
+                                          ue-RadioAccessCapabilityComp-TDD128 {
+                                            hSDSCH-physical-layer-category 22,
+                                            multiCarrier-physical-layer-category 22,
+                                            tdd-edch-PhysicalLayerCategory 1,
+                                            dl-CapabilityWithSimultaneousHS-DSCHConfig kbps64,
+                                            supportForCSVoiceoverHSPA true,
+                                            totalRLC-AM-BufferSize kb200
+                                          }
+                                        }
+                                      },
+                                      va40NonCriticalExtensions {
+                                        ueCapabilityInformation-va40ext {
+                                          ue-RadioAccessCapabBand {
+                                            ue-RadioAccessCapabBandFDDList5 {
+                                              {
+                                                radioFrequencyBandFDD3 bandXXV,
+                                                fddRF-Capability {
+                                                  ue-PowerClass class4,
+                                                  txRxFrequencySeparation default-TxRx-separation
+                                                },
+                                                measurementCapability4 {
+                                                  compressedModeMeasCapabFDDList2 {
+                                                    {
+                                                      radioFrequencyBandFDD fdd2100,
+                                                      radioFrequencyBandFDD2 bandXV,
+                                                      dl-MeasurementsFDD TRUE,
+                                                      ul-MeasurementsFDD TRUE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabFDDList3 {
+                                                    {
+                                                      radioFrequencyBandFDD3 bandXXVI,
+                                                      dl-MeasurementsFDD FALSE,
+                                                      ul-MeasurementsFDD TRUE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabTDDList {
+                                                    {
+                                                      radioFrequencyBandTDD a,
+                                                      dl-MeasurementsTDD FALSE,
+                                                      ul-MeasurementsTDD TRUE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabGSMList {
+                                                    {
+                                                      radioFrequencyBandGSM gsm900E,
+                                                      dl-MeasurementsGSM TRUE,
+                                                      ul-MeasurementsGSM FALSE
+                                                    }
+                                                  },
+                                                  compressedModeMeasCapabMC {
+                                                    dl-MeasurementsMC FALSE,
+                                                    ul-MeasurementsMC TRUE
+                                                  },
+                                                  compressedModeMeasCapabEUTRAList {
+                                                    {
+                                                      radioFrequencyBandEUTRA 22,
+                                                      compressedMode FALSE
+                                                    },
+                                                    {
+                                                      radioFrequencyBandEUTRA 1,
+                                                      compressedMode FALSE
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            ue-RadioAccessCapabBandFDDList-ext2 {
+                                              {
+                                                radioFrequencyBandFDD fdd2100,
+                                                radioFrequencyBandFDD2 bandXIX,
+                                                compressedModeMeasCapabFDDList3 {
+                                                  {
+                                                    radioFrequencyBandFDD3 bandXXVI,
+                                                    dl-MeasurementsFDD FALSE,
+                                                    ul-MeasurementsFDD FALSE
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                radioFrequencyBandFDD extension-indicator,
+                                                radioFrequencyBandFDD2 bandXIII,
+                                                compressedModeMeasCapabFDDList3 {
+                                                  {
+                                                    radioFrequencyBandFDD3 bandXXVI,
+                                                    dl-MeasurementsFDD FALSE,
+                                                    ul-MeasurementsFDD FALSE
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        nonCriticalExtensions { }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              rab-InformationSetupList {
+                                {
+                                  rab-Info-r6-ext {
+                                    mbms-SessionIdentity 'FF'H
+                                  }
+                                }
+                              },
+                              measuredResultsOnRACHinterFreq {
+                                interFreqCellIndication-SIB11 0,
+                                interFreqCellIndication-SIB12 1,
+                                interFreqRACHRepCellsList {
+                                  0,
+                                  31
+                                }
+                              },
+                              mbms-JoinedInformation {
+                                p-TMSI 'FFFFFFFF'H
+                              },
+                              intraFreqReportingCriteria {
+                                event {
+                                  replacementActivationThreshold t2,
+                                  reportingAmount ra32,
+                                  reportingInterval ri16
+                                },
+                                hysteresis 0,
+                                timeToTrigger ttt10,
+                                reportingCellStatus withinActiveSet : e4
+                              }
+                            },
+                            v6b0NonCriticalExtensions {
+                              sRNC-RelocationInfo-v6b0ext {
+                                rab-InformationSetupListExt {
+                                  {
+                                    rab-Info-v6b0ext {
+                                      mbms-ServiceIdentity 'FFFFFF'H
+                                    }
+                                  }
+                                },
+                                mbmsSelectedServiceInfo {
+                                  status some : {
+                                    {
+                                      serviceIdentity 'FFFFFF'H,
+                                      plmn-Identity other : explicitPLMN-Id : {
+                                        mcc {
+                                          6,
+                                          3,
+                                          0
+                                        },
+                                        mnc {
+                                          1,
+                                          8
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              v770NonCriticalExtensions {
+                                sRNC-RelocationInfo-v770ext {
+                                  thresholdSFN-GPS-TOW-us us2,
+                                  srns-t-305 m30
+                                },
+                                v7e0NonCriticalExtensions {
+                                  sRNC-RelocationInfo-v7e0ext {
+                                    ue-RadioAccessCapability {
+                                      supportForTwoDRXSchemesInPCH true,
+                                      supportEDPDCHPowerInterpolation true
+                                    }
+                                  },
+                                  v7f0NonCriticalExtensions {
+                                    sRNC-RelocationInfo-v7f0ext {
+                                      ue-RadioAccessCapability {
+                                        supportofTxDivOnNonMIMOChannel true,
+                                        physicalChannelCapability-LCR {
+                                          tdd128-PhysChCapability {
+                                            downlinkPhysChCapability {
+                                              maxTS-PerSubFrame 6,
+                                              maxPhysChPerFrame 48,
+                                              minimumSF sf1,
+                                              supportOfPDSCH FALSE,
+                                              maxPhysChPerTS 12,
+                                              supportOf8PSK TRUE
+                                            },
+                                            uplinkPhysChCapability {
+                                              maxTS-PerSubFrame 3,
+                                              maxPhysChPerTimeslot ts1,
+                                              minimumSF sf1,
+                                              supportOfPUSCH FALSE,
+                                              supportOf8PSK FALSE
+                                            }
+                                          }
+                                        },
+                                        ue-RadioAccessCapabilityComp-TDD128 {
+                                          hSDSCH-physical-layer-category 1,
+                                          multiCarrier-physical-layer-category 48,
+                                          tdd-edch-PhysicalLayerCategory 4,
+                                          dl-CapabilityWithSimultaneousHS-DSCHConfig kbps64,
+                                          supportForCSVoiceoverHSPA true,
+                                          totalRLC-AM-BufferSize kb200
+                                        }
+                                      }
+                                    },
+                                    nonCriticalExtensions { }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

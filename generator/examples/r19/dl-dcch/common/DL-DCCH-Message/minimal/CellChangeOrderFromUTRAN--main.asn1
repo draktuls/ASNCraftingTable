@@ -1,0 +1,17 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message cellChangeOrderFromUTRAN : r3 : {
+    cellChangeOrderFromUTRAN-IEs {
+      rrc-TransactionIdentifier 0,
+      interRAT-TargetCellDescription {
+        technologySpecificInfo gsm : {
+          bsic {
+            ncc 0,
+            bcc 0
+          },
+          frequency-band dcs1800BandUsed,
+          bcch-ARFCN 0
+        }
+      }
+    }
+  }
+}

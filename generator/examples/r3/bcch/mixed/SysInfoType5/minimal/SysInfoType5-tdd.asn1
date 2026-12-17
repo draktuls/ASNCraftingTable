@@ -1,0 +1,53 @@
+-- TDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType5; minimal; tdd.
+message InformationElements.SysInfoType5 ::= {
+  sib6indicator FALSE,
+  pich-PowerOffset -10,
+  modeSpecificInfo tdd : {
+    openLoopPowerControl-TDD {
+      primaryCCPCH-TX-Power 6,
+      prach-ConstantValue -35,
+      dpch-ConstantValue -35
+    }
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo tdd : {
+          timeslot 0,
+          channelisationCodeList sf8 : {
+            cc8-1
+          },
+          prach-Midamble direct
+        }
+      },
+      transportChannelIdentity 1,
+      modeSpecificInfo tdd : NULL
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo tdd : {
+          commonTimeslotInfo {
+            secondInterleavingMode frameRelated,
+            puncturingLimit pl0-40
+          },
+          individualTimeslotInfo {
+            timeslotNumber 0,
+            tfci-Existence FALSE,
+            midambleShiftAndBurstType {
+              burstType type1 : {
+                midambleConfigurationBurstType1and3 ms4,
+                midambleAllocationMode defaultMidamble : NULL
+              }
+            }
+          },
+          channelisationCode {
+            cc16-1
+          }
+        }
+      }
+    }
+  }
+}

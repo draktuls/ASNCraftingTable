@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib10-v1610 : {
+          hrnn-List-r16 {
+            {
+              hrnn-r16 '4E5231'H -- NR1 --
+            }
+          }
+        }
+      }
+    }
+  }
+}

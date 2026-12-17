@@ -1,0 +1,80 @@
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType15; extreme; fdd.
+message InformationElements.SysInfoType15 ::= {
+  ue-positioning-GPS-CipherParameters {
+    cipheringKeyFlag '0'B,
+    cipheringSerialNumber 65535
+  },
+  ue-positioning-GPS-ReferenceLocation {
+    ellipsoidPointAltitudeEllipsoide {
+      latitudeSign north,
+      latitude 0,
+      longitude 8388607,
+      altitudeDirection height,
+      altitude 24575,
+      uncertaintySemiMajor 42,
+      uncertaintySemiMinor 42,
+      orientationMajorAxis 29,
+      uncertaintyAltitude 1,
+      confidence 99
+    }
+  },
+  ue-positioning-GPS-ReferenceTime {
+    gps-Week 1022,
+    gps-tow-1msec 1,
+    utran-GPSReferenceTime {
+      utran-GPSTimingOfCell {
+        ms-part 1,
+        ls-part 3221225471
+      },
+      modeSpecificInfo fdd : {
+        referenceIdentity {
+          primaryScramblingCode 1
+        }
+      },
+      sfn 3071
+    },
+    sfn-tow-Uncertainty lessThan10,
+    utran-GPS-DriftRate utran-GPSDrift-5,
+    gps-TOW-AssistList {
+      {
+        satID 31,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '11'B,
+        alert FALSE,
+        antiSpoof FALSE
+      },
+      {
+        satID 1,
+        tlm-Message '11111111111111'B,
+        tlm-Reserved '00'B,
+        alert FALSE,
+        antiSpoof TRUE
+      },
+      {
+        satID 62,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '00'B,
+        alert FALSE,
+        antiSpoof FALSE
+      },
+      {
+        satID 15,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '10'B,
+        alert TRUE,
+        antiSpoof TRUE
+      }
+    }
+  },
+  ue-positioning-GPS-Real-timeIntegrity {
+    21,
+    0,
+    63,
+    31,
+    1,
+    62,
+    15,
+    47
+  },
+  nonCriticalExtensions { }
+}

@@ -1,0 +1,85 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 4,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellReconfigurationRequestFDD: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 49151
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 0
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 0
+      },
+      {
+        id 393,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-ReconfRqst: {
+          n-INSYNC-IND 64,
+          n-OUTSYNC-IND 2,
+          t-RLFAILURE 191
+        }
+      },
+      {
+        id 179,
+        criticality reject,
+        value PrimarySCH-Information-Cell-ReconfRqstFDD: {
+          commonPhysicalChannelID 1,
+          primarySCH-Power 150
+        }
+      },
+      {
+        id 264,
+        criticality reject,
+        value SecondarySCH-Information-Cell-ReconfRqstFDD: {
+          commonPhysicalChannelID 0,
+          secondarySCH-Power 149
+        }
+      },
+      {
+        id 177,
+        criticality reject,
+        value PrimaryCPICH-Information-Cell-ReconfRqstFDD: {
+          commonPhysicalChannelID 255,
+          primaryCPICH-Power -99
+        }
+      },
+      {
+        id 262,
+        criticality reject,
+        value SecondaryCPICH-InformationList-Cell-ReconfRqstFDD: {
+          {
+            id 260,
+            criticality reject,
+            value SecondaryCPICH-InformationItem-Cell-ReconfRqstFDD: {
+              commonPhysicalChannelID 254,
+              secondaryCPICH-Power -225
+            }
+          }
+        }
+      },
+      {
+        id 175,
+        criticality reject,
+        value PrimaryCCPCH-Information-Cell-ReconfRqstFDD: {
+          bCH-information {
+            commonTransportChannelID 85,
+            bCH-Power -350
+          }
+        }
+      }
+    }
+  }
+}

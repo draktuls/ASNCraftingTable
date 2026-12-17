@@ -1,0 +1,36 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 24,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkDeletionRequest: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 349525
+      },
+      {
+        id 44,
+        criticality reject,
+        value CRNC-CommunicationContextID: 1048574
+      },
+      {
+        id 213,
+        criticality notify,
+        value RL-informationList-RL-DeletionRqst: {
+          {
+            id 206,
+            criticality notify,
+            value RL-informationItem-RL-DeletionRqst: {
+              rL-ID 10
+            }
+          }
+        }
+      }
+    }
+  }
+}

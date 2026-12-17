@@ -1,0 +1,105 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message uraUpdateConfirm : r3 : {
+    uraUpdateConfirm-r3 {
+      rrc-TransactionIdentifier 1,
+      integrityProtectionModeInfo {
+        integrityProtectionModeCommand startIntegrityProtection : {
+          integrityProtInitNumber 'AAAAAAAA'H
+        },
+        integrityProtectionAlgorithm uia1
+      },
+      cipheringModeInfo {
+        cipheringModeCommand startRestart : uea1,
+        activationTimeForDPCH 0,
+        rb-DL-CiphActivationTimeInfo {
+          {
+            rb-Identity 11,
+            rlc-SequenceNumber 0
+          },
+          {
+            rb-Identity 1,
+            rlc-SequenceNumber 4095
+          },
+          {
+            rb-Identity 32,
+            rlc-SequenceNumber 2047
+          },
+          {
+            rb-Identity 16,
+            rlc-SequenceNumber 1
+          },
+          {
+            rb-Identity 2,
+            rlc-SequenceNumber 4094
+          },
+          {
+            rb-Identity 31,
+            rlc-SequenceNumber 1023
+          }
+        }
+      },
+      new-U-RNTI {
+        srnc-Identity '000'H,
+        s-RNTI '00000'H
+      },
+      new-C-RNTI 'FFFF'H,
+      rrc-StateIndicator ura-PCH,
+      utran-DRX-CycleLengthCoeff 6,
+      cn-InformationInfo {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4
+          }
+        },
+        cn-CommonGSM-MAP-NAS-SysInfo 'FFFF'H,
+        cn-DomainInformationList {
+          {
+            cn-DomainIdentity cs-domain,
+            cn-DomainSpecificNAS-Info 'FFFF'H
+          }
+        }
+      },
+      ura-Identity 'FFFF'H,
+      dl-CounterSynchronisationInfo {
+        rB-WithPDCP-InfoList {
+          {
+            rb-Identity 32,
+            pdcp-SN-Info 21845
+          },
+          {
+            rb-Identity 16,
+            pdcp-SN-Info 0
+          },
+          {
+            rb-Identity 2,
+            pdcp-SN-Info 65535
+          }
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v690NonCriticalExtensions {
+        uraUpdateConfirm-v690ext {
+          primary-plmn-Identity {
+            mcc {
+              9,
+              4,
+              1
+            },
+            mnc {
+              1,
+              8
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

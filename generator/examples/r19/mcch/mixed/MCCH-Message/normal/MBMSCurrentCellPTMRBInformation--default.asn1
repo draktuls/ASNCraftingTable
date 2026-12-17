@@ -1,0 +1,3 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsCurrentCellPTMRBInformation : { }
+}

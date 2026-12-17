@@ -1,0 +1,11 @@
+-- Shared FDD/TDD encoding.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType13; normal; fdd.
+message InformationElements.SysInfoType13 ::= {
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : '00'H,
+      cn-DRX-CycleLengthCoeff 7
+    }
+  }
+}

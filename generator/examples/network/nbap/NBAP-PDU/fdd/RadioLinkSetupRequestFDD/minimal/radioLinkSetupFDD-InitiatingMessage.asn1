@@ -1,0 +1,120 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 27,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupRequestFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality reject,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 295,
+        criticality reject,
+        value UL-DPCH-Information-RL-SetupRqstFDD: {
+          ul-ScramblingCode {
+            uL-ScramblingCodeNumber 0,
+            uL-ScramblingCodeLength short
+          },
+          minUL-ChannelisationCodeLength v4,
+          ul-PunctureLimit 0,
+          tFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0
+              }
+            }
+          },
+          ul-DPCCH-SlotFormat 0,
+          ul-SIR-Target -82,
+          diversityMode none
+        }
+      },
+      {
+        id 56,
+        criticality reject,
+        value DCH-FDD-Information: {
+          {
+            payloadCRC-PresenceIndicator cRC-Included,
+            ul-FP-Mode normal,
+            toAWS 0,
+            toAWE 0,
+            dCH-SpecificInformationList {
+              {
+                dCH-ID 0,
+                ul-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-10,
+                    channelCoding no-codingTDD,
+                    rateMatchingAttribute 1,
+                    cRC-Size v0,
+                    mode tdd : frame-related
+                  }
+                },
+                dl-TransportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTimeInterval msec-10,
+                    channelCoding no-codingTDD,
+                    rateMatchingAttribute 1,
+                    cRC-Size v0,
+                    mode tdd : frame-related
+                  }
+                },
+                allocationRetentionPriority {
+                  priorityLevel 0,
+                  pre-emptionCapability shall-not-trigger-pre-emption,
+                  pre-emptionVulnerability not-pre-emptable
+                },
+                frameHandlingPriority 0,
+                qE-Selector selected
+              }
+            }
+          }
+        }
+      },
+      {
+        id 216,
+        criticality notify,
+        value RL-InformationList-RL-SetupRqstFDD: {
+          {
+            id 211,
+            criticality notify,
+            value RL-InformationItem-RL-SetupRqstFDD: {
+              rL-ID 0,
+              c-ID 0,
+              firstRLS-indicator first-RLS,
+              frameOffset 0,
+              chipOffset 0,
+              dl-CodeInformation {
+                {
+                  dl-ScramblingCode 0,
+                  fdd-DL-ChannelisationCodeNumber 0
+                }
+              },
+              initialDL-transmissionPower -350,
+              maximumDL-power -350,
+              minimumDL-power -350
+            }
+          }
+        }
+      }
+    }
+  }
+}

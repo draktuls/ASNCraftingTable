@@ -1,0 +1,98 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 27,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupResponseFDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1048574
+      },
+      {
+        id 143,
+        criticality ignore,
+        value NodeB-CommunicationContextID: 349525
+      },
+      {
+        id 40,
+        criticality ignore,
+        value CommunicationControlPortID: 0
+      },
+      {
+        id 224,
+        criticality ignore,
+        value RL-InformationResponseList-RL-SetupRspFDD: {
+          {
+            id 220,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-SetupRspFDD: {
+              rL-ID 15,
+              rL-Set-ID 0,
+              received-total-wide-band-power 465,
+              diversityIndication combining : {
+                rL-ID 23
+              },
+              not-Used-dSCH-InformationResponseList NULL,
+              sSDT-SupportIndicator not-Used-sSDT-Supported
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 0,
+            ddMode tdd
+          },
+          triggeringMessage unsuccessfull-outcome,
+          procedureCriticality ignore,
+          transactionID shortTransActionId : 31,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 16383,
+              repetitionNumber 0
+            },
+            {
+              iECriticality reject,
+              iE-ID 49151,
+              repetitionNumber 255
+            },
+            {
+              iECriticality notify,
+              iE-ID 21845,
+              repetitionNumber 127
+            },
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 1
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 254
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 63
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

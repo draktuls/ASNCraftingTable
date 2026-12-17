@@ -1,0 +1,1899 @@
+example UEInformationResponse ::= {
+  rrc-TransactionIdentifier 0,
+  loggedMeasReport {
+    absoluteTimeInfo 'FFFFFFFFFFFF'H,
+    traceReference {
+      plmn-Identity {
+        mcc {
+          6,
+          3,
+          0
+        },
+        mnc {
+          1,
+          8
+        }
+      },
+      traceId 'FFFFFF'H
+    },
+    traceRecordingSession {
+      traceRecordingSession 'FFFF'H
+    },
+    tce-Id {
+      tce-Id 'FF'H
+    },
+    loggedMeasInfoList {
+      modeSpecificInfo fdd : {
+        loggedMeasInfoList {
+          {
+            relativeTimeStamp 2400,
+            loggedMeasServingCellMeas {
+              cellIdentity 'FFFFFFF'H,
+              cpich-RSCP 1,
+              cpich-Ec-N0 47
+            },
+            loggedMeasIntrafreqNeighbourList {
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 170
+                },
+                cpich-RSCP 126,
+                cpich-Ec-N0 31
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 0
+                },
+                cpich-RSCP 31,
+                cpich-Ec-N0 1
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 511
+                },
+                cpich-RSCP 95,
+                cpich-Ec-N0 62
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 255
+                },
+                cpich-RSCP 42,
+                cpich-Ec-N0 15
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 1
+                },
+                cpich-RSCP 0,
+                cpich-Ec-N0 47
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 510
+                },
+                cpich-RSCP 127,
+                cpich-Ec-N0 21
+              },
+              {
+                primaryCPICH-Info {
+                  primaryScramblingCode 127
+                },
+                cpich-RSCP 63,
+                cpich-Ec-N0 0
+              }
+            },
+            loggedMeasInterfreqList {
+              {
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 16383,
+                    uarfcn-DL 8191
+                  }
+                },
+                loggedMeasInterfreqNeighbourList {
+                  {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 170
+                    },
+                    cpich-RSCP 63,
+                    cpich-Ec-N0 0
+                  },
+                  {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 0
+                    },
+                    cpich-RSCP 1,
+                    cpich-Ec-N0 63
+                  },
+                  {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 511
+                    },
+                    cpich-RSCP 126,
+                    cpich-Ec-N0 31
+                  },
+                  {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 255
+                    },
+                    cpich-RSCP 31,
+                    cpich-Ec-N0 1
+                  }
+                }
+              }
+            },
+            loggedMeasInterRATNeighbourMeas {
+              loggedMeasEUTRAFreqList {
+                {
+                  earfcn 1,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    },
+                    {
+                      physicalCellIdentity 1,
+                      rSRP 32,
+                      rSRQ 16
+                    },
+                    {
+                      physicalCellIdentity 502,
+                      rSRP 0,
+                      rSRQ 1
+                    },
+                    {
+                      physicalCellIdentity 125,
+                      rSRP 97,
+                      rSRQ 32
+                    },
+                    {
+                      physicalCellIdentity 377,
+                      rSRP 48,
+                      rSRQ 8
+                    },
+                    {
+                      physicalCellIdentity 167,
+                      rSRP 1,
+                      rSRQ 24
+                    }
+                  }
+                },
+                {
+                  earfcn 65534,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    },
+                    {
+                      physicalCellIdentity 1,
+                      rSRP 32,
+                      rSRQ 16
+                    },
+                    {
+                      physicalCellIdentity 502,
+                      rSRP 0,
+                      rSRQ 1
+                    }
+                  }
+                },
+                {
+                  earfcn 16383,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    }
+                  }
+                },
+                {
+                  earfcn 49151,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    },
+                    {
+                      physicalCellIdentity 1,
+                      rSRP 32,
+                      rSRQ 16
+                    },
+                    {
+                      physicalCellIdentity 502,
+                      rSRP 0,
+                      rSRQ 1
+                    },
+                    {
+                      physicalCellIdentity 125,
+                      rSRP 97,
+                      rSRQ 32
+                    },
+                    {
+                      physicalCellIdentity 377,
+                      rSRP 48,
+                      rSRQ 8
+                    },
+                    {
+                      physicalCellIdentity 167,
+                      rSRP 1,
+                      rSRQ 24
+                    },
+                    {
+                      physicalCellIdentity 0,
+                      rSRP 96,
+                      rSRQ 11
+                    },
+                    {
+                      physicalCellIdentity 503,
+                      rSRP 24,
+                      rSRQ 0
+                    }
+                  }
+                },
+                {
+                  earfcn 21845,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    },
+                    {
+                      physicalCellIdentity 1,
+                      rSRP 32,
+                      rSRQ 16
+                    },
+                    {
+                      physicalCellIdentity 502,
+                      rSRP 0,
+                      rSRQ 1
+                    },
+                    {
+                      physicalCellIdentity 125,
+                      rSRP 97,
+                      rSRQ 32
+                    }
+                  }
+                },
+                {
+                  earfcn 0,
+                  loggedMeasEUTRAFreqNeighbourInfoList {
+                    {
+                      physicalCellIdentity 251,
+                      rSRP 72,
+                      rSRQ 33
+                    },
+                    {
+                      physicalCellIdentity 1,
+                      rSRP 32,
+                      rSRQ 16
+                    }
+                  }
+                }
+              },
+              loggedMeasGSMNeighbourCellsList {
+                {
+                  bsic {
+                    ncc 6,
+                    bcc 6
+                  },
+                  frequency-band dcs1800BandUsed,
+                  bcch-ARFCN 767,
+                  gsm-CarrierRSSI '101010'B
+                },
+                {
+                  bsic {
+                    ncc 1,
+                    bcc 1
+                  },
+                  frequency-band pcs1900BandUsed,
+                  bcch-ARFCN 341,
+                  gsm-CarrierRSSI '111111'B
+                }
+              }
+            },
+            loggedMeasLocationInfo ellipsoidPointAltitude : {
+              latitudeSign north,
+              latitude 2097151,
+              longitude 8388606,
+              altitudeDirection depth,
+              altitude 8191
+            }
+          }
+        }
+      }
+    },
+    loggedMeasAvailable true
+  },
+  loggedANRReportInfoList {
+    {
+      plmn-Identity {
+        mcc {
+          9,
+          4,
+          1
+        },
+        mnc {
+          3,
+          0
+        }
+      },
+      servingCell 'FFFFFFF'H,
+      loggedCellInfo loggedGSMCellInfo : {
+        plmn-Identity {
+          mcc {
+            6,
+            3,
+            0
+          },
+          mnc {
+            3,
+            0,
+            9
+          }
+        },
+        lac 'AAAA'H,
+        gsmCellIdentity '0000'H,
+        bcch-ARFCN 0,
+        bandIndicator dcs1800BandUsed,
+        bsic {
+          ncc 5,
+          bcc 1
+        }
+      }
+    },
+    {
+      plmn-Identity {
+        mcc {
+          9,
+          4,
+          1
+        },
+        mnc {
+          3,
+          0,
+          9
+        }
+      },
+      servingCell '0000000'H,
+      loggedCellInfo loggedGSMCellInfo : {
+        plmn-Identity {
+          mcc {
+            6,
+            3,
+            0
+          },
+          mnc {
+            3,
+            0
+          }
+        },
+        lac 'FFFF'H,
+        gsmCellIdentity 'AAAA'H,
+        bcch-ARFCN 1023,
+        bandIndicator dcs1800BandUsed,
+        bsic {
+          ncc 2,
+          bcc 5
+        }
+      }
+    }
+  },
+  vb50NonCriticalExtensions {
+    ueInformationResponse-vb50ext {
+      loggedMeasReport {
+        loggedMeasInfoList {
+          modeSpecificInfo fdd : {
+            loggedMeasInfoList {
+              {
+                loggedMeasServingCellMeas {
+                  plmnIdentity {
+                    mcc {
+                      1,
+                      8,
+                      2
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                },
+                loggedMeasLocationInfo ellipsoidPointAltitudeEllipse : {
+                  latitudeSign south,
+                  latitude 8388607,
+                  longitude -4194305,
+                  altitudeDirection depth,
+                  altitude 32767,
+                  uncertaintySemiMajor 95,
+                  uncertaintySemiMinor 0,
+                  orientationMajorAxis 22,
+                  uncertaintyAltitude 0,
+                  confidence 75
+                },
+                loggedMeasInterRATNeighbourMeas {
+                  loggedMeasEUTRAFreqList {
+                    {
+                      earfcn 262143
+                    },
+                    {
+                      earfcn 163839
+                    },
+                    {
+                      earfcn 65537
+                    }
+                  }
+                }
+              },
+              {
+                loggedMeasServingCellMeas {
+                  plmnIdentity {
+                    mcc {
+                      1,
+                      8,
+                      2
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  }
+                },
+                loggedMeasLocationInfo ellipsoidPointAltitudeEllipse : {
+                  latitudeSign north,
+                  latitude 4194303,
+                  longitude 4194303,
+                  altitudeDirection height,
+                  altitude 16383,
+                  uncertaintySemiMajor 42,
+                  uncertaintySemiMinor 127,
+                  orientationMajorAxis 66,
+                  uncertaintyAltitude 127,
+                  confidence 33
+                },
+                loggedMeasInterRATNeighbourMeas {
+                  loggedMeasEUTRAFreqList {
+                    {
+                      earfcn 262143
+                    }
+                  }
+                }
+              },
+              {
+                loggedMeasServingCellMeas {
+                  plmnIdentity {
+                    mcc {
+                      1,
+                      8,
+                      2
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                },
+                loggedMeasLocationInfo ellipsoidPointAltitudeEllipse : {
+                  latitudeSign south,
+                  latitude 1,
+                  longitude -2796203,
+                  altitudeDirection depth,
+                  altitude 1,
+                  uncertaintySemiMajor 0,
+                  uncertaintySemiMinor 63,
+                  orientationMajorAxis 29,
+                  uncertaintyAltitude 63,
+                  confidence 0
+                },
+                loggedMeasInterRATNeighbourMeas {
+                  loggedMeasEUTRAFreqList {
+                    {
+                      earfcn 262143
+                    },
+                    {
+                      earfcn 163839
+                    },
+                    {
+                      earfcn 65537
+                    },
+                    {
+                      earfcn 262142
+                    },
+                    {
+                      earfcn 114687
+                    },
+                    {
+                      earfcn 212991
+                    },
+                    {
+                      earfcn 131071
+                    },
+                    {
+                      earfcn 65536
+                    }
+                  }
+                }
+              },
+              {
+                loggedMeasServingCellMeas {
+                  plmnIdentity {
+                    mcc {
+                      1,
+                      8,
+                      2
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  }
+                },
+                loggedMeasLocationInfo ellipsoidPointAltitudeEllipse : {
+                  latitudeSign north,
+                  latitude 8388606,
+                  longitude -8388608,
+                  altitudeDirection height,
+                  altitude 32766,
+                  uncertaintySemiMajor 127,
+                  uncertaintySemiMinor 1,
+                  orientationMajorAxis 0,
+                  uncertaintyAltitude 1,
+                  confidence 100
+                },
+                loggedMeasInterRATNeighbourMeas {
+                  loggedMeasEUTRAFreqList {
+                    {
+                      earfcn 262143
+                    },
+                    {
+                      earfcn 163839
+                    },
+                    {
+                      earfcn 65537
+                    },
+                    {
+                      earfcn 262142
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      loggedANRReportInfoList {
+        {
+          loggedCellInfo loggedEUTRACellInfo : {
+            earfcn 65536
+          }
+        },
+        {
+          loggedCellInfo loggedEUTRACellInfo : {
+            earfcn 262143
+          }
+        }
+      }
+    },
+    vbb0NonCriticalExtensions {
+      ueInformationResponse-vbb0ext {
+        connectionEstablishmentFailureReport {
+          timeSinceFailure 129600,
+          modeSpecificInfo fdd : {
+            loggedConnectionEstablishmentFailureInfo {
+              loggedConnectionEstablishmentFailureAccessInfo-FDD {
+                numberOfRRCMsgTransmitted 8
+              },
+              loggedMeasFailedCellMeas {
+                cellIdentity '0000000'H,
+                cpich-RSCP 63,
+                cpich-Ec-N0 15
+              },
+              loggedMeasIntrafreqNeighbourList {
+                {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 383
+                  },
+                  cpich-RSCP 31,
+                  cpich-Ec-N0 15
+                },
+                {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 170
+                  },
+                  cpich-RSCP 95,
+                  cpich-Ec-N0 47
+                },
+                {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 0
+                  },
+                  cpich-RSCP 42,
+                  cpich-Ec-N0 21
+                },
+                {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 511
+                  },
+                  cpich-RSCP 0,
+                  cpich-Ec-N0 0
+                }
+              },
+              loggedMeasInterfreqList {
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 0,
+                      uarfcn-DL 12287
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 16383,
+                      uarfcn-DL 5461
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 1
+                      },
+                      cpich-RSCP 63,
+                      cpich-Ec-N0 0
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 510
+                      },
+                      cpich-RSCP 1,
+                      cpich-Ec-N0 63
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 127
+                      },
+                      cpich-RSCP 126,
+                      cpich-Ec-N0 31
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 383
+                      },
+                      cpich-RSCP 31,
+                      cpich-Ec-N0 1
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 170
+                      },
+                      cpich-RSCP 95,
+                      cpich-Ec-N0 62
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 0
+                      },
+                      cpich-RSCP 42,
+                      cpich-Ec-N0 15
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 8191,
+                      uarfcn-DL 0
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 1
+                      },
+                      cpich-RSCP 63,
+                      cpich-Ec-N0 0
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 510
+                      },
+                      cpich-RSCP 1,
+                      cpich-Ec-N0 63
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 1,
+                      uarfcn-DL 16383
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 16382,
+                      uarfcn-DL 8191
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 1
+                      },
+                      cpich-RSCP 63,
+                      cpich-Ec-N0 0
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 510
+                      },
+                      cpich-RSCP 1,
+                      cpich-Ec-N0 63
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 127
+                      },
+                      cpich-RSCP 126,
+                      cpich-Ec-N0 31
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 383
+                      },
+                      cpich-RSCP 31,
+                      cpich-Ec-N0 1
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 170
+                      },
+                      cpich-RSCP 95,
+                      cpich-Ec-N0 62
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 4095,
+                      uarfcn-DL 1
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    }
+                  }
+                },
+                {
+                  frequencyInfo {
+                    modeSpecificInfo fdd : {
+                      uarfcn-UL 12287,
+                      uarfcn-DL 16382
+                    }
+                  },
+                  loggedMeasInterfreqNeighbourList {
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 511
+                      },
+                      cpich-RSCP 0,
+                      cpich-Ec-N0 47
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 255
+                      },
+                      cpich-RSCP 127,
+                      cpich-Ec-N0 21
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 1
+                      },
+                      cpich-RSCP 63,
+                      cpich-Ec-N0 0
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 510
+                      },
+                      cpich-RSCP 1,
+                      cpich-Ec-N0 63
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 127
+                      },
+                      cpich-RSCP 126,
+                      cpich-Ec-N0 31
+                    },
+                    {
+                      primaryCPICH-Info {
+                        primaryScramblingCode 383
+                      },
+                      cpich-RSCP 31,
+                      cpich-Ec-N0 1
+                    }
+                  }
+                }
+              },
+              loggedMeasInterRATNeighbourMeas {
+                loggedMeasEUTRAFreqList {
+                  {
+                    earfcn {
+                      earfcn 21845,
+                      earfcnExt 65537
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      },
+                      {
+                        physicalCellIdentity 251,
+                        rSRP 24,
+                        rSRQ 32
+                      },
+                      {
+                        physicalCellIdentity 1,
+                        rSRP 72,
+                        rSRQ 8
+                      },
+                      {
+                        physicalCellIdentity 502,
+                        rSRP 32,
+                        rSRQ 24
+                      },
+                      {
+                        physicalCellIdentity 125,
+                        rSRP 0,
+                        rSRQ 11
+                      },
+                      {
+                        physicalCellIdentity 377,
+                        rSRP 97,
+                        rSRQ 0
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 0,
+                      earfcnExt 262142
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 65535,
+                      earfcnExt 114687
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      },
+                      {
+                        physicalCellIdentity 251,
+                        rSRP 24,
+                        rSRQ 32
+                      },
+                      {
+                        physicalCellIdentity 1,
+                        rSRP 72,
+                        rSRQ 8
+                      },
+                      {
+                        physicalCellIdentity 502,
+                        rSRP 32,
+                        rSRQ 24
+                      },
+                      {
+                        physicalCellIdentity 125,
+                        rSRP 0,
+                        rSRQ 11
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 32767,
+                      earfcnExt 212991
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      },
+                      {
+                        physicalCellIdentity 251,
+                        rSRP 24,
+                        rSRQ 32
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 1,
+                      earfcnExt 131071
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 65534,
+                      earfcnExt 65536
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      },
+                      {
+                        physicalCellIdentity 251,
+                        rSRP 24,
+                        rSRQ 32
+                      },
+                      {
+                        physicalCellIdentity 1,
+                        rSRP 72,
+                        rSRQ 8
+                      },
+                      {
+                        physicalCellIdentity 502,
+                        rSRP 32,
+                        rSRQ 24
+                      },
+                      {
+                        physicalCellIdentity 125,
+                        rSRP 0,
+                        rSRQ 11
+                      },
+                      {
+                        physicalCellIdentity 377,
+                        rSRP 97,
+                        rSRQ 0
+                      },
+                      {
+                        physicalCellIdentity 167,
+                        rSRP 48,
+                        rSRQ 33
+                      }
+                    }
+                  },
+                  {
+                    earfcn {
+                      earfcn 16383,
+                      earfcnExt 262143
+                    },
+                    loggedMeasEUTRAFreqNeighbourInfoList {
+                      {
+                        physicalCellIdentity 0,
+                        rSRP 1,
+                        rSRQ 16
+                      },
+                      {
+                        physicalCellIdentity 503,
+                        rSRP 96,
+                        rSRQ 1
+                      },
+                      {
+                        physicalCellIdentity 251,
+                        rSRP 24,
+                        rSRQ 32
+                      },
+                      {
+                        physicalCellIdentity 1,
+                        rSRP 72,
+                        rSRQ 8
+                      }
+                    }
+                  }
+                },
+                loggedMeasGSMNeighbourCellsList {
+                  {
+                    bsic {
+                      ncc 3,
+                      bcc 2
+                    },
+                    frequency-band pcs1900BandUsed,
+                    bcch-ARFCN 767,
+                    gsm-CarrierRSSI '111111'B
+                  },
+                  {
+                    bsic {
+                      ncc 1,
+                      bcc 0
+                    },
+                    frequency-band dcs1800BandUsed,
+                    bcch-ARFCN 341,
+                    gsm-CarrierRSSI '000000'B
+                  }
+                }
+              },
+              loggedConnectionEstablishmentFailureLocationInfo {
+                location ellipsoidPointAltitudeEllipse : {
+                  latitudeSign north,
+                  latitude 8388607,
+                  longitude -8388608,
+                  altitudeDirection depth,
+                  altitude 1,
+                  uncertaintySemiMajor 42,
+                  uncertaintySemiMinor 31,
+                  orientationMajorAxis 88,
+                  uncertaintyAltitude 127,
+                  confidence 1
+                },
+                horizontalVelocity {
+                  bearing 0,
+                  horizontalSpeed 2047
+                }
+              }
+            }
+          }
+        }
+      },
+      vc50NonCriticalExtensions {
+        ueInformationResponse-vc50ext {
+          loggedMeasReport {
+            loggedMeasInfoList {
+              modeSpecificInfo fdd : {
+                loggedMeasInfoList {
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            },
+                            {
+                              rSRQExtension -11
+                            },
+                            {
+                              rSRQExtension 27
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            },
+                            {
+                              rSRQExtension -11
+                            },
+                            {
+                              rSRQExtension 27
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            },
+                            {
+                              rSRQExtension -11
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    loggedMeasInterRATNeighbourMeas {
+                      loggedMeasEUTRAFreqList {
+                        {
+                          rSRQType {
+                            allSymbols TRUE,
+                            wideBand TRUE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            }
+                          }
+                        },
+                        {
+                          rSRQType {
+                            allSymbols FALSE,
+                            wideBand FALSE
+                          },
+                          loggedMeasEUTRAFreqNeighbourInfoList {
+                            {
+                              rSRQExtension -5
+                            },
+                            {
+                              rSRQExtension -30
+                            },
+                            {
+                              rSRQExtension 46
+                            },
+                            {
+                              rSRQExtension 8
+                            },
+                            {
+                              rSRQExtension -29
+                            },
+                            {
+                              rSRQExtension 45
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          connectionEstablishmentFailureReport {
+            modeSpecificInfo fdd : {
+              loggedConnectionEstablishmentFailureInfo {
+                loggedMeasInterRATNeighbourMeas {
+                  loggedMeasEUTRAFreqList {
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        },
+                        {
+                          rSRQExtension 27
+                        },
+                        {
+                          rSRQExtension -5
+                        },
+                        {
+                          rSRQExtension -30
+                        },
+                        {
+                          rSRQExtension 46
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols TRUE,
+                        wideBand TRUE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        },
+                        {
+                          rSRQExtension 27
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand TRUE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        },
+                        {
+                          rSRQExtension 27
+                        },
+                        {
+                          rSRQExtension -5
+                        },
+                        {
+                          rSRQExtension -30
+                        },
+                        {
+                          rSRQExtension 46
+                        },
+                        {
+                          rSRQExtension 8
+                        },
+                        {
+                          rSRQExtension -29
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        },
+                        {
+                          rSRQExtension 27
+                        },
+                        {
+                          rSRQExtension -5
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols FALSE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        },
+                        {
+                          rSRQExtension 27
+                        },
+                        {
+                          rSRQExtension -5
+                        },
+                        {
+                          rSRQExtension -30
+                        },
+                        {
+                          rSRQExtension 46
+                        },
+                        {
+                          rSRQExtension 8
+                        }
+                      }
+                    },
+                    {
+                      rSRQType {
+                        allSymbols TRUE,
+                        wideBand FALSE
+                      },
+                      loggedMeasEUTRAFreqNeighbourInfoList {
+                        {
+                          rSRQExtension 45
+                        },
+                        {
+                          rSRQExtension -11
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

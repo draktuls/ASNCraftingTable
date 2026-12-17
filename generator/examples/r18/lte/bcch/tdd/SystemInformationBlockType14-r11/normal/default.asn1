@@ -1,0 +1,6 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType14-r11 ::= {
+  eab-Param-r11 eab-Common-r11 : {
+    eab-Category-r11 b,
+    eab-BarringBitmap-r11 '0101010101'B
+  }
+}

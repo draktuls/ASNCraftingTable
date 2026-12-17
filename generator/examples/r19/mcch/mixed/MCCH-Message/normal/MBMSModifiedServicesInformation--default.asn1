@@ -1,0 +1,5 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsModifiedServicesInformation : {
+    mbmsNumberOfNeighbourCells 0
+  }
+}

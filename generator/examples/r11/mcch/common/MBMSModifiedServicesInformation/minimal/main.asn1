@@ -1,0 +1,3 @@
+example MBMSModifiedServicesInformation ::= {
+  mbmsNumberOfNeighbourCells 0
+}

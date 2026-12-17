@@ -1,0 +1,11 @@
+-- One radio bearer returned with distinct uplink/downlink COUNT-C values from an offline counter check.
+example CounterCheckResponse ::= {
+  rrc-TransactionIdentifier 1,
+  rb-COUNT-C-InformationList {
+    {
+      rb-Identity 5,
+      count-C-UL 2345,
+      count-C-DL 3456
+    }
+  }
+}

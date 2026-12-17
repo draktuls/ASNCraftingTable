@@ -1,0 +1,9 @@
+-- Handover completion includes one start value for retained CN-domain history.
+example HandoverToUTRANComplete ::= {
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value '00000'H
+    }
+  }
+}

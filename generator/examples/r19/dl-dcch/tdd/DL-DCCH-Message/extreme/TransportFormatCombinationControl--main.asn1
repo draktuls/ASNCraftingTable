@@ -1,0 +1,29 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message transportFormatCombinationControl : {
+    rrc-TransactionIdentifier 0,
+    modeSpecificInfo tdd : {
+      tfcs-ID {
+        tfcs-ID 2,
+        sharedChannelIndicator FALSE
+      }
+    },
+    dpch-TFCS-InUplink allowedTFC-List : {
+      511,
+      1,
+      1022,
+      255,
+      767,
+      341
+    },
+    activationTimeForTFCSubset 191,
+    tfc-ControlDuration tfc-cd8,
+    laterNonCriticalExtensions {
+      v820NonCriticalExtensions {
+        transportformatcombinationcontrol-v820ext {
+          ul-AMR-Rate t2
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

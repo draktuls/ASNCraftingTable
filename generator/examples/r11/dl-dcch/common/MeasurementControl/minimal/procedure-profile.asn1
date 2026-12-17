@@ -1,0 +1,13 @@
+-- Release the previously configured measurement identity 2.
+message PDU-definitions.MeasurementControl ::= later-than-r3 : {
+  rrc-TransactionIdentifier 3,
+  criticalExtensions later-than-r4 : {
+    rrc-TransactionIdentifier-MSP 0,
+    criticalExtensions criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : r11 : {
+      measurementControl-r11 {
+        measurementIdentity 2,
+        measurementCommand release : NULL
+      }
+    }
+  }
+}

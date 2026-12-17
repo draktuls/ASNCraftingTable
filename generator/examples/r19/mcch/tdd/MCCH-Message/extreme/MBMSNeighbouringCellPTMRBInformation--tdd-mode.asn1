@@ -1,0 +1,203 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsNeighbouringCellPTMRBInformation : {
+    neighbouringCellIdentity 10,
+    neighbouringCellSCCPCHList {
+      {
+        secondaryCCPCH-Info 31,
+        secondaryCCPCHPwrOffsetDiff mcpo-minus6,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 16,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 10,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 8,
+        secondaryCCPCHPwrOffsetDiff mcpo-plus6,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 8,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 0,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 24,
+        secondaryCCPCHPwrOffsetDiff mcpo-minus3,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 2,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 31,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 11,
+        secondaryCCPCHPwrOffsetDiff mcpo-minus3,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 15,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 15,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 1,
+        secondaryCCPCHPwrOffsetDiff mcpo-plus3,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 4,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 1,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 32,
+        secondaryCCPCHPwrOffsetDiff mcpo-minus6,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 12,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 30,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      },
+      {
+        secondaryCCPCH-Info 16,
+        secondaryCCPCHPwrOffsetDiff mcpo-plus3,
+        layer1Combining tdd : NULL,
+        mbms-L23Configuration sameAsCurrent : {
+          currentCell-SCCPCH 6,
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 7,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    },
+    v770NonCriticalExtensions {
+      mbmsNeighbouringCellPTMRBInformation-v770ext {
+        neighbouringCellSCCPCHList {
+          {
+            secondaryCCPCH-Info 11,
+            secondaryCCPCH-InfoDiff {
+              secondaryScramblingCode 2,
+              sttd-Indicator TRUE,
+              sf-AndCodeNumber sf4 : 0,
+              timingOffset 74
+            },
+            secondaryCCPCHPwrOffsetDiff mcpo-minus6,
+            layer1Combining tdd : NULL,
+            mbms-L23Configuration sameAsCurrent : {
+              currentCell-SCCPCH 16,
+              msch-ConfigurationInfo {
+                mschShedulingInfo schedulingPeriod-32-Offset : 1,
+                rlc-Info {
+                  dl-UM-RLC-LI-size size15
+                },
+                tctf-Presence false
+              }
+            }
+          },
+          {
+            secondaryCCPCH-Info 1,
+            secondaryCCPCH-InfoDiff {
+              secondaryScramblingCode 14,
+              sttd-Indicator FALSE,
+              sf-AndCodeNumber sf4 : 2,
+              timingOffset 1
+            },
+            secondaryCCPCHPwrOffsetDiff mcpo-plus6,
+            layer1Combining tdd : NULL,
+            mbms-L23Configuration sameAsCurrent : {
+              currentCell-SCCPCH 8,
+              msch-ConfigurationInfo {
+                mschShedulingInfo schedulingPeriod-32-Offset : 30,
+                rlc-Info {
+                  dl-UM-RLC-LI-size size7
+                },
+                tctf-Presence false
+              }
+            }
+          },
+          {
+            secondaryCCPCH-Info 32,
+            secondaryCCPCH-InfoDiff {
+              secondaryScramblingCode 4,
+              sttd-Indicator FALSE,
+              sf-AndCodeNumber sf4 : 1,
+              timingOffset 148
+            },
+            secondaryCCPCHPwrOffsetDiff mcpo-minus3,
+            layer1Combining tdd : NULL,
+            mbms-L23Configuration sameAsCurrent : {
+              currentCell-SCCPCH 2,
+              msch-ConfigurationInfo {
+                mschShedulingInfo schedulingPeriod-32-Offset : 7,
+                rlc-Info {
+                  dl-UM-RLC-LI-size size15
+                },
+                tctf-Presence false
+              }
+            }
+          },
+          {
+            secondaryCCPCH-Info 16,
+            secondaryCCPCH-InfoDiff {
+              secondaryScramblingCode 11,
+              sttd-Indicator FALSE,
+              sf-AndCodeNumber sf4 : 0,
+              timingOffset 37
+            },
+            secondaryCCPCHPwrOffsetDiff mcpo-minus3,
+            layer1Combining tdd : NULL,
+            mbms-L23Configuration sameAsCurrent : {
+              currentCell-SCCPCH 15,
+              msch-ConfigurationInfo {
+                mschShedulingInfo schedulingPeriod-32-Offset : 23,
+                rlc-Info {
+                  dl-UM-RLC-LI-size size7
+                },
+                tctf-Presence false
+              }
+            }
+          }
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

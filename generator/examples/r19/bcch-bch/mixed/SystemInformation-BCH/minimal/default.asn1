@@ -1,0 +1,4 @@
+example SystemInformation-BCH ::= {
+  sfn-Prime 0,
+  payload noSegment : NULL
+}

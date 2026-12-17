@@ -1,0 +1,9 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message handoverFromUTRANCommand-GSM : r3 : {
+    handoverFromUTRANCommand-GSM-r3 {
+      rrc-TransactionIdentifier 0,
+      frequency-band dcs1800BandUsed,
+      gsm-message single-GSM-Message : { }
+    }
+  }
+}

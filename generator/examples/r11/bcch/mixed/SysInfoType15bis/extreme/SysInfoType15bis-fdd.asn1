@@ -1,0 +1,80 @@
+-- FDD member of a mixed-mode pair.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15bis; extreme; fdd.
+message InformationElements.SysInfoType15bis ::= {
+  ue-positioning-GANSS-ReferencePosition {
+    ellipsoidPointAltitudeEllipsoide {
+      latitudeSign north,
+      latitude 1,
+      longitude -1,
+      altitudeDirection height,
+      altitude 16383,
+      uncertaintySemiMajor 0,
+      uncertaintySemiMinor 31,
+      orientationMajorAxis 88,
+      uncertaintyAltitude 0,
+      confidence 33
+    }
+  },
+  ue-positioning-GANSS-ReferenceTime {
+    ganssDay 6143,
+    ganssTod 64799,
+    ganssTodUncertainty 31,
+    ganssTimeId 1,
+    utran-ganssreferenceTime {
+      timingOfCellFrames 3999998,
+      mode fdd : {
+        primary-CPICH-Info {
+          primaryScramblingCode 511
+        }
+      },
+      referenceSfn 2047
+    },
+    tutran-ganss-driftRate ugdr50
+  },
+  ue-positioning-GANSS-IonosphericModel {
+    alpha-zero-ionos '000'H,
+    alpha-one-ionos 'FFF'H,
+    alpha-two-ionos 'FFF'H,
+    gANSS-storm-flags {
+      storm-flag-one FALSE,
+      storm-flag-two TRUE,
+      storm-flag-three FALSE,
+      storm-flag-four FALSE,
+      storm-flag-five FALSE
+    }
+  },
+  v860NonCriticalExtensions {
+    sysInfoType15bis-v860ext {
+      ue-Positioning-GANSS-AddIonoModel {
+        dataID '11'B,
+        alpha-beta-parameters {
+          alpha0 'FF'H,
+          alpha1 'AA'H,
+          alpha2 '00'H,
+          alpha3 '00'H,
+          beta0 '00'H,
+          beta1 '00'H,
+          beta2 'FF'H,
+          beta3 'FF'H
+        }
+      },
+      ue-Positioning-GANSS-EarthOrientationPara {
+        teop '0000'H,
+        pmX '000000000000000000000'B,
+        pmXdot '111111111111111'B,
+        pmY '111111111111111111111'B,
+        pmYdot '000000000000000'B,
+        deltaUT1 '0101010101010101010101010101010'B,
+        deltaUT1dot '1111111111111111111'B
+      }
+    },
+    va40NonCriticalExtensions {
+      sysInfoType15bis-va40ext {
+        ue-positioning-GANSS-ReferenceTime {
+          ganss-Day-Cycle-Number 1
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

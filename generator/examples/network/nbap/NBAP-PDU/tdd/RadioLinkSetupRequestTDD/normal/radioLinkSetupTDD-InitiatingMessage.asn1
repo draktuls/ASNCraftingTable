@@ -1,0 +1,53 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 27,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupRequestTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality reject,
+        value CRNC-CommunicationContextID: 100
+      },
+      {
+        id 230,
+        criticality reject,
+        value RL-Information-RL-SetupRqstTDD: {
+          rL-ID 1,
+          c-ID 100,
+          frameOffset 0,
+          specialBurstScheduling 128,
+          initialDL-transmissionPower 0,
+          maximumDL-power 0,
+          minimumDL-power 0
+        }
+      },
+      {
+        id 288,
+        criticality notify,
+        value UL-CCTrCH-InformationList-RL-SetupRqstTDD: {
+          {
+            id 284,
+            criticality notify,
+            value UL-CCTrCH-InformationItem-RL-SetupRqstTDD: {
+              cCTrCH-ID 1,
+              tFCS {
+                tFCSvalues no-Split-in-TFCI : {
+                  {
+                    cTFC ctfc2bit : 0
+                  }
+                }
+              },
+              tFCI-Coding v8,
+              punctureLimit 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

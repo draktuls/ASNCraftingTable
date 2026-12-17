@@ -1,0 +1,69 @@
+example RadioBearerReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 3,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList {
+      11,
+      5,
+      0,
+      15,
+      7
+    }
+  },
+  ul-TimingAdvance 63,
+  count-C-ActivationTime 63,
+  ul-CounterSynchronisationInfo {
+    rB-WithPDCP-InfoList {
+      {
+        rb-Identity 16,
+        pdcp-SN-Info 21845
+      },
+      {
+        rb-Identity 2,
+        pdcp-SN-Info 0
+      },
+      {
+        rb-Identity 31,
+        pdcp-SN-Info 65535
+      },
+      {
+        rb-Identity 8,
+        pdcp-SN-Info 32767
+      },
+      {
+        rb-Identity 24,
+        pdcp-SN-Info 1
+      },
+      {
+        rb-Identity 11,
+        pdcp-SN-Info 65534
+      },
+      {
+        rb-Identity 1,
+        pdcp-SN-Info 16383
+      }
+    },
+    startList {
+      {
+        cn-DomainIdentity ps-domain,
+        start-Value 'AAAAA'H
+      },
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value 'FFFFF'H
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v770NonCriticalExtensions {
+      radioBearerReconfigurationComplete-v770ext {
+        ext-UL-TimingAdvance {
+          modeSpecificInfo tdd384 : {
+            ex-ul-TimingAdvance 254
+          }
+        },
+        deferredMeasurementControlReading true
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

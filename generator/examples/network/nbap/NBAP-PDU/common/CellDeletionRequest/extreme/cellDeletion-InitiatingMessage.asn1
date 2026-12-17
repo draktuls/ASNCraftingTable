@@ -1,0 +1,18 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 3,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellDeletionRequest: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 49151
+      }
+    }
+  }
+}

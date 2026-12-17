@@ -1,0 +1,121 @@
+value NR-RRC-Definitions.SIB1 ::= {
+  cellAccessRelatedInfo {
+    plmn-IdentityInfoList {
+      {
+        plmn-IdentityList {
+          {
+            mcc {
+              0,
+              0,
+              1
+            },
+            mnc {
+              0,
+              1
+            }
+          }
+        },
+        trackingAreaCode '123456'H,
+        cellIdentity '123456789'H,
+        cellReservedForOperatorUse notReserved
+      }
+    }
+  },
+  si-SchedulingInfo {
+    schedulingInfoList {
+      {
+        si-BroadcastStatus broadcasting,
+        si-Periodicity rf16,
+        sib-MappingInfo {
+          {
+            type sibType2
+          },
+          {
+            type sibType3
+          }
+        }
+      },
+      {
+        si-BroadcastStatus notBroadcasting,
+        si-Periodicity rf32,
+        sib-MappingInfo {
+          {
+            type sibType4
+          }
+        }
+      }
+    },
+    si-WindowLength s20
+  },
+  servingCellConfigCommon {
+    downlinkConfigCommon {
+      frequencyInfoDL {
+        frequencyBandList {
+          {
+            freqBandIndicatorNR 78
+          }
+        },
+        offsetToPointA 0,
+        scs-SpecificCarrierList {
+          {
+            offsetToCarrier 0,
+            subcarrierSpacing kHz30,
+            carrierBandwidth 106
+          }
+        }
+      },
+      initialDownlinkBWP {
+        genericParameters {
+          locationAndBandwidth 28875,
+          subcarrierSpacing kHz30
+        }
+      },
+      bcch-Config {
+        modificationPeriodCoeff n4
+      },
+      pcch-Config {
+        defaultPagingCycle rf64,
+        nAndPagingFrameOffset oneT : NULL,
+        ns two
+      }
+    },
+    uplinkConfigCommon {
+      frequencyInfoUL {
+        frequencyBandList {
+          {
+            freqBandIndicatorNR 78
+          }
+        },
+        scs-SpecificCarrierList {
+          {
+            offsetToCarrier 0,
+            subcarrierSpacing kHz30,
+            carrierBandwidth 106
+          }
+        }
+      },
+      initialUplinkBWP {
+        genericParameters {
+          locationAndBandwidth 28875,
+          subcarrierSpacing kHz30
+        }
+      },
+      timeAlignmentTimerCommon ms1920
+    },
+    ssb-PositionsInBurst {
+      inOneGroup '80'H
+    },
+    ssb-PeriodicityServingCell ms20,
+    tdd-UL-DL-ConfigurationCommon {
+      referenceSubcarrierSpacing kHz30,
+      pattern1 {
+        dl-UL-TransmissionPeriodicity ms5,
+        nrofDownlinkSlots 7,
+        nrofDownlinkSymbols 6,
+        nrofUplinkSlots 2,
+        nrofUplinkSymbols 4
+      }
+    },
+    ss-PBCH-BlockPower -20
+  }
+}

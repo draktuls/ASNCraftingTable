@@ -1,0 +1,90 @@
+example URAUpdateConfirm-CCCH ::= r3 : {
+  uraUpdateConfirm-CCCH-r3 {
+    u-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI '00000'H
+    },
+    uraUpdateConfirm {
+      rrc-TransactionIdentifier 2,
+      integrityProtectionModeInfo {
+        integrityProtectionModeCommand startIntegrityProtection : {
+          integrityProtInitNumber 'FFFFFFFF'H
+        },
+        integrityProtectionAlgorithm uia1
+      },
+      cipheringModeInfo {
+        cipheringModeCommand startRestart : uea0,
+        activationTimeForDPCH 85,
+        rb-DL-CiphActivationTimeInfo {
+          {
+            rb-Identity 31,
+            rlc-SequenceNumber 2047
+          },
+          {
+            rb-Identity 8,
+            rlc-SequenceNumber 1
+          },
+          {
+            rb-Identity 24,
+            rlc-SequenceNumber 4094
+          }
+        }
+      },
+      new-U-RNTI {
+        srnc-Identity '000'H,
+        s-RNTI 'FFFFF'H
+      },
+      new-C-RNTI 'FFFF'H,
+      rrc-StateIndicator ura-PCH,
+      utran-DRX-CycleLengthCoeff 6,
+      cn-InformationInfo {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            9,
+            4
+          }
+        },
+        cn-CommonGSM-MAP-NAS-SysInfo 'FFFF'H,
+        cn-DomainInformationList {
+          {
+            cn-DomainIdentity ps-domain,
+            cn-DomainSpecificNAS-Info 'FFFFFFFFFFFF'H
+          },
+          {
+            cn-DomainIdentity cs-domain,
+            cn-DomainSpecificNAS-Info 'FFFFFF'H
+          },
+          {
+            cn-DomainIdentity cs-domain,
+            cn-DomainSpecificNAS-Info 'FF'H
+          }
+        }
+      },
+      ura-Identity 'AAAA'H,
+      dl-CounterSynchronisationInfo {
+        rB-WithPDCP-InfoList {
+          {
+            rb-Identity 24,
+            pdcp-SN-Info 65534
+          },
+          {
+            rb-Identity 11,
+            pdcp-SN-Info 16383
+          },
+          {
+            rb-Identity 1,
+            pdcp-SN-Info 49151
+          }
+        }
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

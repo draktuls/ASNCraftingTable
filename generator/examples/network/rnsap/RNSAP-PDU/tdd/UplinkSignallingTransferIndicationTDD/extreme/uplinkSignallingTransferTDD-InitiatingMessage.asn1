@@ -1,0 +1,111 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 25,
+    ddMode tdd
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value UplinkSignallingTransferIndicationTDD: {
+    protocolIEs {
+      {
+        id 166,
+        criticality ignore,
+        value UC-ID: {
+          rNC-ID 1365,
+          c-ID 65534
+        }
+      },
+      {
+        id 156,
+        criticality ignore,
+        value SAI: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H,
+          sAC 'FFFF'H
+        }
+      },
+      {
+        id 7,
+        criticality ignore,
+        value C-RNTI: 65535
+      },
+      {
+        id 155,
+        criticality ignore,
+        value S-RNTI: 262143
+      },
+      {
+        id 36,
+        criticality ignore,
+        value RxTimingDeviationForTA: 95
+      },
+      {
+        id 85,
+        criticality ignore,
+        value L3-Information: '0000000000'B
+      },
+      {
+        id 232,
+        criticality ignore,
+        value GA-Cell: {
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign south,
+              latitude 2796202,
+              longitude -4194305
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 0,
+              longitude 4194303
+            }
+          },
+          {
+            cell-GAIgeographicalCoordinate {
+              latitudeSign north,
+              latitude 8388607,
+              longitude -2796203
+            }
+          }
+        }
+      },
+      {
+        id 21,
+        criticality ignore,
+        value D-RNTI: 349525
+      },
+      {
+        id 10,
+        criticality ignore,
+        value CN-PS-DomainIdentifier: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H,
+          rAC 'FF'H
+        }
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CN-CS-DomainIdentifier: {
+          pLMN-Identity '00F110'H,
+          lAC 'FFFF'H
+        }
+      },
+      {
+        id 185,
+        criticality ignore,
+        value URA-Information: {
+          uRA-ID 0,
+          multipleURAsIndicator multiple-URAs-exist,
+          rNCsWithCellsInTheAccessedURA-List {
+            {
+              rNC-ID 3071
+            }
+          }
+        }
+      }
+    }
+  }
+}

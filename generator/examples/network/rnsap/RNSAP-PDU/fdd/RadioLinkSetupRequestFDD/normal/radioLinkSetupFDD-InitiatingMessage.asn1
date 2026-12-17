@@ -1,0 +1,123 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 19,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupRequestFDD: {
+    protocolIEs {
+      {
+        id 157,
+        criticality reject,
+        value RNC-ID: 0
+      },
+      {
+        id 155,
+        criticality reject,
+        value S-RNTI: 0
+      },
+      {
+        id 179,
+        criticality reject,
+        value UL-DPCH-Information-RL-SetupRqstFDD: {
+          ul-ScramblingCode {
+            ul-ScramblingCodeNumber 0,
+            ul-ScramblingCodeLength short
+          },
+          minUL-ChannelisationCodeLength v32,
+          ul-PunctureLimit 0,
+          ul-TFCS {
+            tFCSvalues no-Split-in-TFCI : {
+              {
+                cTFC ctfc2bit : 0
+              }
+            }
+          },
+          ul-DPCCH-SlotFormat 0,
+          diversityMode sTTD
+        }
+      },
+      {
+        id 34,
+        criticality reject,
+        value DCH-FDD-Information: {
+          {
+            payloadCRC-PresenceIndicator crc-included,
+            ul-FP-Mode normal,
+            toAWS 0,
+            toAWE 0,
+            dCH-SpecificInformationList {
+              {
+                dCH-ID 0,
+                trCH-SrcStatisticsDescr rRC,
+                ul-transportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTime msec-40,
+                    channelCoding convolutional-coding,
+                    rateMatcingAttribute 128,
+                    cRC-Size v12,
+                    mode tdd : frame-related
+                  }
+                },
+                dl-transportFormatSet {
+                  dynamicParts {
+                    {
+                      nrOfTransportBlocks 0,
+                      mode tdd : { }
+                    }
+                  },
+                  semi-staticPart {
+                    transmissionTime msec-40,
+                    channelCoding convolutional-coding,
+                    rateMatcingAttribute 128,
+                    cRC-Size v12,
+                    mode tdd : frame-related
+                  }
+                },
+                ul-BLER 0,
+                dl-BLER 0,
+                allocationRetentionPriority {
+                  priorityLevel 0,
+                  pre-emptionCapability shall-not-trigger-pre-emption,
+                  pre-emptionVulnerability not-pre-emptable
+                },
+                frameHandlingPriority 0 -- lowest --,
+                qE-Selector selected,
+                dRACControl not-Used-requested
+              }
+            }
+          }
+        }
+      },
+      {
+        id 118,
+        criticality notify,
+        value RL-InformationList-RL-SetupRqstFDD: {
+          {
+            id 123,
+            criticality notify,
+            value RL-InformationItem-RL-SetupRqstFDD: {
+              rL-ID 0,
+              c-ID 0,
+              firstRLS-indicator first-RLS,
+              frameOffset 0,
+              chipOffset 0
+            }
+          }
+        }
+      },
+      {
+        id 21,
+        criticality reject,
+        value D-RNTI: 0
+      }
+    }
+  }
+}

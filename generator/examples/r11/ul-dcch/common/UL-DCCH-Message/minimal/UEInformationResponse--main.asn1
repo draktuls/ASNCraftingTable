@@ -1,0 +1,5 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message ul-DCCH-MessageType-ext : ueInformationResponse : {
+    rrc-TransactionIdentifier 0
+  }
+}

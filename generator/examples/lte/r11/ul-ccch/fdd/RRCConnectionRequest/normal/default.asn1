@@ -1,0 +1,10 @@
+value EUTRA-RRC-Definitions.RRCConnectionRequest ::= {
+  criticalExtensions rrcConnectionRequest-r8 : {
+    ue-Identity s-TMSI : {
+      mmec 'AD'H,
+      m-TMSI '71A2B3C4'H
+    },
+    establishmentCause mo-Signalling,
+    spare '0'B
+  }
+}

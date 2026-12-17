@@ -1,0 +1,19 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message handoverFromUTRANFailure : {
+    rrc-TransactionIdentifier 2,
+    interRAT-HO-FailureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause informationElementMissing
+      }
+    },
+    interRATMessage gsm : {
+      gsm-MessageList {
+        '1111111111111111111111111111111'B,
+        '00'H
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+example ETWSPrimaryNotificationWithSecurity ::= {
+  etws-Information {
+    warningType 'FFFF'H,
+    messageIdentifier 'FFFF'H,
+    serialNumber 'FFFF'H
+  },
+  nonCriticalExtensions { }
+}

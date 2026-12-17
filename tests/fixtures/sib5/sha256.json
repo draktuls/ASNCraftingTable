@@ -1,0 +1,11 @@
+{
+  "00-minimal-control.asn1c.uper": "63f032e4d2f4b36b66abcb769215cb771cc2e72c8abe7495b767e289cf4cfb5a",
+  "01-rach-fach-one-tb.asn1c.uper": "d98922a5296fe7952b62dbe9fe9074a8dc58afaa78264152be38169eefd2fedc",
+  "02-zero-and-one-tb.asn1c.uper": "575684319d8ea0d7ef1fca6f7688e950a10f1562caaa944d6cabe636ee2f101c",
+  "03-all-tb-count-choices.asn1c.uper": "bf8909d8fb81b04d7ff87aab12f65943033ae5b14cc161f1701878fa41a14904",
+  "04-rlc-size-type2.asn1c.uper": "9fac8830e679e5ed16a8ad7c41a33ab98a2910f7bc4668e8b0f64f05bd3b0551",
+  "05-rlc-size-type3.asn1c.uper": "24b9988a3bd6808392bed8f9e5d049737485aa58142bad3bd65a15fe900e3611",
+  "06-explicit-logical-channel.asn1c.uper": "402822b1539389b52fd83f15540c4dfe1b6a2a68c50cc7a4a04569e41602c778",
+  "07-multiple-dynamic-tfs.asn1c.uper": "0111e47a51bc08ef12463de0fd7dbe48f59457c65f8743ebaee4b0ad5418cd80",
+  "08-full-fdd-configuration.asn1c.uper": "fa456301189732a3a7897cb03ddbc07bcb11df554239c270994073c9fdfd9149"
+}

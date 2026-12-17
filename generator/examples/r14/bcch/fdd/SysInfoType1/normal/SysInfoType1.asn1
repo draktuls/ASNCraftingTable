@@ -1,0 +1,11 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType1; normal; fdd.
+message InformationElements.SysInfoType1 ::= {
+  cn-CommonGSM-MAP-NAS-SysInfo '00'H,
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : '00'H,
+      cn-DRX-CycleLengthCoeff 7
+    }
+  }
+}

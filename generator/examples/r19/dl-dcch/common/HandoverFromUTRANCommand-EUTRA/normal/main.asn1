@@ -1,0 +1,9 @@
+-- Synthetic offline normal example; selected schema choices: r8
+example HandoverFromUTRANCommand-EUTRA ::= {
+  rrc-TransactionIdentifier 0,
+  criticalExtensions r8 : {
+    handoverFromUTRANCommand-EUTRA-r8 {
+      eutra-Message '00'H
+    }
+  }
+}

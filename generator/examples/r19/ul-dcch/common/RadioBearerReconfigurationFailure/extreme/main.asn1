@@ -1,0 +1,17 @@
+-- Synthetic offline extreme example for RadioBearerReconfigurationFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: RadioBearerReconfigurationFailure.failureCause -> protocolError.
+-- Selected CHOICE: RadioBearerReconfigurationFailure.failureCause:protocolError.diagnosticsType -> type1.
+example RadioBearerReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageExtensionNotComprehended
+    }
+  },
+  potentiallySuccesfulBearerList {
+    2
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

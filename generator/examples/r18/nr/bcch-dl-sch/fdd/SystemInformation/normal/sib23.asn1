@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib23-v1800 : {
+        segmentNumber-r18 0,
+        segmentType-r18 lastSegment,
+        segmentContainer-r18 '0182A8'H
+      }
+    }
+  }
+}

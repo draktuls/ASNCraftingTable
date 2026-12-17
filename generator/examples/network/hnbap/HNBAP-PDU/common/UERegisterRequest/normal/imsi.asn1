@@ -1,0 +1,26 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= initiatingMessage : {
+  procedureCode 3,
+  criticality reject,
+  value UERegisterRequest: {
+    protocolIEs {
+      {
+        id 5,
+        criticality reject,
+        value UE-Identity: iMSI : '00010100000000F1'H
+      },
+      {
+        id 12,
+        criticality ignore,
+        value Registration-Cause: emergency-call
+      },
+      {
+        id 13,
+        criticality reject,
+        value UE-Capabilities: {
+          access-stratum-release-indicator rel-5,
+          csg-capability csg-capable
+        }
+      }
+    }
+  }
+}

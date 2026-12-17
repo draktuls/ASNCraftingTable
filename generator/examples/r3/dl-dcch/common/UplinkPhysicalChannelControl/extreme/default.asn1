@@ -1,0 +1,28 @@
+example UplinkPhysicalChannelControl ::= r3 : {
+  uplinkPhysicalChannelControl-r3 {
+    rrc-TransactionIdentifier 1,
+    ccTrCH-PowerControlInfo {
+      tfcs-Identity {
+        tfcs-ID 6,
+        sharedChannelIndicator FALSE
+      },
+      ul-DPCH-PowerControlInfo fdd : {
+        dpcch-PowerOffset -81,
+        pc-Preamble 0,
+        sRB-delay 5,
+        powerControlAlgorithm algorithm1 : 0
+      }
+    },
+    timingAdvance enabled : {
+      ul-TimingAdvance 31,
+      activationTime 63
+    },
+    alpha 0,
+    specialBurstScheduling 6,
+    prach-ConstantValue -34,
+    pusch-ConstantValue -13
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

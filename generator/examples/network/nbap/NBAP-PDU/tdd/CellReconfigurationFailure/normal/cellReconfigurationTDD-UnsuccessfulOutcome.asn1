@@ -1,0 +1,23 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 4,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellReconfigurationFailure: {
+    protocolIEs {
+      {
+        id 13,
+        criticality ignore,
+        value Cause: radioNetwork : bCCH-scheduling-error
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: { }
+      }
+    }
+  }
+}

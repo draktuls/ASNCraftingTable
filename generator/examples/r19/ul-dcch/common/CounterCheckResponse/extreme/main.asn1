@@ -1,0 +1,34 @@
+-- Synthetic offline extreme example for CounterCheckResponse; opaque NAS/integrity fields are placeholders where applicable.
+example CounterCheckResponse ::= {
+  rrc-TransactionIdentifier 0,
+  rb-COUNT-C-InformationList {
+    {
+      rb-Identity 8,
+      count-C-UL 1073741823,
+      count-C-DL 0
+    },
+    {
+      rb-Identity 24,
+      count-C-UL 3221225471,
+      count-C-DL 4294967295
+    },
+    {
+      rb-Identity 11,
+      count-C-UL 1431655765,
+      count-C-DL 2147483647
+    },
+    {
+      rb-Identity 1,
+      count-C-UL 0,
+      count-C-DL 1
+    },
+    {
+      rb-Identity 32,
+      count-C-UL 4294967295,
+      count-C-DL 4294967294
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

@@ -1,0 +1,103 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 1,
+  criticality ignore,
+  value Iu-ReleaseComplete: {
+    protocolIEs {
+      {
+        id 31,
+        criticality ignore,
+        value RAB-DataVolumeReportList: {
+          {
+            {
+              id 30,
+              criticality ignore,
+              value RAB-DataVolumeReportItem: {
+                rAB-ID '11'H,
+                dl-UnsuccessfullyTransmittedDataVolume {
+                  {
+                    dl-UnsuccessfullyTransmittedDataVolume 32768,
+                    dataVolumeReference 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            {
+              id 30,
+              criticality ignore,
+              value RAB-DataVolumeReportItem: {
+                rAB-ID '12'H,
+                dl-UnsuccessfullyTransmittedDataVolume {
+                  {
+                    dl-UnsuccessfullyTransmittedDataVolume 32768,
+                    dataVolumeReference 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            {
+              id 30,
+              criticality ignore,
+              value RAB-DataVolumeReportItem: {
+                rAB-ID '13'H,
+                dl-UnsuccessfullyTransmittedDataVolume {
+                  {
+                    dl-UnsuccessfullyTransmittedDataVolume 32768,
+                    dataVolumeReference 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 44,
+        criticality ignore,
+        value RAB-ReleasedList-IuRelComp: {
+          {
+            {
+              id 87,
+              criticality ignore,
+              value RAB-ReleasedItem-IuRelComp: {
+                rAB-ID '11'H,
+                dL-GTP-PDU-SequenceNumber 137,
+                uL-GTP-PDU-SequenceNumber 91
+              }
+            }
+          },
+          {
+            {
+              id 87,
+              criticality ignore,
+              value RAB-ReleasedItem-IuRelComp: {
+                rAB-ID '12'H,
+                dL-GTP-PDU-SequenceNumber 137,
+                uL-GTP-PDU-SequenceNumber 91
+              }
+            }
+          }
+        }
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureCode 255,
+          triggeringMessage initiating-message,
+          procedureCriticality ignore,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 254
+            }
+          }
+        }
+      }
+    }
+  }
+}

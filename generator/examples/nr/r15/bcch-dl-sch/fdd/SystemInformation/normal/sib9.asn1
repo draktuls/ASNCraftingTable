@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib9 : {
+        timeInfo {
+          timeInfoUTC 123456
+        }
+      }
+    }
+  }
+}

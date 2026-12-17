@@ -1,0 +1,14 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '66778899'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message securityModeFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause protocolError : {
+      diagnosticsType type1 : {
+        protocolErrorCause informationElementMissing
+      }
+    }
+  }
+}

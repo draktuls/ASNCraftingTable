@@ -1,0 +1,4 @@
+-- Synthetic offline minimal example for TransportChannelReconfigurationComplete; opaque NAS/integrity fields are placeholders where applicable.
+example TransportChannelReconfigurationComplete ::= {
+  rrc-TransactionIdentifier 0
+}

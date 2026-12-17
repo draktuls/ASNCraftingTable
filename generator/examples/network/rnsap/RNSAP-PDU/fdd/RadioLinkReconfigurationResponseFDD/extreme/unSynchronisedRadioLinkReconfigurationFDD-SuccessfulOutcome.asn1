@@ -1,0 +1,107 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 24,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationResponseFDD: {
+    protocolIEs {
+      {
+        id 136,
+        criticality ignore,
+        value RL-InformationResponseList-RL-ReconfRspFDD: {
+          {
+            id 132,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-ReconfRspFDD: {
+              rL-ID 31,
+              max-UL-SIR 45,
+              min-UL-SIR 109,
+              maximumDLTxPower 149,
+              minimumDLTxPower 150,
+              not-Used-secondary-CCPCH-Info NULL,
+              dCHsInformationResponseList {
+                id 43,
+                criticality ignore,
+                value DCH-InformationResponse: {
+                  {
+                    dCH-ID 127,
+                    bindingID 'FFFF'H,
+                    transportLayerAddress 'FFFF'H
+                  }
+                }
+              },
+              dL-CodeInformationList-RL-ReconfResp {
+                id 54,
+                criticality ignore,
+                value FDD-DL-CodeInformation: {
+                  {
+                    dl-ScramblingCode 11,
+                    fDD-DL-ChannelisationCodeNumber 127,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information nocode-change
+                  },
+                  {
+                    dl-ScramblingCode 5,
+                    fDD-DL-ChannelisationCodeNumber 383,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information code-change
+                  },
+                  {
+                    dl-ScramblingCode 0,
+                    fDD-DL-ChannelisationCodeNumber 170,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information nocode-change
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 254,
+            ddMode fdd
+          },
+          triggeringMessage unsuccessful-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 31,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality reject,
+              iE-ID 32767,
+              repetitionNumber 191
+            },
+            {
+              iECriticality notify,
+              iE-ID 1,
+              repetitionNumber 85
+            },
+            {
+              iECriticality ignore,
+              iE-ID 65534,
+              repetitionNumber 0
+            },
+            {
+              iECriticality ignore,
+              iE-ID 16383,
+              repetitionNumber 255
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 127
+            },
+            {
+              iECriticality reject,
+              iE-ID 21845,
+              repetitionNumber 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

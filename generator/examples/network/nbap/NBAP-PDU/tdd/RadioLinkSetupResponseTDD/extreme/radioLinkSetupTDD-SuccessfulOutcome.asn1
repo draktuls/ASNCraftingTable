@@ -1,0 +1,162 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 27,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value RadioLinkSetupResponseTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 0
+      },
+      {
+        id 143,
+        criticality ignore,
+        value NodeB-CommunicationContextID: 1
+      },
+      {
+        id 40,
+        criticality ignore,
+        value CommunicationControlPortID: 65534
+      },
+      {
+        id 226,
+        criticality ignore,
+        value RL-InformationResponse-RL-SetupRspTDD: {
+          rL-ID 30,
+          uL-TimeSlot-ISCP-Info {
+            {
+              timeSlot 14,
+              iSCP 0
+            },
+            {
+              timeSlot 7,
+              iSCP 127
+            },
+            {
+              timeSlot 1,
+              iSCP 63
+            },
+            {
+              timeSlot 13,
+              iSCP 1
+            }
+          },
+          ul-PhysCH-SF-Variation sf-variation-supported,
+          dCH-InformationResponseList {
+            id 59,
+            criticality ignore,
+            value DCH-InformationResponse: {
+              {
+                dCH-ID 255,
+                bindingID 'FFFFFF'H,
+                transportLayerAddress '11'B
+              },
+              {
+                dCH-ID 127,
+                bindingID 'FFFF'H,
+                transportLayerAddress '1111111111111111111111111111111'B
+              },
+              {
+                dCH-ID 1,
+                bindingID 'FF'H,
+                transportLayerAddress '00'H
+              },
+              {
+                dCH-ID 254,
+                bindingID 'FFFFFFFF'H,
+                transportLayerAddress 'FFFFFF'H
+              },
+              {
+                dCH-ID 63,
+                bindingID 'FFFF'H,
+                transportLayerAddress '00000000000'B
+              },
+              {
+                dCH-ID 191,
+                bindingID 'FFFF'H,
+                transportLayerAddress '0'B
+              }
+            }
+          },
+          dSCH-InformationResponseList {
+            id 105,
+            criticality ignore,
+            value DSCH-InformationResponse: {
+              {
+                dSCH-ID 0,
+                bindingID 'FF'H,
+                transportLayerAddress 'AAAAAAAA'H
+              },
+              {
+                dSCH-ID 255,
+                bindingID 'FFFFFFFF'H,
+                transportLayerAddress 'FFFF'H
+              }
+            }
+          },
+          uSCH-InformationResponseList {
+            id 309,
+            criticality ignore,
+            value USCH-InformationResponse: {
+              {
+                uSCH-ID 0,
+                bindingID 'FFFF'H,
+                transportLayerAddress 'FFFFFF'H
+              },
+              {
+                uSCH-ID 255,
+                bindingID 'FF'H,
+                transportLayerAddress '00000000000'B
+              },
+              {
+                uSCH-ID 127,
+                bindingID 'FFFFFFFF'H,
+                transportLayerAddress '0'B
+              }
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 85,
+            ddMode tdd
+          },
+          triggeringMessage successful-outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 95,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 65534,
+              repetitionNumber 1
+            },
+            {
+              iECriticality ignore,
+              iE-ID 16383,
+              repetitionNumber 254
+            },
+            {
+              iECriticality ignore,
+              iE-ID 49151,
+              repetitionNumber 63
+            },
+            {
+              iECriticality reject,
+              iE-ID 21845,
+              repetitionNumber 191
+            }
+          }
+        }
+      }
+    }
+  }
+}

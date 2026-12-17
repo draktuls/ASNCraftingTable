@@ -1,0 +1,8 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType4 ::= {
+  intraFreqNeighCellList {
+    {
+      physCellId 42,
+      q-OffsetCell dB0
+    }
+  }
+}

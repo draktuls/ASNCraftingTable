@@ -1,0 +1,42 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 32,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value SystemInformationUpdateRequest: {
+    protocolIEs {
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 134,
+        criticality reject,
+        value MIB-SB-SIB-InformationList-SystemInfoUpdateRqst: {
+          {
+            iB-Type not-Used-sIB10,
+            iB-OC-ID 8,
+            deletionIndicator no-Deletion : {
+              segmentInformationList {
+                id 266,
+                criticality reject,
+                value SegmentInformationListIE-SystemInfoUpdate: {
+                  { }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 9,
+        criticality reject,
+        value BCCH-ModificationTime: 0
+      }
+    }
+  }
+}

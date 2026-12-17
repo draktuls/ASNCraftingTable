@@ -1,0 +1,9 @@
+example PagingType2 ::= {
+  rrc-TransactionIdentifier 2,
+  pagingCause terminatingBackgroundCall,
+  cn-DomainIdentity cs-domain,
+  pagingRecordTypeID tmsi-GSM-MAP-P-TMSI,
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

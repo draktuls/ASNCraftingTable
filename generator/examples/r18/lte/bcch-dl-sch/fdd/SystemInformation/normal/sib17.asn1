@@ -1,0 +1,19 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib17-v1250 : {
+        wlan-OffloadInfoPerPLMN-List-r12 {
+          {
+            wlan-Id-List-r12 {
+              {
+                ssid-r12 '4578616D706C654E6574'H -- ExampleNet --,
+                bssid-r12 '020000000001'H,
+                hessid-r12 '020000000001'H
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

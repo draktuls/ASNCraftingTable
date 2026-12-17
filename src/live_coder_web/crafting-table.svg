@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Minecraft crafting table">
+  <title>Crafting table</title>
+  <!-- The three faces use a 16 by 16 pixel texture. -->
+  <g transform="matrix(1.375 .6875 0 1.375 2 13)" shape-rendering="crispEdges">
+    <path fill="#956136" d="M0 0h16v16H0z"/>
+    <path fill="#b17b45" d="M1 1h14v4H1zM1 6h14v4H1zM1 11h14v4H1z"/>
+    <path fill="#c18a50" d="M3 2h5v1H3zM10 3h4v1h-4zM2 7h4v1H2zM9 8h5v1H9zM3 12h6v1H3z"/>
+    <path fill="#784824" d="M0 5h16v1H0zM0 10h16v1H0zM6 4h3v1H6zM10 9h3v1h-3zM4 14h5v1H4z"/>
+    <path fill="#624022" d="M0 0h2v16H0zM14 0h2v16h-2zM0 0h16v2H0zM0 15h16v1H0z"/>
+    <!-- A saw and its wooden grip -->
+    <path fill="#53341f" d="M3 4h2v3h2v2h2v2h2v3H9v-1H7v-2H5V9H3z"/>
+    <path fill="#b7aaa0" d="M4 5h1v2h2v2h2v2h2v2H9v-1H7v-2H5V8H4z"/>
+    <path fill="#e0cbbb" d="M4 5h1v2h1v1H5V7H4zM7 9h1v1h1v1H8v-1H7z"/>
+    <path fill="#ae7035" d="M2 3h3v1H4v2H2z"/>
+  </g>
+  <g transform="matrix(1.375 -.6875 0 1.375 24 24)" shape-rendering="crispEdges">
+    <path fill="#754724" d="M0 0h16v16H0z"/>
+    <path fill="#996034" d="M1 1h14v4H1zM1 6h14v4H1zM1 11h14v4H1z"/>
+    <path fill="#ac7040" d="M3 2h6v1H3zM10 3h4v1h-4zM2 7h5v1H2zM10 8h4v1h-4zM3 12h5v1H3z"/>
+    <path fill="#60381e" d="M0 5h16v1H0zM0 10h16v1H0zM0 0h2v16H0zM14 0h2v16h-2zM0 15h16v1H0z"/>
+    <!-- A hammer with a metal head -->
+    <path fill="#4a2d1c" d="M5 5h7v3H9v2H8v3H6V9h1V7H5z"/>
+    <path fill="#c38b48" d="M8 7h1v2H8v3H7V9h1z"/>
+    <path fill="#99928b" d="M5 4h6v1h2v2H9V6H5z"/>
+    <path fill="#c5b9aa" d="M5 4h6v1H5zM11 5h2v1h-2z"/>
+  </g>
+  <g transform="matrix(1.375 .6875 -1.375 .6875 24 2)" shape-rendering="crispEdges">
+    <path fill="#86502a" d="M0 0h16v16H0z"/>
+    <path fill="#c18a4d" d="M1 1h14v14H1z"/>
+    <path fill="#d39a55" d="M1 1h14v1H1zM1 2h1v12H1z"/>
+    <path fill="#704024" d="M2 2h12v12H2z"/>
+    <path fill="#c08442" d="M3 3h3v3H3zM7 3h3v3H7zM11 3h2v3h-2zM3 7h3v3H3zM7 7h3v3H7zM11 7h2v3h-2zM3 11h3v2H3zM7 11h3v2H7zM11 11h2v2h-2z"/>
+    <path fill="#dca35e" d="M3 3h3v1H3zM7 3h3v1H7zM11 3h2v1h-2zM3 7h3v1H3zM7 7h3v1H7zM11 7h2v1h-2zM3 11h3v1H3zM7 11h3v1H7zM11 11h2v1h-2z"/>
+    <path fill="#653b20" d="M0 0h16v1H0zM0 0h1v16H0zM15 0h1v16h-1zM0 15h16v1H0z"/>
+  </g>
+</svg>

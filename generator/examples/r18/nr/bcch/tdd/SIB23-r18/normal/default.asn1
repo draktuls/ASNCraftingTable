@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.SIB23-r18 ::= {
+  segmentNumber-r18 0,
+  segmentType-r18 lastSegment,
+  segmentContainer-r18 '0182A8'H
+}

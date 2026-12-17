@@ -1,0 +1,144 @@
+example InitialDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  intraDomainNasNodeSelector {
+    version release99 : {
+      cn-Type gsm-Map-IDNNS : {
+        routingbasis localPTMSI : {
+          routingparameter '0000000000'B
+        },
+        dummy FALSE
+      }
+    }
+  },
+  nas-Message 'FFFF'H,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo fdd : {
+        measurementQuantity cpich-Ec-N0-RSCP : {
+          cpich-Ec-N0 21,
+          cpich-RSCP 31
+        }
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 12582911,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          },
+          measurementQuantity cpich-Ec-N0 : 1
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 5592405,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          },
+          measurementQuantity cpich-Ec-N0 : 62
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 0,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 510
+          },
+          measurementQuantity cpich-Ec-N0 : 15
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 16777215,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 127
+          },
+          measurementQuantity cpich-Ec-N0 : 47
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    initialDirectTransfer-v3a0ext {
+      start-Value 'FFFFF'H
+    },
+    laterNonCriticalExtensions {
+      v590NonCriticalExtensions {
+        initialDirectTransfer-v590ext {
+          establishmentCause terminatingInteractiveCall
+        },
+        v690NonCriticalExtensions {
+          initialDirectTransfer-v690ext {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                6,
+                3,
+                0
+              }
+            },
+            measuredResultsOnRACHinterFreq {
+              interFreqCellIndication-SIB11 0,
+              interFreqCellIndication-SIB12 0,
+              interFreqRACHRepCellsList {
+                7,
+                23,
+                10,
+                0,
+                31,
+                15
+              }
+            },
+            mbms-JoinedInformation {
+              p-TMSI '00000000'H
+            }
+          },
+          v770NonCriticalExtensions {
+            initialDirectTransfer-v770ext {
+              csCallType speech
+            },
+            v860NonCriticalExtensions {
+              initialDirectTransfer-v860ext {
+                supportOfCSG true
+              },
+              vb50NonCriticalExtensions {
+                initialDirectTransfer-vb50ext {
+                  measuredResultsOnRACHEUTRAFreq {
+                    eutraFrequencyIndication-SIB19 0,
+                    eutraFrequencyIndicator '0'H
+                  }
+                },
+                vc50NonCriticalExtensions {
+                  initialDirectTransfer-vc50ext {
+                    measuredResultsOnRACH {
+                      measuredResultsNonUsedFreq {
+                        interFreqRACHRepCellsList {
+                          1,
+                          78,
+                          19,
+                          59
+                        }
+                      },
+                      measuredResultsEUTRAFreq {
+                        eutraFrequencyIndicator '0'H
+                      }
+                    }
+                  },
+                  ve30NonCriticalExtensions {
+                    dcnIdentity 0,
+                    nonCriticalExtensions { }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

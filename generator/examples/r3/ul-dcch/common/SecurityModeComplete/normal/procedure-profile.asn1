@@ -1,0 +1,13 @@
+-- Successful initial integrity and ciphering configuration for the normal command.
+message PDU-definitions.SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 1,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList { 0, 0, 0, 0 }
+  },
+  rb-UL-CiphActivationTimeInfo {
+    { rb-Identity 1, rlc-SequenceNumber 20 },
+    { rb-Identity 2, rlc-SequenceNumber 24 },
+    { rb-Identity 3, rlc-SequenceNumber 18 },
+    { rb-Identity 4, rlc-SequenceNumber 19 }
+  }
+}

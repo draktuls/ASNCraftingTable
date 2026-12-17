@@ -1,0 +1,4 @@
+-- Synthetic offline minimal example for HandoverFromUTRANFailure; opaque NAS/integrity fields are placeholders where applicable.
+example HandoverFromUTRANFailure ::= {
+  rrc-TransactionIdentifier 0
+}

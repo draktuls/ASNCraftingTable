@@ -1,0 +1,15 @@
+-- Synthetic offline extreme example; selected schema choices: r3
+example SignallingConnectionRelease ::= r3 : {
+  signallingConnectionRelease-r3 {
+    rrc-TransactionIdentifier 2,
+    cn-DomainIdentity ps-domain
+  },
+  laterNonCriticalExtensions {
+    va40NonCriticalExtensions {
+      signallingConnectionRelease-va40ext {
+        extendedWaitTime 2
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+example MeasurementControlFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

@@ -1,0 +1,12 @@
+value NBIOT-RRC-Definitions.RRCConnectionRequest-NB ::= {
+  criticalExtensions rrcConnectionRequest-r13 : {
+    ue-Identity-r13 s-TMSI : {
+      mmec 'AD'H,
+      m-TMSI '71A2B3C4'H
+    },
+    establishmentCause-r13 mo-Signalling,
+    earlyContentionResolution-r14 FALSE,
+    cqi-NPDCCH-r14 candidateRep-F,
+    spare '00000000000000000'B
+  }
+}

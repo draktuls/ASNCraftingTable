@@ -1,0 +1,3 @@
+example UTRANMobilityInformationConfirm ::= {
+  rrc-TransactionIdentifier 0
+}

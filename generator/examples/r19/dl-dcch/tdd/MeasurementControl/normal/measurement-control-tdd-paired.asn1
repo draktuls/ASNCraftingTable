@@ -1,0 +1,43 @@
+example MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 0,
+    measurementIdentity 1,
+    measurementCommand setup : intraFrequencyMeasurement : {
+      intraFreqMeasQuantity {
+        modeSpecificInfo tdd : {
+          intraFreqMeasQuantity-TDDList {
+            pathloss
+          }
+        }
+      },
+      intraFreqReportingQuantity {
+        activeSetReportingQuantities {
+          dummy type1,
+          cellIdentity-reportingIndicator FALSE,
+          cellSynchronisationInfoReportingIndicator FALSE,
+          modeSpecificInfo tdd : {
+            timeslotISCP-reportingIndicator FALSE,
+            proposedTGSN-ReportingRequired FALSE,
+            primaryCCPCH-RSCP-reportingIndicator FALSE,
+            pathloss-reportingIndicator TRUE
+          }
+        },
+        monitoredSetReportingQuantities {
+          dummy type1,
+          cellIdentity-reportingIndicator FALSE,
+          cellSynchronisationInfoReportingIndicator FALSE,
+          modeSpecificInfo tdd : {
+            timeslotISCP-reportingIndicator FALSE,
+            proposedTGSN-ReportingRequired FALSE,
+            primaryCCPCH-RSCP-reportingIndicator FALSE,
+            pathloss-reportingIndicator TRUE
+          }
+        }
+      },
+      measurementValidity {
+        ue-State all-But-Cell-DCH
+      },
+      reportCriteria intraFreqReportingCriteria : { }
+    }
+  }
+}

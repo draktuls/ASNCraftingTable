@@ -1,0 +1,26 @@
+example SystemInformationChangeIndication ::= {
+  bcch-ModificationInfo {
+    mib-ValueTag 7,
+    bcch-ModificationTime 0
+  },
+  laterNonCriticalExtensions {
+    v860NonCriticalExtensions {
+      systemInformationChangeIndication-v860ext {
+        etws-Information {
+          warningType 'FFFF'H,
+          messageIdentifier 'FFFF'H,
+          serialNumber 'FFFF'H
+        }
+      },
+      vc50NonCriticalExtensions {
+        systemInformationChangeIndication-vc50ext {
+          bcch-ModificationInfo-vc50ext {
+            mib-ValueTagExt 0,
+            sb3-ValueTag 4
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

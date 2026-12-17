@@ -1,0 +1,18 @@
+-- Synthetic offline minimal example for InitialDirectTransfer; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version -> release99.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version:release99.cn-Type -> gsm-Map-IDNNS.
+-- Selected CHOICE: InitialDirectTransfer.intraDomainNasNodeSelector.version:release99.cn-Type:gsm-Map-IDNNS.routingbasis -> localPTMSI.
+example InitialDirectTransfer ::= {
+  cn-DomainIdentity cs-domain,
+  intraDomainNasNodeSelector {
+    version release99 : {
+      cn-Type gsm-Map-IDNNS : {
+        routingbasis localPTMSI : {
+          routingparameter '0000000000'B
+        },
+        dummy FALSE
+      }
+    }
+  },
+  nas-Message '00'H
+}

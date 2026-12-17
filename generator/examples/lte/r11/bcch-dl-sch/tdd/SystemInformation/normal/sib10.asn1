@@ -1,0 +1,11 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib10 : {
+        messageIdentifier '1103'H,
+        serialNumber '4010'H,
+        warningType '0300'H
+      }
+    }
+  }
+}

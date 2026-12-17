@@ -1,0 +1,13 @@
+example MBMSSchedulingInformation ::= {
+  serviceSchedulingInfoList {
+    {
+      mbms-TransmissionIdentity {
+        mbms-ServiceIdentity {
+          serviceIdentity '000000'H,
+          plmn-Identity sameAsMIB-PLMN-Id : NULL
+        }
+      },
+      nextSchedulingperiod 0
+    }
+  }
+}

@@ -1,0 +1,34 @@
+-- Populated FDD intra-frequency report with three measured cells and event results.
+-- The event 1d report for full MeasurementControl. Neighbour PSC 101 became best.
+example MeasurementReport ::= {
+  measurementIdentity 1,
+  measuredResults intraFreqMeasuredResultsList : {
+    {
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info { primaryScramblingCode 101 },
+        cpich-Ec-N0 36,
+        cpich-RSCP 78
+      }
+    },
+    {
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info { primaryScramblingCode 100 },
+        cpich-Ec-N0 32,
+        cpich-RSCP 70
+      }
+    },
+    {
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info { primaryScramblingCode 102 },
+        cpich-Ec-N0 28,
+        cpich-RSCP 64
+      }
+    }
+  },
+  eventResults intraFreqEventResults : {
+    eventID e1d,
+    cellMeasurementEventResults fdd : {
+      { primaryScramblingCode 101 }
+    }
+  }
+}

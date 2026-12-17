@@ -1,0 +1,226 @@
+-- FDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType3; extreme; fdd.
+message InformationElements.SysInfoType3 ::= {
+  sib4indicator FALSE,
+  cellIdentity '0000000'H,
+  cellSelectReselectInfo {
+    mappingInfo {
+      {
+        rat utra-FDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          }
+        }
+      },
+      {
+        rat cdma2000,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          }
+        }
+      },
+      {
+        rat utra-TDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          },
+          {
+            functionType functionType2,
+            mapParameter1 99,
+            mapParameter2 49,
+            upperLimit 90
+          },
+          {
+            functionType linear,
+            mapParameter1 49,
+            mapParameter2 1,
+            upperLimit 23
+          }
+        }
+      },
+      {
+        rat utra-TDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          },
+          {
+            functionType functionType2,
+            mapParameter1 99,
+            mapParameter2 49,
+            upperLimit 90
+          }
+        }
+      },
+      {
+        rat gsm,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          },
+          {
+            functionType functionType2,
+            mapParameter1 99,
+            mapParameter2 49,
+            upperLimit 90
+          }
+        }
+      },
+      {
+        rat utra-FDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          },
+          {
+            functionType functionType2,
+            mapParameter1 99,
+            mapParameter2 49,
+            upperLimit 90
+          }
+        }
+      },
+      {
+        rat gsm,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          }
+        }
+      },
+      {
+        rat utra-TDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType3,
+            mapParameter1 0,
+            mapParameter2 99,
+            upperLimit 2
+          },
+          {
+            functionType functionType2,
+            mapParameter1 99,
+            mapParameter2 49,
+            upperLimit 90
+          }
+        }
+      }
+    },
+    cellSelectQualityMeasure cpich-Ec-N0 : {
+      q-HYST-2-S 5
+    },
+    modeSpecificInfo fdd : {
+      s-Intrasearch 3,
+      s-Intersearch 10,
+      s-SearchHCS -21,
+      rat-List {
+        {
+          rat-Identifier gsm,
+          s-SearchRAT 3,
+          s-HCS-RAT 44,
+          s-Limit-SearchRAT -15
+        },
+        {
+          rat-Identifier gsm,
+          s-SearchRAT -8,
+          s-HCS-RAT -29,
+          s-Limit-SearchRAT 9
+        },
+        {
+          rat-Identifier gsm,
+          s-SearchRAT -16,
+          s-HCS-RAT 20,
+          s-Limit-SearchRAT -10
+        },
+        {
+          rat-Identifier gsm,
+          s-SearchRAT 10,
+          s-HCS-RAT -21,
+          s-Limit-SearchRAT 3
+        },
+        {
+          rat-Identifier gsm,
+          s-SearchRAT -3,
+          s-HCS-RAT -53,
+          s-Limit-SearchRAT -8
+        },
+        {
+          rat-Identifier cdma2000,
+          s-SearchRAT -15,
+          s-HCS-RAT 45,
+          s-Limit-SearchRAT -16
+        },
+        {
+          rat-Identifier gsm,
+          s-SearchRAT 9,
+          s-HCS-RAT -4,
+          s-Limit-SearchRAT 10
+        }
+      },
+      q-QualMin 0,
+      q-RxlevMin -13
+    },
+    q-Hyst-l-S 15,
+    t-Reselection-S 7,
+    hcs-ServingCellInformation {
+      hcs-PRIO 1,
+      q-HCS 1,
+      t-CR-Max t30 : {
+        n-CR 6,
+        t-CRMaxHyst t10
+      }
+    },
+    maxAllowedUL-TX-Power -50
+  },
+  cellAccessRestriction {
+    cellBarred barred : {
+      intraFreqCellReselectionInd allowed,
+      t-Barred s40
+    },
+    cellReservedForOperatorUse notReserved,
+    cellReservationExtension notReserved,
+    accessClassBarredList {
+      notBarred,
+      barred,
+      notBarred,
+      barred,
+      barred,
+      barred,
+      barred,
+      barred,
+      notBarred,
+      barred,
+      notBarred,
+      barred,
+      barred,
+      barred,
+      barred,
+      barred
+    }
+  },
+  nonCriticalExtensions { }
+}

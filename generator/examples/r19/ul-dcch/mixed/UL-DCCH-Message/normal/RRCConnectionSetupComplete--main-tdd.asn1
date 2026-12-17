@@ -1,0 +1,66 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message rrcConnectionSetupComplete : {
+    rrc-TransactionIdentifier 0,
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      }
+    },
+    ue-RadioAccessCapability {
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 notSupported : NULL
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb100,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am6
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b7680,
+          maxConvCodeBitsReceived b7680,
+          turboDecodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e8,
+          maxSimultaneousCCTrCH-Count 4,
+          maxReceivedTransportBlocks tb48,
+          maxNumberOfTFC tfc96,
+          maxNumberOfTF tf128
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b7680,
+          maxConvCodeBitsTransmitted b7680,
+          turboEncodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e8,
+          modeSpecificInfo tdd : {
+            maxSimultaneousCCTrCH-Count 4
+          },
+          maxTransmittedBlocks tb48,
+          maxNumberOfTFC tfc96,
+          maxNumberOfTF tf128
+        }
+      },
+      rf-Capability { },
+      physicalChannelCapability { },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM FALSE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability tdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0000'H --  --,
+        integrityProtectionAlgorithmCap '0000'H --  --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported ue-Based,
+        supportForUE-GPS-TimingOfCellFrames FALSE,
+        supportForIPDL FALSE
+      }
+    }
+  }
+}

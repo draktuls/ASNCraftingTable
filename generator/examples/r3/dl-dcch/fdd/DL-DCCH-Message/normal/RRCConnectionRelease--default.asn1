@@ -1,0 +1,8 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message rrcConnectionRelease : r3 : {
+    rrcConnectionRelease-r3 {
+      rrc-TransactionIdentifier 0,
+      releaseCause congestion
+    }
+  }
+}

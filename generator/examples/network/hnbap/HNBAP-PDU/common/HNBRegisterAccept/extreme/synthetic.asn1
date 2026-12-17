@@ -1,0 +1,13 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= successfulOutcome : {
+  procedureCode 1,
+  criticality reject,
+  value HNBRegisterAccept: {
+    protocolIEs {
+      {
+        id 14,
+        criticality reject,
+        value RNC-ID: 65535
+      }
+    }
+  }
+}

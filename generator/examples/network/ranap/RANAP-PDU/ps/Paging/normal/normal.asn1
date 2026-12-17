@@ -1,0 +1,31 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 14,
+  criticality ignore,
+  value Paging: {
+    protocolIEs {
+      {
+        id 3,
+        criticality ignore,
+        value CN-DomainIndicator: ps-domain
+      },
+      {
+        id 23,
+        criticality ignore,
+        value PermanentNAS-UE-ID: iMSI : '00010100000000F1'H
+      },
+      {
+        id 64,
+        criticality ignore,
+        value TemporaryUE-ID: tMSI : '11111111'H
+      },
+      {
+        id 21,
+        criticality ignore,
+        value PagingAreaID: lAI : {
+          pLMNidentity '00F110'H,
+          lAC '1001'H
+        }
+      }
+    }
+  }
+}

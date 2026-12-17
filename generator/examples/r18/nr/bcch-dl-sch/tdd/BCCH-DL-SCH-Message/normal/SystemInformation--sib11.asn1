@@ -1,0 +1,19 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib11-v1610 : {
+          measIdleConfigSIB-r16 {
+            measIdleCarrierListNR-r16 {
+              {
+                carrierFreq-r16 640000,
+                ssbSubcarrierSpacing-r16 kHz30,
+                reportQuantities-r16 rsrq
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-5; normal; tdd.
+message InformationElements.SysInfoType15-5 ::= {
+  ue-positioning-OTDOA-AssistanceData-UEB { }
+}

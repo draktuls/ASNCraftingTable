@@ -1,0 +1,31 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib2 : {
+          cellReselectionInfoCommon {
+            q-Hyst dB8
+          },
+          cellReselectionServingFreqInfo {
+            threshServingLowP 0,
+            cellReselectionPriority 0
+          },
+          intraFreqCellReselectionInfo {
+            q-RxLevMin -46,
+            s-IntraSearchP 0,
+            t-ReselectionNR 0,
+            deriveSSB-IndexFromCell FALSE
+          }
+        },
+        sib3 : {
+          intraFreqNeighCellList {
+            {
+              physCellId 42,
+              q-OffsetCell dB0
+            }
+          }
+        }
+      }
+    }
+  }
+}

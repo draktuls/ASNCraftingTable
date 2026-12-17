@@ -1,0 +1,46 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '55667799'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message measurementReport : {
+    measurementIdentity 1,
+    measuredResults intraFreqMeasuredResultsList : {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 101
+          },
+          cpich-Ec-N0 36,
+          cpich-RSCP 78
+        }
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 100
+          },
+          cpich-Ec-N0 32,
+          cpich-RSCP 70
+        }
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 102
+          },
+          cpich-Ec-N0 28,
+          cpich-RSCP 64
+        }
+      }
+    },
+    eventResults intraFreqEventResults : {
+      eventID e1d,
+      cellMeasurementEventResults fdd : {
+        {
+          primaryScramblingCode 101
+        }
+      }
+    }
+  }
+}

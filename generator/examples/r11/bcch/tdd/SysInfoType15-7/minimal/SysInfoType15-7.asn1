@@ -1,0 +1,17 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-7; minimal; tdd.
+message InformationElements.SysInfoType15-7 ::= {
+  ue-positioning-GANSS-DataBitAssistance {
+    ganss-tod 0,
+    dataBitAssistanceList {
+      {
+        satID 0,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 0,
+            data-bits '0'B
+          }
+        }
+      }
+    }
+  }
+}

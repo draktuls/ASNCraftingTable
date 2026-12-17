@@ -1,0 +1,23 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= successfulOutcome : {
+  procedureCode 6,
+  criticality reject,
+  value SecurityModeComplete: {
+    protocolIEs {
+      {
+        id 6,
+        criticality reject,
+        value ChosenIntegrityProtectionAlgorithm: 0 -- standard-UMTS-integrity-algorithm-UIA1 --
+      },
+      {
+        id 5,
+        criticality ignore,
+        value ChosenEncryptionAlgorithm: 0 -- no-encryption --
+      },
+      {
+        id 9,
+        criticality ignore,
+        value CriticalityDiagnostics: { }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+example CellUpdateFDD-r11 ::= {
+  u-RNTI {
+    srnc-Identity '000'H,
+    s-RNTI '00000'H
+  },
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value '00000'H
+    }
+  },
+  am-RLC-ErrorIndicationRb2-3or4 FALSE,
+  am-RLC-ErrorIndicationRb5orAbove FALSE,
+  cellUpdateCause cellReselection,
+  rb-timer-indicator {
+    t314-expired FALSE,
+    t315-expired FALSE
+  }
+}

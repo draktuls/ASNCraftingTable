@@ -1,0 +1,15 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType15-6; minimal; fdd.
+message InformationElements.SysInfoType15-6 ::= {
+  ue-positioning-GANSS-TOD 0,
+  ue-positioning-GANSS-ReferenceMeasurementInformation {
+    satelliteInformationList {
+      {
+        ganssSatId 0,
+        dopplerZeroOrder -2048,
+        codePhase 0,
+        integerCodePhase 0,
+        codePhaseSearchWindow '00000'B
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message utranMobilityInformationFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause incompatibleSimultaneousReconfiguration : NULL
+  }
+}

@@ -1,0 +1,82 @@
+example MBMSModificationRequest ::= {
+  mbms-PreferredFreqRequest {
+    serviceIdentity 'FFFFFF'H,
+    plmn-Identity other : explicitPLMN-Id : {
+      mcc {
+        3,
+        0,
+        9
+      },
+      mnc {
+        2,
+        6
+      }
+    }
+  },
+  rb-InformationReleaseList {
+    11,
+    1,
+    32,
+    16,
+    2,
+    31,
+    8,
+    24
+  },
+  v6b0NonCriticalExtensions {
+    mbmsModificationRequest-v6b0ext {
+      mbmsSelectedServiceInfo {
+        status some : {
+          {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          },
+          {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          },
+          {
+            serviceIdentity 'FFFFFF'H,
+            plmn-Identity other : explicitPLMN-Id : {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                4,
+                1
+              }
+            }
+          }
+        }
+      }
+    },
+    v6f0NonCriticalExtensions {
+      mbmsModificationRequest-v6f0ext {
+        mbmsSupportOfServiceChangeForAPtpRB true
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

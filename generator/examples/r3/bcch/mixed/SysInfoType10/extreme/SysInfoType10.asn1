@@ -1,0 +1,23 @@
+-- Shared FDD/TDD encoding.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType10; extreme; fdd.
+message InformationElements.SysInfoType10 ::= {
+  drac-SysInfoList {
+    {
+      transmissionProbability 3,
+      maximumBitRate 8
+    },
+    {
+      transmissionProbability 1,
+      maximumBitRate 24
+    },
+    {
+      transmissionProbability 8,
+      maximumBitRate 10
+    },
+    {
+      transmissionProbability 4,
+      maximumBitRate 0
+    }
+  },
+  nonCriticalExtensions { }
+}

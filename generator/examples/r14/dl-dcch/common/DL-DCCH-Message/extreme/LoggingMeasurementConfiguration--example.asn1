@@ -1,0 +1,49 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message loggingMeasurementConfiguration : {
+    rrc-TransactionIdentifier 0,
+    criticalExtensions r10 : {
+      loggingMeasurementConfiguration-r10-IEs {
+        loggedMeasurementsConfigurationInfo {
+          absoluteTimeInfo 'FFFFFFFFFFFF'H,
+          loggingDuration min20,
+          loggingInterval li128,
+          traceReference {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                3,
+                0
+              }
+            },
+            traceId 'FFFFFF'H
+          },
+          traceRecordingSession {
+            traceRecordingSession 'FFFF'H
+          },
+          tce-Id {
+            tce-Id 'FF'H
+          },
+          areaConfiguration cellIDList : {
+            '0000000'H
+          }
+        },
+        loggedANRConfigurationInfo {
+          loggingDuration min10,
+          intraUTRAANR {
+            loggingAbsoluteThreshold rscpforANR : {
+              rSCP -25
+            },
+            loggingRelativeThreshold 2
+          },
+          interRATANRforEUTRAIndicator true,
+          interRATANRforGSMIndicator true
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

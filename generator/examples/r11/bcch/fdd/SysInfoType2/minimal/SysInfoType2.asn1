@@ -1,0 +1,6 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType2; minimal; fdd.
+message InformationElements.SysInfoType2 ::= {
+  ura-IdentityList {
+    '0000'H
+  }
+}

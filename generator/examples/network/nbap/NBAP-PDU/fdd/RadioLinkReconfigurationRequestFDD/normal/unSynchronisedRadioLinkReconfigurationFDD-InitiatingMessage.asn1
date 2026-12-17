@@ -1,0 +1,23 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 34,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationRequestFDD: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 0
+      },
+      {
+        id 294,
+        criticality reject,
+        value UL-DPCH-Information-RL-ReconfRqstFDD: { }
+      }
+    }
+  }
+}

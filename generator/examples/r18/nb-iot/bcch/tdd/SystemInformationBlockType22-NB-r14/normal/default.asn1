@@ -1,0 +1,13 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType22-NB-r14 ::= {
+  dl-ConfigList-r14 {
+    {
+      dl-CarrierConfig-r14 {
+        dl-CarrierFreq-r14 {
+          carrierFreq-r13 38950
+        },
+        downlinkBitmapNonAnchor-r14 useNoBitmap-r14 : NULL,
+        dl-GapNonAnchor-r14 useNoGap-r14 : NULL
+      }
+    }
+  }
+}

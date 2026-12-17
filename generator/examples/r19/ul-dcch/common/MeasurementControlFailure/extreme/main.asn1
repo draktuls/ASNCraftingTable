@@ -1,0 +1,24 @@
+-- Synthetic offline extreme example for MeasurementControlFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: MeasurementControlFailure.failureCause -> protocolError.
+-- Selected CHOICE: MeasurementControlFailure.failureCause:protocolError.diagnosticsType -> type1.
+example MeasurementControlFailure ::= {
+  rrc-TransactionIdentifier 2,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageExtensionNotComprehended
+    }
+  },
+  laterNonCriticalExtensions {
+    v590NonCriticalExtensions {
+      measurementControlFailure-v590ext {
+        rrc-TransactionIdentifier-MSP-v590ext 1
+      },
+      vc50NonCriticalExtensions {
+        measurementControlFailure-vc50ext {
+          measurementIdentity 31
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

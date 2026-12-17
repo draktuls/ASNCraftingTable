@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.BCCH-BCH-Message ::= {
+  message {
+    dl-Bandwidth n50,
+    phich-Config {
+      phich-Duration normal,
+      phich-Resource one
+    },
+    systemFrameNumber '00'H,
+    schedulingInfoSIB1-BR-r13 0,
+    systemInfoUnchanged-BR-r15 FALSE,
+    partEARFCN-r17 spare : '00'B,
+    spare '0'B
+  }
+}

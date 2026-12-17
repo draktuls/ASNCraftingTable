@@ -1,0 +1,11 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message rrcConnectionSetupComplete : {
+    rrc-TransactionIdentifier 0,
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '00000'H
+      }
+    }
+  }
+}

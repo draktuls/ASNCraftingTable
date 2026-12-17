@@ -1,0 +1,20 @@
+-- Synthetic offline minimal example; selected schema choices: r3, tdd, tdd, tdd
+example RadioBearerReconfiguration ::= r3 : {
+  radioBearerReconfiguration-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rb-InformationReconfigList {
+      {
+        rb-Identity 1
+      }
+    },
+    modeSpecificPhysChInfo tdd : NULL,
+    dl-InformationPerRL-List {
+      {
+        modeSpecificInfo tdd : tdd : {
+          sctd-Indicator FALSE
+        }
+      }
+    }
+  }
+}

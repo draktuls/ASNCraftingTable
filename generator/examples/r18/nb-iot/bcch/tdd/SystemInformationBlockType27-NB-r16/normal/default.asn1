@@ -1,0 +1,7 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType27-NB-r16 ::= {
+  carrierFreqListEUTRA-r16 {
+    {
+      carrierFreq-r16 6300
+    }
+  }
+}

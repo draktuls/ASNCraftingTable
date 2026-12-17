@@ -1,0 +1,13 @@
+value RUA-PDU-Descriptions.RUA-PDU ::= initiatingMessage : {
+  procedureCode 4,
+  criticality ignore,
+  value ConnectionlessTransfer: {
+    protocolIEs {
+      {
+        id 4,
+        criticality reject,
+        value RANAP-Message: '0016400E0000020004400200000009400100'H
+      }
+    }
+  }
+}

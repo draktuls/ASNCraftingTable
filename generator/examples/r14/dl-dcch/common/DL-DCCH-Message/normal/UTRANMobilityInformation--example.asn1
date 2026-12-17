@@ -1,0 +1,7 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message utranMobilityInformation : r3 : {
+    utranMobilityInformation-r3 {
+      rrc-TransactionIdentifier 0
+    }
+  }
+}

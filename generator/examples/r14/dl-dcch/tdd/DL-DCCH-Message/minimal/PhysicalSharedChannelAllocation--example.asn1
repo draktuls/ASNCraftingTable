@@ -1,0 +1,8 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message physicalSharedChannelAllocation : r3 : {
+    physicalSharedChannelAllocation-r3 {
+      rrc-TransactionIdentifier 0,
+      requestPCCPCHRSCP FALSE
+    }
+  }
+}

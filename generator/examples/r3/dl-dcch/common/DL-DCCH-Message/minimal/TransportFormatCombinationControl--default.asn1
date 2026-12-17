@@ -1,0 +1,6 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message transportFormatCombinationControl : {
+    modeSpecificInfo fdd : NULL,
+    dpch-TFCS-InUplink minimumAllowedTFC-Number : 0
+  }
+}

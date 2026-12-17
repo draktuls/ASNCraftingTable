@@ -1,0 +1,6 @@
+value NBIOT-RRC-Definitions.DLInformationTransfer-NB ::= {
+  rrc-TransactionIdentifier 3,
+  criticalExtensions c1 : dlInformationTransfer-r13 : {
+    dedicatedInfoNAS-r13 '075504'H
+  }
+}

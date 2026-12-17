@@ -1,0 +1,6 @@
+-- Synthetic offline normal example for RadioBearerReleaseFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: RadioBearerReleaseFailure.failureCause -> configurationUnsupported.
+example RadioBearerReleaseFailure ::= {
+  rrc-TransactionIdentifier 0,
+  failureCause configurationUnsupported : NULL
+}

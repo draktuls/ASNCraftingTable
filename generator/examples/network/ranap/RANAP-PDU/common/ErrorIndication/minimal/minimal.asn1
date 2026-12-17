@@ -1,0 +1,7 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 22,
+  criticality ignore,
+  value ErrorIndication: {
+    protocolIEs { }
+  }
+}

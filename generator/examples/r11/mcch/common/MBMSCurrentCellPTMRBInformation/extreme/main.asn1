@@ -1,0 +1,519 @@
+example MBMSCurrentCellPTMRBInformation ::= {
+  mbms-CurrentCell-SCCPCHList {
+    {
+      sccpchIdentity 6,
+      secondaryCCPCH-Info 24,
+      softComb-TimingOffset ms0,
+      transpCh-InfoCommonForAllTrCh 11,
+      transpCHInformation {
+        {
+          transpCh-Info 16,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 10,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 2,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 0,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    },
+    {
+      sccpchIdentity 1,
+      secondaryCCPCH-Info 11,
+      softComb-TimingOffset ms20,
+      transpCh-InfoCommonForAllTrCh 1,
+      transpCHInformation {
+        {
+          transpCh-Info 16,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 10,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 2,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 0,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 31,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            },
+            {
+              rbInformation 1,
+              shortTransmissionID 22,
+              logicalChIdentity 1
+            },
+            {
+              rbInformation 32,
+              shortTransmissionID 1,
+              logicalChIdentity 15
+            },
+            {
+              rbInformation 16,
+              shortTransmissionID 64,
+              logicalChIdentity 8
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 31,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 8,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 15,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 24,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            },
+            {
+              rbInformation 1,
+              shortTransmissionID 22,
+              logicalChIdentity 1
+            },
+            {
+              rbInformation 32,
+              shortTransmissionID 1,
+              logicalChIdentity 15
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 1,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 11,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 30,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    },
+    {
+      sccpchIdentity 16,
+      secondaryCCPCH-Info 1,
+      softComb-TimingOffset ms10,
+      transpCh-InfoCommonForAllTrCh 32,
+      transpCHInformation {
+        {
+          transpCh-Info 16,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 10,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 2,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 0,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Info 31,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 2,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 63,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 16,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 48,
+              logicalChIdentity 5
+            },
+            {
+              rbInformation 1,
+              shortTransmissionID 22,
+              logicalChIdentity 1
+            },
+            {
+              rbInformation 32,
+              shortTransmissionID 1,
+              logicalChIdentity 15
+            },
+            {
+              rbInformation 16,
+              shortTransmissionID 64,
+              logicalChIdentity 8
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 31,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    }
+  },
+  mbms-SIBType5-SCCPCHList {
+    {
+      sccpchIdentity 15,
+      transpCHInformation {
+        {
+          transpCh-Identity 4,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 32,
+              logicalChIdentity 8
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 2,
+              logicalChIdentity 2
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 31,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Identity 2,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 32,
+              logicalChIdentity 8
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 2,
+              logicalChIdentity 2
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 63,
+              logicalChIdentity 14
+            },
+            {
+              rbInformation 11,
+              shortTransmissionID 16,
+              logicalChIdentity 4
+            },
+            {
+              rbInformation 1,
+              shortTransmissionID 48,
+              logicalChIdentity 11
+            },
+            {
+              rbInformation 32,
+              shortTransmissionID 22,
+              logicalChIdentity 5
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 15,
+            rlc-Info {
+              dl-UM-RLC-LI-size size15
+            },
+            tctf-Presence false
+          }
+        },
+        {
+          transpCh-Identity 7,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 32,
+              logicalChIdentity 8
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 2,
+              logicalChIdentity 2
+            },
+            {
+              rbInformation 24,
+              shortTransmissionID 63,
+              logicalChIdentity 14
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 1,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    },
+    {
+      sccpchIdentity 4,
+      transpCHInformation {
+        {
+          transpCh-Identity 4,
+          rbInformation {
+            {
+              rbInformation 31,
+              shortTransmissionID 32,
+              logicalChIdentity 8
+            },
+            {
+              rbInformation 8,
+              shortTransmissionID 2,
+              logicalChIdentity 2
+            }
+          },
+          msch-ConfigurationInfo {
+            mschShedulingInfo schedulingPeriod-32-Offset : 31,
+            rlc-Info {
+              dl-UM-RLC-LI-size size7
+            },
+            tctf-Presence false
+          }
+        }
+      }
+    }
+  },
+  v770NonCriticalExtensions {
+    mbmsCurrentCellPTMRBInfo-v770ext {
+      mbsfn-TDM-Info-List {
+        {
+          shortTransmissionID 63,
+          tDMPeriod 2,
+          tDMOffset 7,
+          tDMLength 6
+        },
+        {
+          shortTransmissionID 16,
+          tDMPeriod 9,
+          tDMOffset 2,
+          tDMLength 3
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

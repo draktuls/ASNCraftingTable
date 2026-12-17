@@ -1,0 +1,12 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 32,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value SystemInformationUpdateResponse: {
+    protocolIEs { }
+  }
+}

@@ -1,0 +1,82 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 5,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CellSetupRequestTDD: {
+    protocolIEs {
+      {
+        id 124,
+        criticality reject,
+        value Local-Cell-ID: 0
+      },
+      {
+        id 25,
+        criticality reject,
+        value C-ID: 0
+      },
+      {
+        id 43,
+        criticality reject,
+        value ConfigurationGenerationID: 0
+      },
+      {
+        id 280,
+        criticality reject,
+        value UARFCN: 0
+      },
+      {
+        id 23,
+        criticality reject,
+        value CellParameterID: 0
+      },
+      {
+        id 131,
+        criticality reject,
+        value MaximumTransmissionPower: 0
+      },
+      {
+        id 279,
+        criticality reject,
+        value TransmissionDiversityApplied: FALSE
+      },
+      {
+        id 274,
+        criticality reject,
+        value SyncCase: 1
+      },
+      {
+        id 394,
+        criticality reject,
+        value Synchronisation-Configuration-Cell-SetupRqst: {
+          n-INSYNC-IND 1,
+          n-OUTSYNC-IND 1,
+          t-RLFAILURE 0
+        }
+      },
+      {
+        id 359,
+        criticality reject,
+        value ConstantValue: -10
+      },
+      {
+        id 384,
+        criticality reject,
+        value ConstantValue: -10
+      },
+      {
+        id 381,
+        criticality reject,
+        value ConstantValue: -10
+      },
+      {
+        id 287,
+        criticality reject,
+        value TimingAdvanceApplied: yes
+      }
+    }
+  }
+}

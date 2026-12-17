@@ -1,0 +1,55 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType13; extreme; fdd.
+message InformationElements.SysInfoType13 ::= {
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFFFFFFFFFFFF'H,
+      cn-DRX-CycleLengthCoeff 7
+    },
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFF'H,
+      cn-DRX-CycleLengthCoeff 6
+    }
+  },
+  ue-IdleTimersAndConstants {
+    t-300 ms1400,
+    n-300 1,
+    t-312 11,
+    n-312 s100
+  },
+  capabilityUpdateRequirement {
+    ue-RadioCapabilityFDDUpdateRequirement TRUE,
+    ue-RadioCapabilityTDDUpdateRequirement TRUE,
+    systemSpecificCapUpdateReqList {
+      gsm,
+      gsm,
+      gsm,
+      gsm,
+      gsm,
+      gsm
+    }
+  },
+  v3a0NonCriticalExtensions {
+    sysInfoType13-v3a0ext {
+      ue-IdleTimersAndConstants-v3a0ext {
+        n-312 s4
+      }
+    },
+    v4b0NonCriticalExtensions {
+      sysInfoType13-v4b0ext {
+        capabilityUpdateRequirement-r4Ext {
+          ue-RadioCapabilityUpdateRequirement-TDD128 FALSE
+        }
+      },
+      v770NonCriticalExtensions {
+        sysInfoType13-v770ext {
+          capabilityUpdateRequirement {
+            ue-RadioCapabilityTDDUpdateRequirement-TDD768 FALSE
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

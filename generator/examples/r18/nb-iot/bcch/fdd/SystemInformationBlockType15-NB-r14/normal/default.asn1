@@ -1,0 +1,5 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType15-NB-r14 ::= {
+  mbms-SAI-IntraFreq-r14 {
+    101
+  }
+}

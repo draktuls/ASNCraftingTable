@@ -1,0 +1,33 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 6,
+  criticality reject,
+  value SecurityModeCommand: {
+    protocolIEs {
+      {
+        id 12,
+        criticality reject,
+        value IntegrityProtectionInformation: {
+          permittedAlgorithms {
+            0 -- standard-UMTS-integrity-algorithm-UIA1 --
+          },
+          key '11111111111111111111111111111111'H
+        }
+      },
+      {
+        id 11,
+        criticality ignore,
+        value EncryptionInformation: {
+          permittedAlgorithms {
+            0 -- no-encryption --
+          },
+          key '11111111111111111111111111111111'H
+        }
+      },
+      {
+        id 75,
+        criticality reject,
+        value KeyStatus: old
+      }
+    }
+  }
+}

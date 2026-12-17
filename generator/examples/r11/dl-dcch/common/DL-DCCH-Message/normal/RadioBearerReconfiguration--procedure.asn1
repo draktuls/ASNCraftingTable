@@ -1,0 +1,65 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '21314151'H -- !1AQ --,
+    rrc-MessageSequenceNumber 0
+  },
+  message radioBearerReconfiguration : later-than-r3 : {
+    rrc-TransactionIdentifier 2,
+    criticalExtensions criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : r11 : {
+      radioBearerReconfiguration-r11 {
+        rrc-StateIndicator cell-DCH,
+        specificationMode complete : {
+          rb-InformationReconfigList {
+            {
+              rb-Identity 5,
+              rb-MappingInfo {
+                {
+                  ul-LogicalChannelMappings oneLogicalChannel : {
+                    ul-TrCH-Type e-dch : {
+                      logicalChannelIdentity 5,
+                      e-DCH-MAC-d-FlowIdentity 1,
+                      rlc-PDU-Size fixedSize : {
+                        ddi 5,
+                        rlc-PDU-SizeList {
+                          sizeType1 : 22
+                        }
+                      },
+                      includeInSchedulingInfo TRUE
+                    },
+                    mac-LogicalChannelPriority 4
+                  },
+                  dl-LogicalChannelMappingList {
+                    {
+                      dl-TransportChannelType hsdsch : mac-ehs : 1,
+                      logicalChannelIdentity 5
+                    }
+                  }
+                },
+                {
+                  ul-LogicalChannelMappings oneLogicalChannel : {
+                    ul-TrCH-Type dch-rach-usch : {
+                      ul-TransportChannelType rach : NULL,
+                      logicalChannelIdentity 5,
+                      rlc-SizeList explicitList : {
+                        {
+                          rlc-SizeIndex 1
+                        }
+                      }
+                    },
+                    mac-LogicalChannelPriority 4
+                  },
+                  dl-LogicalChannelMappingList {
+                    {
+                      dl-TransportChannelType fach : NULL,
+                      logicalChannelIdentity 5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

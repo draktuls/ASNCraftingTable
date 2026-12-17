@@ -1,0 +1,17 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType15-7; normal; fdd.
+message InformationElements.SysInfoType15-7 ::= {
+  ue-positioning-GANSS-DataBitAssistance {
+    ganss-tod 0,
+    dataBitAssistanceList {
+      {
+        satID 0,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 0,
+            data-bits '0'B
+          }
+        }
+      }
+    }
+  }
+}

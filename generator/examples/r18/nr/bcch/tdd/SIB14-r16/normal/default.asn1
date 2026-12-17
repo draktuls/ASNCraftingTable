@@ -1,0 +1,3 @@
+value NR-RRC-Definitions.SIB14-r16 ::= {
+  sl-V2X-ConfigCommonExt-r16 '402000CE40'H
+}

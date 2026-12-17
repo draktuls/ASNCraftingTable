@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.SIB20-r17 ::= {
+  mcch-Config-r17 {
+    mcch-RepetitionPeriodAndOffset-r17 rf1-r17 : 0,
+    mcch-WindowStartSlot-r17 0,
+    mcch-ModificationPeriod-r17 rf256
+  }
+}

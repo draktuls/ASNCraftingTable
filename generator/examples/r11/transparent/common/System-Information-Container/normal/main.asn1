@@ -1,0 +1,7 @@
+example System-Information-Container ::= {
+  mib '3000000003F800'H,
+  sysInfoType1 '00000002'H,
+  sysInfoType3 '000000000185800641E0'H,
+  sysInfoType5 '0A5800000041C001E0000000'H,
+  sysInfoType7 '050180'H
+}

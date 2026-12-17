@@ -1,0 +1,47 @@
+-- Synthetic offline extreme example; selected schema choices: r3, gsm-MAP-RAB-Identity, gsm-MessageList, sI, gsm-MAP-RAB-Identity
+example HandoverFromUTRANCommand-GSM ::= r3 : {
+  handoverFromUTRANCommand-GSM-r3 {
+    rrc-TransactionIdentifier 2,
+    activationTime 63,
+    toHandoverRAB-Info {
+      rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+      cn-DomainIdentity cs-domain,
+      nas-Synchronisation-Indicator 'F'H,
+      re-EstablishmentTimer useT314
+    },
+    frequency-band dcs1800BandUsed,
+    gsm-message gsm-MessageList : {
+      gsm-Messages {
+        '00'H
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    v690NonCriticalExtensions {
+      handoverFromUTRANCommand-GSM-v690ext {
+        geran-SystemInfoType sI : {
+          'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFFFFFFFFFFFFFF'H,
+          'FF'H,
+          'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFFFFFFFFFFFFFFFFFFFFFF'H,
+          'FFFF'H
+        }
+      },
+      v860NonCriticalExtensions {
+        handoverFromUTRANCommand-GSM-v860ext {
+          sr-vcc-SecurityRABInfo {
+            sr-vcc-Info {
+              nonce '00000000000000000000000000000000'H
+            },
+            rab-InfoReplace {
+              rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+              cn-DomainIdentity ps-domain
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

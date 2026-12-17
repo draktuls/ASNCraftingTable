@@ -1,0 +1,18 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= initiatingMessage : {
+  procedureCode 4,
+  criticality ignore,
+  value UEDe-Register: {
+    protocolIEs {
+      {
+        id 4,
+        criticality reject,
+        value Context-ID: '000000'H
+      },
+      {
+        id 1,
+        criticality ignore,
+        value Cause: radioNetwork : uE-unauthorised
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+value HNBAP-PDU-Descriptions.HNBAP-PDU ::= successfulOutcome : {
+  procedureCode 3,
+  criticality reject,
+  value UERegisterAccept: {
+    protocolIEs {
+      {
+        id 5,
+        criticality reject,
+        value UE-Identity: iMSI : '00010100000000F1'H
+      },
+      {
+        id 4,
+        criticality reject,
+        value Context-ID: '000000'H
+      }
+    }
+  }
+}

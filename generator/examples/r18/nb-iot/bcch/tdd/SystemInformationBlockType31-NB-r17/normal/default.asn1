@@ -1,0 +1,19 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType31-NB-r17 ::= {
+  servingSatelliteInfo-r17 {
+    ephemerisInfo-r17 stateVectors : {
+      positionX-r17 27600000,
+      positionY-r17 100000,
+      positionZ-r17 200000,
+      velocityVX-r17 50000,
+      velocityVY-r17 125000,
+      velocityVZ-r17 -10000
+    },
+    nta-CommonParameters-r17 {
+      nta-Common-r17 10000,
+      nta-CommonDrift-r17 10,
+      nta-CommonDriftVariation-r17 1
+    },
+    ul-SyncValidityDuration-r17 s40,
+    k-Offset-r17 0
+  }
+}

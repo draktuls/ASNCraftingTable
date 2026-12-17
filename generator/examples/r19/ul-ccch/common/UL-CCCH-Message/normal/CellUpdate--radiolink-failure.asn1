@@ -1,0 +1,21 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message cellUpdate : {
+    u-RNTI {
+      srnc-Identity '123'H,
+      s-RNTI '45678'H
+    },
+    startList {
+      {
+        cn-DomainIdentity cs-domain,
+        start-Value '54321'H
+      }
+    },
+    am-RLC-ErrorIndicationRb2-3or4 FALSE,
+    am-RLC-ErrorIndicationRb5orAbove FALSE,
+    cellUpdateCause radiolinkFailure,
+    rb-timer-indicator {
+      t314-expired FALSE,
+      t315-expired FALSE
+    }
+  }
+}

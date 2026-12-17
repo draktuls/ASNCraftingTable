@@ -1,0 +1,18 @@
+example URAUpdate ::= {
+  u-RNTI {
+    srnc-Identity 'FFF'H,
+    s-RNTI '00000'H
+  },
+  ura-UpdateCause periodicURAUpdate,
+  protocolErrorIndicator errorOccurred : {
+    rrc-TransactionIdentifier 3,
+    protocolErrorInformation {
+      diagnosticsType type1 : {
+        protocolErrorCause asn1-ViolationOrEncodingError
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

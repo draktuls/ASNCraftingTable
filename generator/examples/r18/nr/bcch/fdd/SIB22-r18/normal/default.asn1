@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.SIB22-r18 ::= {
+  atg-Config-r18 {
+    atg-gNB-Location-r18 '01020304'H,
+    height-gNB-r18 120,
+    cellSpecificKoffset-r18 2
+  }
+}

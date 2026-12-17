@@ -1,0 +1,10 @@
+example SecurityModeCommand ::= r3 : {
+  securityModeCommand-r3 {
+    rrc-TransactionIdentifier 0,
+    securityCapability {
+      cipheringAlgorithmCap '0000'H --  --,
+      integrityProtectionAlgorithmCap '0000'H --  --
+    },
+    cn-DomainIdentity cs-domain
+  }
+}

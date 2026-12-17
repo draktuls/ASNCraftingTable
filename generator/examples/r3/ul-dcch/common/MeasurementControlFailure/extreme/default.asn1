@@ -1,0 +1,11 @@
+example MeasurementControlFailure ::= {
+  rrc-TransactionIdentifier 2,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageExtensionNotComprehended
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

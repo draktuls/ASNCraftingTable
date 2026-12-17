@@ -1,0 +1,1757 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message radioBearerReconfiguration : r3 : {
+    radioBearerReconfiguration-r3 {
+      rrc-TransactionIdentifier 0,
+      integrityProtectionModeInfo {
+        integrityProtectionModeCommand startIntegrityProtection : {
+          integrityProtInitNumber '00000000'H
+        },
+        integrityProtectionAlgorithm uia1
+      },
+      cipheringModeInfo {
+        cipheringModeCommand startRestart : uea0,
+        activationTimeForDPCH 85,
+        rb-DL-CiphActivationTimeInfo {
+          {
+            rb-Identity 31,
+            rlc-SequenceNumber 3071
+          },
+          {
+            rb-Identity 8,
+            rlc-SequenceNumber 1365
+          }
+        }
+      },
+      activationTime 0,
+      new-U-RNTI {
+        srnc-Identity '000'H,
+        s-RNTI '00000'H
+      },
+      new-C-RNTI 'FFFF'H,
+      rrc-StateIndicator cell-PCH,
+      utran-DRX-CycleLengthCoeff 4,
+      cn-InformationInfo {
+        plmn-Identity {
+          mcc {
+            1,
+            8,
+            2
+          },
+          mnc {
+            8,
+            2
+          }
+        },
+        cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFFFF'H,
+        cn-DomainInformationList {
+          {
+            cn-DomainIdentity cs-domain,
+            cn-DomainSpecificNAS-Info 'FFFFFFFFFFFF'H
+          }
+        }
+      },
+      ura-Identity 'AAAA'H,
+      rab-InformationReconfigList {
+        {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator '0'H
+        },
+        {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity ps-domain,
+          nas-Synchronisation-Indicator '0'H
+        },
+        {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator 'A'H
+        }
+      },
+      rb-InformationReconfigList {
+        {
+          rb-Identity 31,
+          pdcp-Info {
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 1,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 87,
+                    non-TCP-SPACE 65535,
+                    expectReordering reorderingExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            dummy 49151
+          },
+          pdcp-SN-Info 16383,
+          rlc-Info {
+            ul-RLC-Mode ul-AM-RLC-Mode : {
+              transmissionRLC-Discard noDiscard : dat20,
+              transmissionWindowSize tw8,
+              timerRST tr1000,
+              max-RST rst24,
+              pollingInfo {
+                timerPollProhibit tpp160,
+                timerPoll tp160,
+                poll-PDU pdu1,
+                poll-SDU sdu4,
+                lastTransmissionPDU-Poll FALSE,
+                lastRetransmissionPDU-Poll FALSE,
+                pollWindow pw60,
+                timerPollPeriodic tper100
+              }
+            },
+            dl-RLC-Mode dl-AM-RLC-Mode : {
+              inSequenceDelivery TRUE,
+              receivingWindowSize rw2047,
+              dl-RLC-StatusInfo {
+                timerStatusProhibit tsp220,
+                missingPDU-Indicator FALSE,
+                timerStatusPeriodic tsp300
+              }
+            }
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 32,
+                logicalChannelIdentity 4,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  }
+                },
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 16,
+                logicalChannelIdentity 11,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  },
+                  {
+                    rlc-SizeIndex 16
+                  }
+                },
+                mac-LogicalChannelPriority 6
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                },
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 31,
+                    dsch-transport-ch-id 11
+                  },
+                  logicalChannelIdentity 11
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 2,
+                logicalChannelIdentity 5,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  }
+                },
+                mac-LogicalChannelPriority 3
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                }
+              }
+            }
+          },
+          rb-StopContinue continueRB
+        },
+        {
+          rb-Identity 8,
+          pdcp-Info {
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header absent,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 1,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 87,
+                    non-TCP-SPACE 65535,
+                    expectReordering reorderingExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 65535,
+                    f-MAX-TIME 1,
+                    max-HEADER 61,
+                    tcp-SPACE 3,
+                    non-TCP-SPACE 32769,
+                    expectReordering reorderingNotExpected
+                  }
+                },
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 32768,
+                    f-MAX-TIME 255,
+                    max-HEADER 65534,
+                    tcp-SPACE 255,
+                    non-TCP-SPACE 4,
+                    expectReordering reorderingNotExpected
+                  }
+                }
+              }
+            },
+            dummy 21845
+          },
+          pdcp-SN-Info 49151,
+          rlc-Info {
+            ul-RLC-Mode ul-AM-RLC-Mode : {
+              transmissionRLC-Discard noDiscard : dat6,
+              transmissionWindowSize tw3584,
+              timerRST tr400,
+              max-RST rst4,
+              pollingInfo {
+                timerPollProhibit tpp480,
+                timerPoll tp480,
+                poll-PDU pdu128,
+                poll-SDU sdu4,
+                lastTransmissionPDU-Poll TRUE,
+                lastRetransmissionPDU-Poll FALSE,
+                pollWindow pw95,
+                timerPollPeriodic tper2000
+              }
+            },
+            dl-RLC-Mode dl-AM-RLC-Mode : {
+              inSequenceDelivery FALSE,
+              receivingWindowSize rw128,
+              dl-RLC-StatusInfo {
+                timerStatusProhibit tsp10,
+                missingPDU-Indicator TRUE,
+                timerStatusPeriodic tsp100
+              }
+            }
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 32,
+                logicalChannelIdentity 4,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  }
+                },
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 16,
+                logicalChannelIdentity 11,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  },
+                  {
+                    rlc-SizeIndex 16
+                  }
+                },
+                mac-LogicalChannelPriority 6
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                },
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 31,
+                    dsch-transport-ch-id 11
+                  },
+                  logicalChannelIdentity 11
+                }
+              }
+            }
+          },
+          rb-StopContinue stopRB
+        },
+        {
+          rb-Identity 24,
+          pdcp-Info {
+            pdcp-Info {
+              losslessSRNS-RelocSupport supported : sn255,
+              pdcp-PDU-Header present,
+              headerCompressionInfoList {
+                {
+                  algorithmSpecificInfo rfc2507-Info : {
+                    f-MAX-PERIOD 1,
+                    f-MAX-TIME 85,
+                    max-HEADER 32797,
+                    tcp-SPACE 87,
+                    non-TCP-SPACE 65535,
+                    expectReordering reorderingExpected
+                  }
+                }
+              }
+            },
+            dummy 0
+          },
+          pdcp-SN-Info 21845,
+          rlc-Info {
+            ul-RLC-Mode ul-AM-RLC-Mode : {
+              transmissionRLC-Discard noDiscard : dat1,
+              transmissionWindowSize tw32,
+              timerRST tr100,
+              max-RST rst16,
+              pollingInfo {
+                timerPollProhibit tpp220,
+                timerPoll tp220,
+                poll-PDU pdu8,
+                poll-SDU sdu16,
+                lastTransmissionPDU-Poll FALSE,
+                lastRetransmissionPDU-Poll FALSE,
+                pollWindow pw60,
+                timerPollPeriodic tper400
+              }
+            },
+            dl-RLC-Mode dl-AM-RLC-Mode : {
+              inSequenceDelivery FALSE,
+              receivingWindowSize rw1,
+              dl-RLC-StatusInfo {
+                timerStatusProhibit tsp1000,
+                missingPDU-Indicator FALSE,
+                timerStatusPeriodic tsp2000
+              }
+            }
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 32,
+                logicalChannelIdentity 4,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  }
+                },
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 2,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 4
+                }
+              }
+            }
+          },
+          rb-StopContinue continueRB
+        }
+      },
+      rb-InformationAffectedList {
+        {
+          rb-Identity 32,
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 11,
+                logicalChannelIdentity 8,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  },
+                  {
+                    rlc-SizeIndex 1
+                  }
+                },
+                mac-LogicalChannelPriority 1
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                },
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 11,
+                    dsch-transport-ch-id 11
+                  },
+                  logicalChannelIdentity 2
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 2,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  }
+                },
+                mac-LogicalChannelPriority 8
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                }
+              }
+            }
+          }
+        },
+        {
+          rb-Identity 16,
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 11,
+                logicalChannelIdentity 8,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  },
+                  {
+                    rlc-SizeIndex 1
+                  }
+                },
+                mac-LogicalChannelPriority 1
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                },
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 11,
+                    dsch-transport-ch-id 11
+                  },
+                  logicalChannelIdentity 2
+                }
+              }
+            }
+          }
+        },
+        {
+          rb-Identity 2,
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 11,
+                logicalChannelIdentity 8,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  },
+                  {
+                    rlc-SizeIndex 1
+                  }
+                },
+                mac-LogicalChannelPriority 1
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                },
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 11,
+                    dsch-transport-ch-id 11
+                  },
+                  logicalChannelIdentity 2
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 2,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  }
+                },
+                mac-LogicalChannelPriority 8
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 32,
+                logicalChannelIdentity 14,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  },
+                  {
+                    rlc-SizeIndex 1
+                  },
+                  {
+                    rlc-SizeIndex 32
+                  },
+                  {
+                    rlc-SizeIndex 16
+                  }
+                },
+                mac-LogicalChannelPriority 4
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                }
+              }
+            },
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 16,
+                logicalChannelIdentity 4,
+                rlc-SizeList explicitList : {
+                  {
+                    rlc-SizeIndex 11
+                  },
+                  {
+                    rlc-SizeIndex 1
+                  }
+                },
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch-and-dsch : {
+                    dch-transport-ch-id 24,
+                    dsch-transport-ch-id 24
+                  },
+                  logicalChannelIdentity 8
+                }
+              }
+            }
+          }
+        }
+      },
+      ul-CommonTransChInfo {
+        tfc-Subset allowedTFC-List : {
+          341,
+          0
+        },
+        prach-TFCS normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 0,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo tdd : NULL,
+                  gainFactorBetaD 11,
+                  referenceTFC-ID 3
+                },
+                powerOffsetPp-m -2
+              }
+            },
+            {
+              ctfc2 3,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo tdd : NULL,
+                  gainFactorBetaD 5,
+                  referenceTFC-ID 1
+                },
+                powerOffsetPp-m 6
+              }
+            }
+          }
+        },
+        modeSpecificInfo tdd : {
+          individualUL-CCTrCH-InfoList {
+            {
+              ul-TFCS-Identity {
+                tfcs-ID 2,
+                sharedChannelIndicator FALSE
+              },
+              ul-TFCS normalTFCI-Signalling : complete : {
+                ctfcSize ctfc2Bit : {
+                  {
+                    ctfc2 1,
+                    powerOffsetInformation {
+                      gainFactorInformation signalledGainFactors : {
+                        modeSpecificInfo tdd : NULL,
+                        gainFactorBetaD 15,
+                        referenceTFC-ID 0
+                      },
+                      powerOffsetPp-m 6
+                    }
+                  }
+                }
+              },
+              tfc-Subset allowedTFC-List : {
+                767,
+                341,
+                0
+              }
+            },
+            {
+              ul-TFCS-Identity {
+                tfcs-ID 6,
+                sharedChannelIndicator FALSE
+              },
+              ul-TFCS normalTFCI-Signalling : complete : {
+                ctfcSize ctfc2Bit : {
+                  {
+                    ctfc2 1,
+                    powerOffsetInformation {
+                      gainFactorInformation signalledGainFactors : {
+                        modeSpecificInfo tdd : NULL,
+                        gainFactorBetaD 15,
+                        referenceTFC-ID 0
+                      },
+                      powerOffsetPp-m 6
+                    }
+                  },
+                  {
+                    ctfc2 2,
+                    powerOffsetInformation {
+                      gainFactorInformation signalledGainFactors : {
+                        modeSpecificInfo tdd : NULL,
+                        gainFactorBetaD 7,
+                        referenceTFC-ID 3
+                      },
+                      powerOffsetPp-m 0
+                    }
+                  },
+                  {
+                    ctfc2 0,
+                    powerOffsetInformation {
+                      gainFactorInformation signalledGainFactors : {
+                        modeSpecificInfo tdd : NULL,
+                        gainFactorBetaD 1,
+                        referenceTFC-ID 1
+                      },
+                      powerOffsetPp-m -5
+                    }
+                  }
+                }
+              },
+              tfc-Subset allowedTFC-List : {
+                767,
+                341
+              }
+            }
+          }
+        }
+      },
+      ul-deletedTransChInfoList {
+        {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 32
+        },
+        {
+          ul-TransportChannelType dch,
+          ul-TransportChannelIdentity 16
+        }
+      },
+      ul-AddReconfTransChInfoList {
+        {
+          ul-TransportChannelType usch,
+          transportChannelIdentity 32,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          }
+        },
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 16,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 0,
+                  part2 1
+                },
+                numberOfTbSizeList {
+                  small : 17
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 15,
+                  part2 7
+                },
+                numberOfTbSizeList {
+                  small : 17,
+                  small : 9,
+                  small : 3,
+                  small : 16
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 32,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 16,
+                    logChOfRb 0
+                  }
+                }
+              },
+              {
+                rlc-Size bitMode : sizeType2 : {
+                  part1 7,
+                  part2 4
+                },
+                numberOfTbSizeList {
+                  small : 17,
+                  small : 9
+                },
+                logicalChannelList explicitList : {
+                  {
+                    rb-Identity 1,
+                    logChOfRb 0
+                  },
+                  {
+                    rb-Identity 32,
+                    logChOfRb 0
+                  }
+                }
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 128,
+              crc-Size crc8
+            }
+          }
+        }
+      },
+      modeSpecificTransChInfo tdd : NULL,
+      dl-CommonTransChInfo {
+        sccpch-TFCS normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 0,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo tdd : NULL,
+                  gainFactorBetaD 15,
+                  referenceTFC-ID 2
+                },
+                powerOffsetPp-m -2
+              }
+            },
+            {
+              ctfc2 2,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo tdd : NULL,
+                  gainFactorBetaD 7,
+                  referenceTFC-ID 1
+                },
+                powerOffsetPp-m 6
+              }
+            }
+          }
+        },
+        modeSpecificInfo tdd : {
+          individualDL-CCTrCH-InfoList {
+            {
+              dl-TFCS-Identity {
+                tfcs-ID 8,
+                sharedChannelIndicator FALSE
+              },
+              tfcs-SignallingMode sameAsUL : {
+                tfcs-ID 2,
+                sharedChannelIndicator FALSE
+              }
+            },
+            {
+              dl-TFCS-Identity {
+                tfcs-ID 4,
+                sharedChannelIndicator FALSE
+              },
+              tfcs-SignallingMode sameAsUL : {
+                tfcs-ID 6,
+                sharedChannelIndicator TRUE
+              }
+            }
+          }
+        }
+      },
+      dl-DeletedTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-TransportChannelIdentity 24
+        },
+        {
+          dl-TransportChannelType dch,
+          dl-TransportChannelIdentity 11
+        },
+        {
+          dl-TransportChannelType dch,
+          dl-TransportChannelIdentity 1
+        }
+      },
+      dl-AddReconfTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          transportChannelIdentity 32,
+          tfs-SignallingMode sameAsULTrCH : {
+            ul-TransportChannelType usch,
+            ul-TransportChannelIdentity 24
+          },
+          qualityTarget {
+            bler-QualityValue -1
+          }
+        },
+        {
+          dl-TransportChannelType dch,
+          transportChannelIdentity 16,
+          tfs-SignallingMode sameAsULTrCH : {
+            ul-TransportChannelType dch,
+            ul-TransportChannelIdentity 11
+          },
+          qualityTarget {
+            bler-QualityValue -48
+          }
+        },
+        {
+          dl-TransportChannelType dch,
+          transportChannelIdentity 2,
+          tfs-SignallingMode sameAsULTrCH : {
+            ul-TransportChannelType usch,
+            ul-TransportChannelIdentity 1
+          },
+          qualityTarget {
+            bler-QualityValue -16
+          }
+        },
+        {
+          dl-TransportChannelType dch,
+          transportChannelIdentity 31,
+          tfs-SignallingMode sameAsULTrCH : {
+            ul-TransportChannelType dch,
+            ul-TransportChannelIdentity 32
+          },
+          qualityTarget {
+            bler-QualityValue -42
+          }
+        }
+      },
+      frequencyInfo {
+        modeSpecificInfo tdd : {
+          uarfcn-Nt 16383
+        }
+      },
+      maxAllowedUL-TX-Power 33,
+      ul-ChannelRequirement cpch-SetInfo : {
+        cpch-SetID 8,
+        transportFormatSet dedicatedTransChTFS : {
+          tti tti10 : {
+            {
+              rlc-Size bitMode : sizeType2 : {
+                part1 0,
+                part2 7
+              },
+              numberOfTbSizeList {
+                small : 7
+              },
+              logicalChannelList explicitList : {
+                {
+                  rb-Identity 16,
+                  logChOfRb 0
+                },
+                {
+                  rb-Identity 2,
+                  logChOfRb 1
+                }
+              }
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType convolutional : half,
+            rateMatchingAttribute 192,
+            crc-Size crc8
+          }
+        },
+        tfcs normalTFCI-Signalling : complete : {
+          ctfcSize ctfc2Bit : {
+            {
+              ctfc2 1,
+              powerOffsetInformation {
+                gainFactorInformation signalledGainFactors : {
+                  modeSpecificInfo tdd : NULL,
+                  gainFactorBetaD 15,
+                  referenceTFC-ID 0
+                },
+                powerOffsetPp-m -4
+              }
+            }
+          }
+        },
+        ap-PreambleScramblingCode 79,
+        ap-AICH-ChannelisationCode 254,
+        cd-PreambleScramblingCode 78,
+        cd-CA-ICH-ChannelisationCode 255,
+        cd-AccessSlotSubchannelList {
+          0,
+          11,
+          5
+        },
+        cd-SignatureCodeList {
+          1
+        },
+        deltaPp-m 10,
+        ul-DPCCH-SlotFormat slf1,
+        n-StartMessage 2,
+        n-EOT 6,
+        channelAssignmentActive isActive : {
+          {
+            minimumSpreadingFactor sf16,
+            nf-Max 32,
+            maxAvailablePCPCH-Number 1,
+            availableAP-Signature-VCAMList {
+              {
+                ap-Signature 0,
+                availableAP-SubchannelList {
+                  1,
+                  10,
+                  2,
+                  8
+                }
+              }
+            }
+          },
+          {
+            minimumSpreadingFactor sf4,
+            nf-Max 2,
+            maxAvailablePCPCH-Number 64,
+            availableAP-Signature-VCAMList {
+              {
+                ap-Signature 0,
+                availableAP-SubchannelList {
+                  1,
+                  10,
+                  2,
+                  8
+                }
+              },
+              {
+                ap-Signature 15,
+                availableAP-SubchannelList {
+                  1,
+                  10
+                }
+              },
+              {
+                ap-Signature 7,
+                availableAP-SubchannelList {
+                  1,
+                  10
+                }
+              }
+            }
+          },
+          {
+            minimumSpreadingFactor sf256,
+            nf-Max 63,
+            maxAvailablePCPCH-Number 32,
+            availableAP-Signature-VCAMList {
+              {
+                ap-Signature 0,
+                availableAP-SubchannelList {
+                  1,
+                  10,
+                  2,
+                  8
+                }
+              },
+              {
+                ap-Signature 15,
+                availableAP-SubchannelList {
+                  1,
+                  10
+                }
+              }
+            }
+          }
+        },
+        cpch-StatusIndicationMode pa-mode,
+        pcpch-ChannelInfoList {
+          {
+            pcpch-UL-ScramblingCode 78,
+            pcpch-DL-ChannelisationCode 255,
+            pcpch-DL-ScramblingCode 14,
+            pcp-Length as0,
+            ucsm-Info {
+              minimumSpreadingFactor sf32,
+              nf-Max 48,
+              channelReqParamsForUCSM {
+                availableAP-SignatureList {
+                  3
+                },
+                availableAP-SubchannelList {
+                  0
+                }
+              }
+            }
+          },
+          {
+            pcpch-UL-ScramblingCode 19,
+            pcpch-DL-ChannelisationCode 1,
+            pcpch-DL-ScramblingCode 4,
+            pcp-Length as0,
+            ucsm-Info {
+              minimumSpreadingFactor sf8,
+              nf-Max 22,
+              channelReqParamsForUCSM {
+                availableAP-SignatureList {
+                  3,
+                  11,
+                  5,
+                  0
+                },
+                availableAP-SubchannelList {
+                  0,
+                  11,
+                  5
+                }
+              }
+            }
+          },
+          {
+            pcpch-UL-ScramblingCode 59,
+            pcpch-DL-ChannelisationCode 510,
+            pcpch-DL-ScramblingCode 11,
+            pcp-Length as0,
+            ucsm-Info {
+              minimumSpreadingFactor sf128,
+              nf-Max 1,
+              channelReqParamsForUCSM {
+                availableAP-SignatureList {
+                  3,
+                  11
+                },
+                availableAP-SubchannelList {
+                  0,
+                  11
+                }
+              }
+            }
+          },
+          {
+            pcpch-UL-ScramblingCode 26,
+            pcpch-DL-ChannelisationCode 127,
+            pcpch-DL-ScramblingCode 5,
+            pcp-Length as8,
+            ucsm-Info {
+              minimumSpreadingFactor sf8,
+              nf-Max 64,
+              channelReqParamsForUCSM {
+                availableAP-SignatureList {
+                  3,
+                  11
+                },
+                availableAP-SubchannelList {
+                  0
+                }
+              }
+            }
+          }
+        }
+      },
+      modeSpecificPhysChInfo tdd : NULL,
+      dl-CommonInformation {
+        dl-DPCH-InfoCommon {
+          cfnHandling initialise : {
+            cfntargetsfnframeoffset 254
+          },
+          modeSpecificInfo tdd : {
+            dl-DPCH-PowerControlInfo {
+              modeSpecificInfo tdd : {
+                tpc-StepSizeTDD 2
+              }
+            }
+          }
+        },
+        modeSpecificInfo tdd : {
+          defaultDPCH-OffsetValue 3
+        }
+      },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo tdd : tdd : {
+            syncCase syncCase1 : {
+              timeslot 3
+            },
+            cellParametersID 31,
+            sctd-Indicator FALSE
+          },
+          dl-DPCH-InfoPerRL tdd : {
+            dl-CCTrChListToEstablish {
+              {
+                tfcs-ID 2,
+                timeInfo {
+                  activationTime 63,
+                  durationTimeInfo 1024
+                },
+                commonTimeslotInfo {
+                  secondInterleavingMode timeslotRelated,
+                  tfci-Coding tfci-bits-32,
+                  puncturingLimit pl0-68,
+                  repetitionPeriodAndLength repetitionPeriod2 : 1
+                },
+                dl-CCTrCH-TimeslotsCodes {
+                  firstIndividualTimeslotInfo {
+                    timeslotNumber 4,
+                    tfci-Existence FALSE,
+                    midambleShiftAndBurstType {
+                      burstType type1 : {
+                        midambleConfigurationBurstType1and3 ms8,
+                        midambleAllocationMode ueSpecificMidamble : {
+                          midambleShift 7
+                        }
+                      }
+                    }
+                  },
+                  dl-TS-ChannelisationCodesShort {
+                    codesRepresentation consecutive : {
+                      firstChannelisationCode cc16-16,
+                      lastChannelisationCode cc16-16
+                    }
+                  },
+                  moreTimeslots additionalTimeslots : timeslotList : {
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 14,
+                          tfci-Existence FALSE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms4,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 15
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-12,
+                            lastChannelisationCode cc16-2
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                ul-CCTrChTPCList { }
+              },
+              {
+                tfcs-ID 6,
+                timeInfo {
+                  activationTime 191,
+                  durationTimeInfo 3072
+                },
+                commonTimeslotInfo {
+                  secondInterleavingMode frameRelated,
+                  tfci-Coding tfci-bits-8,
+                  puncturingLimit pl0-44,
+                  repetitionPeriodAndLength repetitionPeriod2 : 1
+                },
+                dl-CCTrCH-TimeslotsCodes {
+                  firstIndividualTimeslotInfo {
+                    timeslotNumber 0,
+                    tfci-Existence FALSE,
+                    midambleShiftAndBurstType {
+                      burstType type1 : {
+                        midambleConfigurationBurstType1and3 ms4,
+                        midambleAllocationMode ueSpecificMidamble : {
+                          midambleShift 1
+                        }
+                      }
+                    }
+                  },
+                  dl-TS-ChannelisationCodesShort {
+                    codesRepresentation consecutive : {
+                      firstChannelisationCode cc16-8,
+                      lastChannelisationCode cc16-8
+                    }
+                  },
+                  moreTimeslots additionalTimeslots : timeslotList : {
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 14,
+                          tfci-Existence FALSE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms4,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 15
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-12,
+                            lastChannelisationCode cc16-2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 7,
+                          tfci-Existence TRUE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms8,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 7
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-6,
+                            lastChannelisationCode cc16-15
+                          }
+                        }
+                      }
+                    },
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 1,
+                          tfci-Existence FALSE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms4,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 1
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-1,
+                            lastChannelisationCode cc16-4
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                ul-CCTrChTPCList {
+                  {
+                    tfcs-ID 4,
+                    sharedChannelIndicator FALSE
+                  },
+                  {
+                    tfcs-ID 2,
+                    sharedChannelIndicator FALSE
+                  },
+                  {
+                    tfcs-ID 7,
+                    sharedChannelIndicator TRUE
+                  },
+                  {
+                    tfcs-ID 2,
+                    sharedChannelIndicator FALSE
+                  }
+                }
+              },
+              {
+                tfcs-ID 3,
+                timeInfo {
+                  activationTime 85,
+                  durationTimeInfo 1366
+                },
+                commonTimeslotInfo {
+                  secondInterleavingMode timeslotRelated,
+                  tfci-Coding tfci-bits-8,
+                  puncturingLimit pl0-96,
+                  repetitionPeriodAndLength repetitionPeriod2 : 1
+                },
+                dl-CCTrCH-TimeslotsCodes {
+                  firstIndividualTimeslotInfo {
+                    timeslotNumber 14,
+                    tfci-Existence TRUE,
+                    midambleShiftAndBurstType {
+                      burstType type1 : {
+                        midambleConfigurationBurstType1and3 ms4,
+                        midambleAllocationMode ueSpecificMidamble : {
+                          midambleShift 14
+                        }
+                      }
+                    }
+                  },
+                  dl-TS-ChannelisationCodesShort {
+                    codesRepresentation consecutive : {
+                      firstChannelisationCode cc16-2,
+                      lastChannelisationCode cc16-2
+                    }
+                  },
+                  moreTimeslots additionalTimeslots : timeslotList : {
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 14,
+                          tfci-Existence FALSE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms4,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 15
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-12,
+                            lastChannelisationCode cc16-2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 7,
+                          tfci-Existence TRUE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms8,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 7
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-6,
+                            lastChannelisationCode cc16-15
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                ul-CCTrChTPCList {
+                  {
+                    tfcs-ID 4,
+                    sharedChannelIndicator FALSE
+                  },
+                  {
+                    tfcs-ID 2,
+                    sharedChannelIndicator FALSE
+                  }
+                }
+              },
+              {
+                timeInfo {
+                  activationTime 0,
+                  durationTimeInfo 1
+                },
+                commonTimeslotInfo {
+                  secondInterleavingMode frameRelated,
+                  tfci-Coding tfci-bits-16,
+                  puncturingLimit pl0-52,
+                  repetitionPeriodAndLength repetitionPeriod2 : 1
+                },
+                dl-CCTrCH-TimeslotsCodes {
+                  firstIndividualTimeslotInfo {
+                    timeslotNumber 7,
+                    tfci-Existence FALSE,
+                    midambleShiftAndBurstType {
+                      burstType type1 : {
+                        midambleConfigurationBurstType1and3 ms16,
+                        midambleAllocationMode ueSpecificMidamble : {
+                          midambleShift 3
+                        }
+                      }
+                    }
+                  },
+                  dl-TS-ChannelisationCodesShort {
+                    codesRepresentation consecutive : {
+                      firstChannelisationCode cc16-15,
+                      lastChannelisationCode cc16-15
+                    }
+                  },
+                  moreTimeslots additionalTimeslots : timeslotList : {
+                    {
+                      parameters newParameters : {
+                        individualTimeslotInfo {
+                          timeslotNumber 14,
+                          tfci-Existence FALSE,
+                          midambleShiftAndBurstType {
+                            burstType type1 : {
+                              midambleConfigurationBurstType1and3 ms4,
+                              midambleAllocationMode ueSpecificMidamble : {
+                                midambleShift 15
+                              }
+                            }
+                          }
+                        },
+                        dl-TS-ChannelisationCodesShort {
+                          codesRepresentation consecutive : {
+                            firstChannelisationCode cc16-12,
+                            lastChannelisationCode cc16-2
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                ul-CCTrChTPCList {
+                  {
+                    tfcs-ID 4,
+                    sharedChannelIndicator FALSE
+                  }
+                }
+              }
+            },
+            dl-CCTrChListToRemove {
+              3
+            }
+          },
+          sccpch-InfoforFACH {
+            secondaryCCPCH-Info {
+              modeSpecificInfo tdd : {
+                commonTimeslotInfo {
+                  secondInterleavingMode timeslotRelated,
+                  tfci-Coding tfci-bits-16,
+                  puncturingLimit pl0-68,
+                  repetitionPeriodLengthAndOffset repetitionPeriod2 : {
+                    length NULL,
+                    offset 1
+                  }
+                },
+                individualTimeslotInfo {
+                  timeslotNumber 0,
+                  tfci-Existence FALSE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode ueSpecificMidamble : {
+                        midambleShift 0
+                      }
+                    }
+                  }
+                },
+                channelisationCode {
+                  cc16-4,
+                  cc16-12,
+                  cc16-6
+                }
+              }
+            },
+            tfcs normalTFCI-Signalling : complete : {
+              ctfcSize ctfc2Bit : {
+                {
+                  ctfc2 1,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo tdd : NULL,
+                      gainFactorBetaD 0,
+                      referenceTFC-ID 1
+                    },
+                    powerOffsetPp-m -4
+                  }
+                },
+                {
+                  ctfc2 0,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo tdd : NULL,
+                      gainFactorBetaD 15,
+                      referenceTFC-ID 0
+                    },
+                    powerOffsetPp-m 9
+                  }
+                }
+              }
+            },
+            modeSpecificInfo tdd : {
+              fach-PCH-InformationList {
+                {
+                  transportFormatSet dedicatedTransChTFS : {
+                    tti tti10 : {
+                      {
+                        rlc-Size bitMode : sizeType2 : {
+                          part1 5,
+                          part2 6
+                        },
+                        numberOfTbSizeList {
+                          small : 13
+                        },
+                        logicalChannelList explicitList : {
+                          {
+                            rb-Identity 16,
+                            logChOfRb 1
+                          },
+                          {
+                            rb-Identity 2,
+                            logChOfRb 0
+                          },
+                          {
+                            rb-Identity 31,
+                            logChOfRb 1
+                          }
+                        }
+                      }
+                    },
+                    semistaticTF-Information {
+                      channelCodingType convolutional : half,
+                      rateMatchingAttribute 192,
+                      crc-Size crc12
+                    }
+                  },
+                  transportChannelIdentity 32,
+                  ctch-Indicator FALSE
+                },
+                {
+                  transportFormatSet dedicatedTransChTFS : {
+                    tti tti10 : {
+                      {
+                        rlc-Size bitMode : sizeType2 : {
+                          part1 5,
+                          part2 6
+                        },
+                        numberOfTbSizeList {
+                          small : 13
+                        },
+                        logicalChannelList explicitList : {
+                          {
+                            rb-Identity 16,
+                            logChOfRb 1
+                          },
+                          {
+                            rb-Identity 2,
+                            logChOfRb 0
+                          },
+                          {
+                            rb-Identity 31,
+                            logChOfRb 1
+                          }
+                        }
+                      },
+                      {
+                        rlc-Size bitMode : sizeType2 : {
+                          part1 0,
+                          part2 2
+                        },
+                        numberOfTbSizeList {
+                          small : 13,
+                          small : 7,
+                          small : 2,
+                          small : 17
+                        },
+                        logicalChannelList explicitList : {
+                          {
+                            rb-Identity 16,
+                            logChOfRb 1
+                          }
+                        }
+                      },
+                      {
+                        rlc-Size bitMode : sizeType2 : {
+                          part1 15,
+                          part2 5
+                        },
+                        numberOfTbSizeList {
+                          small : 13,
+                          small : 7
+                        },
+                        logicalChannelList explicitList : {
+                          {
+                            rb-Identity 16,
+                            logChOfRb 1
+                          },
+                          {
+                            rb-Identity 2,
+                            logChOfRb 0
+                          },
+                          {
+                            rb-Identity 31,
+                            logChOfRb 1
+                          }
+                        }
+                      },
+                      {
+                        rlc-Size bitMode : sizeType2 : {
+                          part1 7,
+                          part2 3
+                        },
+                        numberOfTbSizeList {
+                          small : 13,
+                          small : 7
+                        },
+                        logicalChannelList explicitList : {
+                          {
+                            rb-Identity 16,
+                            logChOfRb 1
+                          },
+                          {
+                            rb-Identity 2,
+                            logChOfRb 0
+                          }
+                        }
+                      }
+                    },
+                    semistaticTF-Information {
+                      channelCodingType convolutional : half,
+                      rateMatchingAttribute 86,
+                      crc-Size crc8
+                    }
+                  },
+                  transportChannelIdentity 16,
+                  ctch-Indicator FALSE
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    v3aoNonCriticalExtensions {
+      radioBearerReconfiguration-v3a0ext {
+        new-DSCH-RNTI 'FFFF'H
+      },
+      laterNonCriticalExtensions {
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

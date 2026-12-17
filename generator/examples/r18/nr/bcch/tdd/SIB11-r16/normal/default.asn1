@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.SIB11-r16 ::= {
+  measIdleConfigSIB-r16 {
+    measIdleCarrierListNR-r16 {
+      {
+        carrierFreq-r16 640000,
+        ssbSubcarrierSpacing-r16 kHz30,
+        reportQuantities-r16 rsrq
+      }
+    }
+  }
+}

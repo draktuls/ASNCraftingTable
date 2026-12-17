@@ -1,0 +1,5 @@
+example RRCStatus ::= {
+  protocolErrorInformation {
+    diagnosticsType type1 : asn1-ViolationOrEncodingError : NULL
+  }
+}

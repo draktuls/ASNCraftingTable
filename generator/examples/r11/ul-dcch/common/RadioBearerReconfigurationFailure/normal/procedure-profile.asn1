@@ -1,0 +1,9 @@
+-- Reject a separate reconfiguration with a missing required information element.
+message PDU-definitions.RadioBearerReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 2,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause informationElementMissing
+    }
+  }
+}

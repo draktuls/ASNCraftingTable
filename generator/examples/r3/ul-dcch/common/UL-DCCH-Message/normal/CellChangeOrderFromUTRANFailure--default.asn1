@@ -1,0 +1,8 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message cellChangeOrderFromUTRANFailure : r3 : {
+    cellChangeOrderFromUTRANFailure-r3 {
+      rrc-TransactionIdentifier 0,
+      interRAT-ChangeFailureCause configurationUnacceptable : NULL
+    }
+  }
+}

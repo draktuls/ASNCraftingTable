@@ -1,0 +1,14 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib12-v920 : {
+        messageIdentifier-r9 '111C'H,
+        serialNumber-r9 '4011'H,
+        warningMessageSegmentType-r9 lastSegment,
+        warningMessageSegmentNumber-r9 0,
+        warningMessageSegment-r9 '0054004500530054'H,
+        dataCodingScheme-r9 '48'H -- H --
+      }
+    }
+  }
+}

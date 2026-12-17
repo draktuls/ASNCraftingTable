@@ -1,0 +1,7 @@
+value NR-RRC-Definitions.SIB16-r17 ::= {
+  freqPriorityListSlicing-r17 {
+    {
+      dl-ImplicitCarrierFreq-r17 3
+    }
+  }
+}

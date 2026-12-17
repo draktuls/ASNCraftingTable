@@ -1,0 +1,5 @@
+value NR-RRC-Definitions.ULInformationTransfer ::= {
+  criticalExtensions ulInformationTransfer : {
+    dedicatedNAS-Message '7E005C000D0100F110FFFF00001032547698'H
+  }
+}

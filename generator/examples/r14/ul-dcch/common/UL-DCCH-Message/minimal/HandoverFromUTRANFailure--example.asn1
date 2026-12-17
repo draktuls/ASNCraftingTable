@@ -1,0 +1,5 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message handoverFromUTRANFailure : {
+    rrc-TransactionIdentifier 0
+  }
+}

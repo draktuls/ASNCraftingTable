@@ -1,0 +1,37 @@
+value Class-definitions.MCCH-Message ::= {
+  message mbmsAccessInformation : {
+    mbms-ServiceAccessInfoList {
+      {
+        shortTransmissionID 32,
+        accessprobabilityFactor-Idle apf1000,
+        accessprobabilityFactor-Connected apf224,
+        mbms-ConnectedModeCountingScope {
+          countingForUraPCH FALSE,
+          countingForCellPCH FALSE,
+          countingForCellFACH FALSE
+        }
+      },
+      {
+        shortTransmissionID 2,
+        accessprobabilityFactor-Idle apf480,
+        accessprobabilityFactor-Connected apf736,
+        mbms-ConnectedModeCountingScope {
+          countingForUraPCH FALSE,
+          countingForCellPCH TRUE,
+          countingForCellFACH FALSE
+        }
+      },
+      {
+        shortTransmissionID 63,
+        accessprobabilityFactor-Idle apf32,
+        accessprobabilityFactor-Connected apf320,
+        mbms-ConnectedModeCountingScope {
+          countingForUraPCH TRUE,
+          countingForCellPCH FALSE,
+          countingForCellFACH FALSE
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

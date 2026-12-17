@@ -1,0 +1,271 @@
+-- Shared FDD/TDD encoding.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType18; extreme; fdd.
+message InformationElements.SysInfoType18 ::= {
+  idleModePLMNIdentities {
+    plmnsOfIntraFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1,
+            8
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      }
+    },
+    plmnsOfInterFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            1,
+            8,
+            2
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            1,
+            8,
+            2
+          },
+          mnc {
+            9,
+            4,
+            1
+          }
+        }
+      }
+    },
+    plmnsOfInterRATCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            9,
+            4,
+            1
+          },
+          mnc {
+            6,
+            3
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            9,
+            4,
+            1
+          },
+          mnc {
+            6,
+            3
+          }
+        }
+      }
+    }
+  },
+  connectedModePLMNIdentities {
+    plmnsOfIntraFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      }
+    },
+    plmnsOfInterFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      }
+    },
+    plmnsOfInterRATCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            8,
+            2,
+            6
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

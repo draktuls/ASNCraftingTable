@@ -1,0 +1,412 @@
+-- FDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType12; extreme; fdd.
+message InformationElements.SysInfoType12 ::= {
+  fach-MeasurementOccasionInfo {
+    fACH-meas-occasion-coeff 9,
+    inter-freq-FDD-meas-ind TRUE,
+    inter-freq-TDD-meas-ind FALSE,
+    inter-RAT-meas-ind {
+      is2000,
+      gsm,
+      gsm,
+      gsm,
+      gsm,
+      gsm
+    }
+  },
+  measurementControlSysInfo {
+    use-of-HCS hcs-not-used : {
+      cellSelectQualityMeasure cpich-RSCP : {
+        intraFreqMeasurementSysInfo {
+          intraFreqMeasurementID 8,
+          intraFreqCellInfoSI-List {
+            removedIntraFreqCellList removeSomeIntraFreqCells : {
+              15,
+              1,
+              30
+            },
+            newIntraFreqCellList {
+              {
+                intraFreqCellID 31,
+                cellInfo {
+                  cellIndividualOffset 19,
+                  referenceTimeDifferenceToCell accuracy40 : 0,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 1
+                    },
+                    primaryCPICH-TX-Power 49,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator TRUE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N -50,
+                    maxAllowedUL-TX-Power -30,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -1,
+                      q-RxlevMin -14
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 15,
+                cellInfo {
+                  cellIndividualOffset -10,
+                  referenceTimeDifferenceToCell accuracy40 : 960,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 510
+                    },
+                    primaryCPICH-TX-Power 5,
+                    readSFN-Indicator TRUE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 50,
+                    maxAllowedUL-TX-Power 12,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -18,
+                      q-RxlevMin -47
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 1,
+                cellInfo {
+                  cellIndividualOffset 10,
+                  referenceTimeDifferenceToCell accuracy40 : 480,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 127
+                    },
+                    primaryCPICH-TX-Power 35,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 0,
+                    maxAllowedUL-TX-Power -23,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -6,
+                      q-RxlevMin -25
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 30,
+                cellInfo {
+                  cellIndividualOffset -7,
+                  referenceTimeDifferenceToCell accuracy40 : 1,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 383
+                    },
+                    primaryCPICH-TX-Power 10,
+                    readSFN-Indicator TRUE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N -49,
+                    maxAllowedUL-TX-Power -50,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -16,
+                      q-RxlevMin -43
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 7,
+                cellInfo {
+                  cellIndividualOffset -20,
+                  referenceTimeDifferenceToCell accuracy40 : 959,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 170
+                    },
+                    primaryCPICH-TX-Power -10,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 49,
+                    maxAllowedUL-TX-Power 33,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -24,
+                      q-RxlevMin -58
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 23,
+                cellInfo {
+                  cellIndividualOffset 20,
+                  referenceTimeDifferenceToCell accuracy40 : 240,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 0
+                    },
+                    primaryCPICH-TX-Power 50,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N -25,
+                    maxAllowedUL-TX-Power -9,
+                    modeSpecificInfo fdd : {
+                      q-QualMin 0,
+                      q-RxlevMin -13
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 10,
+                cellInfo {
+                  cellIndividualOffset 0,
+                  referenceTimeDifferenceToCell accuracy40 : 720,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 511
+                    },
+                    primaryCPICH-TX-Power 20,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator TRUE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 25,
+                    maxAllowedUL-TX-Power -49,
+                    modeSpecificInfo fdd : {
+                      q-QualMin -12,
+                      q-RxlevMin -36
+                    }
+                  }
+                }
+              }
+            }
+          },
+          intraFreqMeasQuantity {
+            filterCoefficient fc1,
+            modeSpecificInfo fdd : {
+              intraFreqMeasQuantity-FDD cpich-RSCP
+            }
+          },
+          intraFreqReportingQuantityForRACH {
+            sfn-SFN-OTD-Type noReport,
+            modeSpecificInfo fdd : {
+              intraFreqRepQuantityRACH-FDD cpich-EcN0
+            }
+          },
+          maxReportedCellsOnRACH currentAnd-1-BestNeighbour,
+          reportingInfoForCellDCH {
+            intraFreqReportingQuantity {
+              activeSetReportingQuantities {
+                dummy type1,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator TRUE,
+                modeSpecificInfo fdd : {
+                  cpich-Ec-N0-reportingIndicator TRUE,
+                  cpich-RSCP-reportingIndicator FALSE,
+                  pathloss-reportingIndicator TRUE
+                }
+              },
+              monitoredSetReportingQuantities {
+                dummy noReport,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator FALSE,
+                modeSpecificInfo fdd : {
+                  cpich-Ec-N0-reportingIndicator TRUE,
+                  cpich-RSCP-reportingIndicator FALSE,
+                  pathloss-reportingIndicator FALSE
+                }
+              },
+              detectedSetReportingQuantities {
+                dummy type1,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator FALSE,
+                modeSpecificInfo fdd : {
+                  cpich-Ec-N0-reportingIndicator FALSE,
+                  cpich-RSCP-reportingIndicator FALSE,
+                  pathloss-reportingIndicator FALSE
+                }
+              }
+            },
+            measurementReportingMode {
+              measurementReportTransferMode acknowledgedModeRLC,
+              periodicalOrEventTrigger periodical
+            },
+            reportCriteria periodicalReportingCriteria : {
+              reportingAmount ra2,
+              reportingInterval ril0-25
+            }
+          }
+        },
+        interFreqMeasurementSysInfo {
+          interFreqCellInfoSI-List {
+            removedInterFreqCellList removeSomeInterFreqCells : {
+              15
+            },
+            newInterFreqCellList {
+              {
+                interFreqCellID 10,
+                frequencyInfo {
+                  modeSpecificInfo fdd : {
+                    uarfcn-UL 16382,
+                    uarfcn-DL 16382
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset -19,
+                  referenceTimeDifferenceToCell accuracy40 : 1,
+                  modeSpecificInfo fdd : {
+                    primaryCPICH-Info {
+                      primaryScramblingCode 127
+                    },
+                    primaryCPICH-TX-Power 35,
+                    readSFN-Indicator FALSE,
+                    tx-DiversityIndicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 0,
+                    maxAllowedUL-TX-Power 32,
+                    modeSpecificInfo fdd : {
+                      q-QualMin 0,
+                      q-RxlevMin -13
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      interRATMeasurementSysInfo {
+        interRATCellInfoList {
+          removedInterRATCellList removeSomeInterRATCells : {
+            23,
+            10,
+            0,
+            31,
+            15,
+            1
+          },
+          newInterRATCellList {
+            {
+              interRATCellID 0,
+              technologySpecificInfo gsm : {
+                cellSelectionReselectionInfo {
+                  q-Offset1S-N -17,
+                  q-Offset2S-N -50,
+                  maxAllowedUL-TX-Power 33,
+                  hcs-NeighbouringCellInformation-RSCP {
+                    hcs-PRIO 7,
+                    q-HCS 0,
+                    hcs-CellReselectInformation {
+                      penaltyTime pt10 : to3
+                    }
+                  },
+                  modeSpecificInfo fdd : {
+                    q-QualMin -12,
+                    q-RxlevMin -57
+                  }
+                },
+                interRATCellIndividualOffset -50,
+                bsic {
+                  ncc 1,
+                  bcc 7
+                },
+                frequency-band dcs1800BandUsed,
+                bcch-ARFCN 1
+              }
+            },
+            {
+              interRATCellID 31,
+              technologySpecificInfo gsm : {
+                cellSelectionReselectionInfo {
+                  q-Offset1S-N -50,
+                  q-Offset2S-N 50,
+                  maxAllowedUL-TX-Power -9,
+                  hcs-NeighbouringCellInformation-RSCP {
+                    hcs-PRIO 3,
+                    q-HCS 99,
+                    hcs-CellReselectInformation {
+                      penaltyTime pt10 : infinite
+                    }
+                  },
+                  modeSpecificInfo fdd : {
+                    q-QualMin -23,
+                    q-RxlevMin -14
+                  }
+                },
+                interRATCellIndividualOffset 50,
+                bsic {
+                  ncc 5,
+                  bcc 3
+                },
+                frequency-band dcs1800BandUsed,
+                bcch-ARFCN 1022
+              }
+            },
+            {
+              interRATCellID 15,
+              technologySpecificInfo gsm : {
+                cellSelectionReselectionInfo {
+                  q-Offset1S-N 50,
+                  q-Offset2S-N 0,
+                  maxAllowedUL-TX-Power -49,
+                  hcs-NeighbouringCellInformation-RSCP {
+                    hcs-PRIO 1,
+                    q-HCS 49,
+                    hcs-CellReselectInformation {
+                      penaltyTime pt10 : to12
+                    }
+                  },
+                  modeSpecificInfo fdd : {
+                    q-QualMin -1,
+                    q-RxlevMin -47
+                  }
+                },
+                interRATCellIndividualOffset 0,
+                bsic {
+                  ncc 2,
+                  bcc 1
+                },
+                frequency-band pcs1900BandUsed,
+                bcch-ARFCN 255
+              }
+            }
+          }
+        }
+      }
+    },
+    trafficVolumeMeasSysInfo {
+      trafficVolumeMeasurementID 16,
+      trafficVolumeMeasurementObjectList {
+        dch : 24,
+        dch : 11
+      },
+      trafficVolumeMeasQuantity averageRLC-BufferPayload : 12,
+      trafficVolumeReportingQuantity {
+        rlc-RB-BufferPayload TRUE,
+        rlc-RB-BufferPayloadAverage FALSE,
+        rlc-RB-BufferPayloadVariance FALSE
+      },
+      measurementValidity {
+        ue-State all-But-Cell-DCH
+      },
+      measurementReportingMode {
+        measurementReportTransferMode acknowledgedModeRLC,
+        periodicalOrEventTrigger eventTrigger
+      },
+      reportCriteriaSysInf periodicalReportingCriteria : {
+        reportingAmount ra2,
+        reportingInterval ril1
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

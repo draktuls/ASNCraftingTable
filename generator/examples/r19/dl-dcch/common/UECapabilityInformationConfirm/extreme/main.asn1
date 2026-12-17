@@ -1,0 +1,14 @@
+-- Synthetic offline extreme example; selected schema choices: r3
+example UECapabilityInformationConfirm ::= r3 : {
+  ueCapabilityInformationConfirm-r3 {
+    rrc-TransactionIdentifier 1
+  },
+  laterNonCriticalExtensions {
+    v770NonCriticalExtensions {
+      ueCapabilityInformationConfirm-v770ext {
+        acceptanceOfChangeOfCapability acceptedWithReconfigurationToFollow
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

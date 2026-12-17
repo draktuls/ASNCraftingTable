@@ -1,0 +1,58 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '22334455'H -- "3DU --,
+    rrc-MessageSequenceNumber 0
+  },
+  message ueCapabilityEnquiry : r3 : {
+    ueCapabilityEnquiry-r3 {
+      rrc-TransactionIdentifier 2,
+      capabilityUpdateRequirement {
+        ue-RadioCapabilityFDDUpdateRequirement TRUE,
+        ue-RadioCapabilityTDDUpdateRequirement TRUE,
+        systemSpecificCapUpdateReqList {
+          gsm
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      v4b0NonCriticalExtensions {
+        ueCapabilityEnquiry-v4b0ext {
+          capabilityUpdateRequirement-r4-ext {
+            ue-RadioCapabilityUpdateRequirement-TDD128 TRUE
+          }
+        },
+        v590NonCriticalExtensions {
+          ueCapabilityEnquiry-v590ext {
+            systemSpecificCapUpdateReq geranIu
+          },
+          v770NonCriticalExtensions {
+            ueCapabilityEnquiry-v770ext {
+              capabilityUpdateRequirement {
+                ue-RadioCapabilityTDDUpdateRequirement-TDD768 TRUE
+              }
+            },
+            v860NonCriticalExtensions {
+              ueCapabilityEnquiry-v860ext {
+                capabilityUpdateRequirement {
+                  systemSpecificCapUpdateReqList {
+                    eutra
+                  }
+                }
+              },
+              vaj0NonCriticalExtensions {
+                ueCapabilityEnquiry-vaj0ext {
+                  capabilityUpdateRequirement {
+                    eUTRAbandSpecificCapUpdateReqList {
+                      1,
+                      3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

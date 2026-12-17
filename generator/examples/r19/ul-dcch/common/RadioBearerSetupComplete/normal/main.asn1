@@ -1,0 +1,6 @@
+-- Normal completion includes an activation-time report for the applied configuration.
+example RadioBearerSetupComplete ::= {
+  rrc-TransactionIdentifier 1,
+  start-Value '12345'H,
+  count-C-ActivationTime 12
+}

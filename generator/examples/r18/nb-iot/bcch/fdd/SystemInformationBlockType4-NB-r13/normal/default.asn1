@@ -1,0 +1,8 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType4-NB-r13 ::= {
+  intraFreqNeighCellList-r13 {
+    {
+      physCellId 0,
+      q-OffsetCell dB0
+    }
+  }
+}

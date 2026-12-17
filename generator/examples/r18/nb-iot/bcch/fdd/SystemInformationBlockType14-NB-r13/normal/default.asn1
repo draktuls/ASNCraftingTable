@@ -1,0 +1,7 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType14-NB-r13 ::= {
+  ab-Param-r13 ab-Common-r13 : {
+    ab-Category-r13 b,
+    ab-BarringBitmap-r13 '0000000000'B,
+    ab-BarringForSpecialAC-r13 '00000'B
+  }
+}

@@ -1,0 +1,65 @@
+example MBMSSchedulingInformation ::= {
+  serviceSchedulingInfoList {
+    {
+      mbms-TransmissionIdentity {
+        mbms-ServiceIdentity {
+          serviceIdentity 'FFFFFF'H,
+          plmn-Identity other : explicitPLMN-Id : {
+            mcc {
+              1,
+              8,
+              2
+            },
+            mnc {
+              2,
+              6
+            }
+          }
+        },
+        mbms-SessionIdentity 'FF'H
+      },
+      mbms-ServiceTransmInfoList {
+        {
+          start 1,
+          duration 86
+        },
+        {
+          start 254,
+          duration 1
+        },
+        {
+          start 63,
+          duration 256
+        }
+      },
+      nextSchedulingperiod 15
+    },
+    {
+      mbms-TransmissionIdentity {
+        mbms-ServiceIdentity {
+          serviceIdentity 'FFFFFF'H,
+          plmn-Identity other : explicitPLMN-Id : {
+            mcc {
+              1,
+              8,
+              2
+            },
+            mnc {
+              2,
+              6
+            }
+          }
+        },
+        mbms-SessionIdentity 'FF'H
+      },
+      mbms-ServiceTransmInfoList {
+        {
+          start 1,
+          duration 86
+        }
+      },
+      nextSchedulingperiod 1
+    }
+  },
+  nonCriticalExtensions { }
+}

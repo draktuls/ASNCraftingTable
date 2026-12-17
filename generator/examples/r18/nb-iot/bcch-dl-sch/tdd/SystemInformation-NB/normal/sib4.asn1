@@ -1,0 +1,14 @@
+value NBIOT-RRC-Definitions.SystemInformation-NB ::= {
+  criticalExtensions systemInformation-r13 : {
+    sib-TypeAndInfo-r13 {
+      sib4-r13 : {
+        intraFreqNeighCellList-r13 {
+          {
+            physCellId 0,
+            q-OffsetCell dB0
+          }
+        }
+      }
+    }
+  }
+}

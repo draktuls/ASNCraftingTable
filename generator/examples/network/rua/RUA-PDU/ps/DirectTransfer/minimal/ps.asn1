@@ -1,0 +1,23 @@
+value RUA-PDU-Descriptions.RUA-PDU ::= initiatingMessage : {
+  procedureCode 2,
+  criticality ignore,
+  value DirectTransfer: {
+    protocolIEs {
+      {
+        id 7,
+        criticality reject,
+        value CN-DomainIndicator: ps-domain
+      },
+      {
+        id 3,
+        criticality reject,
+        value Context-ID: '000000'H
+      },
+      {
+        id 4,
+        criticality reject,
+        value RANAP-Message: '00144018000003001040020111000F40060000F11010010037400104'H
+      }
+    }
+  }
+}

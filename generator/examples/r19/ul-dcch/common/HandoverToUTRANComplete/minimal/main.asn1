@@ -1,0 +1,2 @@
+-- Synthetic offline minimal example for HandoverToUTRANComplete; opaque NAS/integrity fields are placeholders where applicable.
+example HandoverToUTRANComplete ::= { }

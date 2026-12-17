@@ -1,0 +1,14 @@
+-- Synthetic offline extreme example for TransportFormatCombinationControlFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: TransportFormatCombinationControlFailure.failureCause -> protocolError.
+-- Selected CHOICE: TransportFormatCombinationControlFailure.failureCause:protocolError.diagnosticsType -> type1.
+example TransportFormatCombinationControlFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageTypeNonexistent
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

@@ -1,0 +1,374 @@
+-- TDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType11; extreme; tdd.
+message InformationElements.SysInfoType11 ::= {
+  sib12indicator TRUE,
+  fach-MeasurementOccasionInfo {
+    fACH-meas-occasion-coeff 4,
+    inter-freq-FDD-meas-ind FALSE,
+    inter-freq-TDD-meas-ind FALSE,
+    inter-RAT-meas-ind {
+      gsm,
+      gsm,
+      is2000,
+      gsm,
+      is2000,
+      gsm,
+      gsm,
+      gsm
+    }
+  },
+  measurementControlSysInfo {
+    use-of-HCS hcs-not-used : {
+      cellSelectQualityMeasure cpich-RSCP : {
+        intraFreqMeasurementSysInfo {
+          intraFreqMeasurementID 2,
+          intraFreqCellInfoSI-List {
+            removedIntraFreqCellList removeSomeIntraFreqCells : {
+              15,
+              1,
+              30,
+              7
+            },
+            newIntraFreqCellList {
+              {
+                intraFreqCellID 15,
+                cellInfo {
+                  cellIndividualOffset 10,
+                  referenceTimeDifferenceToCell accuracy40 : 480,
+                  modeSpecificInfo tdd : {
+                    primaryCCPCH-Info tdd : {
+                      syncCase syncCase1 : {
+                        timeslot 3
+                      },
+                      cellParametersID 126,
+                      sctd-Indicator FALSE
+                    },
+                    primaryCCPCH-TX-Power 6,
+                    timeslotInfoList {
+                      {
+                        timeslotNumber 0,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 14,
+                        burstType type1
+                      }
+                    },
+                    readSFN-Indicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N -50,
+                    maxAllowedUL-TX-Power -9,
+                    modeSpecificInfo tdd : {
+                      q-RxlevMin -13
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 1,
+                cellInfo {
+                  cellIndividualOffset -7,
+                  referenceTimeDifferenceToCell accuracy40 : 1,
+                  modeSpecificInfo tdd : {
+                    primaryCCPCH-Info tdd : {
+                      syncCase syncCase1 : {
+                        timeslot 10
+                      },
+                      cellParametersID 31,
+                      sctd-Indicator FALSE
+                    },
+                    primaryCCPCH-TX-Power 43,
+                    timeslotInfoList {
+                      {
+                        timeslotNumber 0,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 14,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 7,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 1,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 13,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 3,
+                        burstType type2
+                      },
+                      {
+                        timeslotNumber 10,
+                        burstType type1
+                      }
+                    },
+                    readSFN-Indicator TRUE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 50,
+                    maxAllowedUL-TX-Power -49,
+                    modeSpecificInfo tdd : {
+                      q-RxlevMin -36
+                    }
+                  }
+                }
+              },
+              {
+                intraFreqCellID 30,
+                cellInfo {
+                  cellIndividualOffset -20,
+                  referenceTimeDifferenceToCell accuracy40 : 959,
+                  modeSpecificInfo tdd : {
+                    primaryCCPCH-Info tdd : {
+                      syncCase syncCase1 : {
+                        timeslot 4
+                      },
+                      cellParametersID 95,
+                      sctd-Indicator FALSE
+                    },
+                    primaryCCPCH-TX-Power 24,
+                    timeslotInfoList {
+                      {
+                        timeslotNumber 0,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 14,
+                        burstType type1
+                      }
+                    },
+                    readSFN-Indicator FALSE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N 0,
+                    maxAllowedUL-TX-Power 32,
+                    modeSpecificInfo tdd : {
+                      q-RxlevMin -57
+                    }
+                  }
+                }
+              }
+            }
+          },
+          intraFreqMeasQuantity {
+            filterCoefficient fc19,
+            modeSpecificInfo tdd : {
+              intraFreqMeasQuantity-TDDList {
+                pathloss,
+                pathloss,
+                pathloss
+              }
+            }
+          },
+          intraFreqReportingQuantityForRACH {
+            sfn-SFN-OTD-Type type1,
+            modeSpecificInfo tdd : {
+              intraFreqRepQuantityRACH-TDDList {
+                primaryCCPCH-RSCP
+              }
+            }
+          },
+          maxReportedCellsOnRACH currentCell,
+          reportingInfoForCellDCH {
+            intraFreqReportingQuantity {
+              activeSetReportingQuantities {
+                dummy type1,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator FALSE,
+                modeSpecificInfo tdd : {
+                  timeslotISCP-reportingIndicator FALSE,
+                  proposedTGSN-ReportingRequired TRUE,
+                  primaryCCPCH-RSCP-reportingIndicator TRUE,
+                  pathloss-reportingIndicator TRUE
+                }
+              },
+              monitoredSetReportingQuantities {
+                dummy noReport,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator FALSE,
+                modeSpecificInfo tdd : {
+                  timeslotISCP-reportingIndicator FALSE,
+                  proposedTGSN-ReportingRequired FALSE,
+                  primaryCCPCH-RSCP-reportingIndicator FALSE,
+                  pathloss-reportingIndicator TRUE
+                }
+              },
+              detectedSetReportingQuantities {
+                dummy noReport,
+                cellIdentity-reportingIndicator FALSE,
+                cellSynchronisationInfoReportingIndicator FALSE,
+                modeSpecificInfo tdd : {
+                  timeslotISCP-reportingIndicator TRUE,
+                  proposedTGSN-ReportingRequired FALSE,
+                  primaryCCPCH-RSCP-reportingIndicator FALSE,
+                  pathloss-reportingIndicator FALSE
+                }
+              }
+            },
+            measurementReportingMode {
+              measurementReportTransferMode unacknowledgedModeRLC,
+              periodicalOrEventTrigger periodical
+            },
+            reportCriteria periodicalReportingCriteria : {
+              reportingAmount ra4,
+              reportingInterval ril20
+            }
+          }
+        },
+        interFreqMeasurementSysInfo {
+          interFreqCellInfoSI-List {
+            removedInterFreqCellList removeSomeInterFreqCells : {
+              15,
+              1,
+              30,
+              7
+            },
+            newInterFreqCellList {
+              {
+                interFreqCellID 7,
+                frequencyInfo {
+                  modeSpecificInfo tdd : {
+                    uarfcn-Nt 12287
+                  }
+                },
+                cellInfo {
+                  cellIndividualOffset -19,
+                  referenceTimeDifferenceToCell accuracy40 : 320,
+                  modeSpecificInfo tdd : {
+                    primaryCCPCH-Info tdd : {
+                      syncCase syncCase1 : {
+                        timeslot 0
+                      },
+                      cellParametersID 42,
+                      sctd-Indicator FALSE
+                    },
+                    primaryCCPCH-TX-Power 42,
+                    timeslotInfoList {
+                      {
+                        timeslotNumber 1,
+                        burstType type1
+                      },
+                      {
+                        timeslotNumber 13,
+                        burstType type2
+                      }
+                    },
+                    readSFN-Indicator TRUE
+                  },
+                  cellSelectionReselectionInfo {
+                    q-OffsetS-N -49,
+                    maxAllowedUL-TX-Power -9,
+                    modeSpecificInfo tdd : {
+                      q-RxlevMin -43
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      interRATMeasurementSysInfo {
+        interRATCellInfoList {
+          removedInterRATCellList removeSomeInterRATCells : {
+            1,
+            30
+          },
+          newInterRATCellList {
+            {
+              interRATCellID 10,
+              technologySpecificInfo gsm : {
+                cellSelectionReselectionInfo {
+                  q-Offset1S-N 50,
+                  q-Offset2S-N 25,
+                  maxAllowedUL-TX-Power -50,
+                  hcs-NeighbouringCellInformation-RSCP {
+                    hcs-PRIO 6,
+                    q-HCS 49,
+                    hcs-CellReselectInformation {
+                      penaltyTime pt10 : to18
+                    }
+                  },
+                  modeSpecificInfo tdd : {
+                    q-RxlevMin -13
+                  }
+                },
+                interRATCellIndividualOffset 0,
+                bsic {
+                  ncc 0,
+                  bcc 6
+                },
+                frequency-band pcs1900BandUsed,
+                bcch-ARFCN 255
+              }
+            },
+            {
+              interRATCellID 0,
+              technologySpecificInfo gsm : {
+                cellSelectionReselectionInfo {
+                  q-Offset1S-N 0,
+                  q-Offset2S-N -17,
+                  maxAllowedUL-TX-Power 33,
+                  hcs-NeighbouringCellInformation-RSCP {
+                    hcs-PRIO 1,
+                    q-HCS 1,
+                    hcs-CellReselectInformation {
+                      penaltyTime pt10 : to9
+                    }
+                  },
+                  modeSpecificInfo tdd : {
+                    q-RxlevMin -36
+                  }
+                },
+                interRATCellIndividualOffset -49,
+                bsic {
+                  ncc 7,
+                  bcc 1
+                },
+                frequency-band dcs1800BandUsed,
+                bcch-ARFCN 767
+              }
+            }
+          }
+        }
+      }
+    },
+    trafficVolumeMeasSysInfo {
+      trafficVolumeMeasurementID 8,
+      trafficVolumeMeasurementObjectList {
+        dch : 8,
+        dch : 24,
+        dch : 11,
+        dch : 1,
+        dch : 32,
+        dch : 16,
+        dch : 2
+      },
+      trafficVolumeMeasQuantity averageRLC-BufferPayload : 2,
+      trafficVolumeReportingQuantity {
+        rlc-RB-BufferPayload TRUE,
+        rlc-RB-BufferPayloadAverage FALSE,
+        rlc-RB-BufferPayloadVariance FALSE
+      },
+      measurementValidity {
+        ue-State cell-DCH
+      },
+      measurementReportingMode {
+        measurementReportTransferMode unacknowledgedModeRLC,
+        periodicalOrEventTrigger periodical
+      },
+      reportCriteriaSysInf periodicalReportingCriteria : {
+        reportingAmount ra8,
+        reportingInterval ril20
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

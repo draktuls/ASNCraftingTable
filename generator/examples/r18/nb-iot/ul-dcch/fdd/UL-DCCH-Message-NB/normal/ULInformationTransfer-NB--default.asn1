@@ -1,0 +1,7 @@
+value NBIOT-RRC-Definitions.UL-DCCH-Message-NB ::= {
+  message c1 : ulInformationTransfer-r13 : {
+    criticalExtensions ulInformationTransfer-r13 : {
+      dedicatedInfoNAS-r13 '075605F471A2B3C4'H
+    }
+  }
+}

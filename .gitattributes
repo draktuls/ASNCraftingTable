@@ -1,0 +1,4 @@
+*.bin binary
+*.uper binary
+*.gz binary
+*.sh text eol=lf

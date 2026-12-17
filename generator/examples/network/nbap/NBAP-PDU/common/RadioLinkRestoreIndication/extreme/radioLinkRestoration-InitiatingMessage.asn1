@@ -1,0 +1,33 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 26,
+    ddMode common
+  },
+  criticality ignore,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkRestoreIndication: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 786431
+      },
+      {
+        id 200,
+        criticality ignore,
+        value Reporting-Object-RL-RestoreInd: rL : {
+          rL-InformationList-RL-RestoreInd {
+            {
+              id 210,
+              criticality ignore,
+              value RL-InformationItem-RL-RestoreInd: {
+                rL-ID 23
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

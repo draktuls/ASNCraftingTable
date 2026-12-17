@@ -1,0 +1,9 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType25-r15 ::= {
+  uac-BarringInfoSetList-r15 {
+    {
+      uac-BarringFactor-r15 p40,
+      uac-BarringTime-r15 s32,
+      uac-BarringForAccessIdentity-r15 '0000000'B
+    }
+  }
+}

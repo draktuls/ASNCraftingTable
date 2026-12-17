@@ -1,0 +1,6 @@
+value NR-RRC-Definitions.DLInformationTransfer ::= {
+  rrc-TransactionIdentifier 1,
+  criticalExtensions dlInformationTransfer : {
+    dedicatedNAS-Message '7E005B01'H
+  }
+}

@@ -1,0 +1,4 @@
+-- A later periodic report for identity 2 before its release, with no results available.
+message PDU-definitions.MeasurementReport ::= {
+  measurementIdentity 2
+}

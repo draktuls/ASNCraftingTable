@@ -1,0 +1,15 @@
+value NR-RRC-Definitions.SIB2 ::= {
+  cellReselectionInfoCommon {
+    q-Hyst dB8
+  },
+  cellReselectionServingFreqInfo {
+    threshServingLowP 0,
+    cellReselectionPriority 0
+  },
+  intraFreqCellReselectionInfo {
+    q-RxLevMin -46,
+    s-IntraSearchP 0,
+    t-ReselectionNR 0,
+    deriveSSB-IndexFromCell FALSE
+  }
+}

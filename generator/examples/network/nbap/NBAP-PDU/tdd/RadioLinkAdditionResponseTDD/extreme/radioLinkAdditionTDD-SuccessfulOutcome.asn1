@@ -1,0 +1,152 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseTDD: {
+    protocolIEs {
+      {
+        id 44,
+        criticality ignore,
+        value CRNC-CommunicationContextID: 1048575
+      },
+      {
+        id 225,
+        criticality ignore,
+        value RL-InformationResponse-RL-AdditionRspTDD: {
+          rL-ID 23,
+          uL-TimeSlot-ISCP-Info {
+            {
+              timeSlot 7,
+              iSCP 1
+            },
+            {
+              timeSlot 1,
+              iSCP 126
+            },
+            {
+              timeSlot 13,
+              iSCP 31
+            },
+            {
+              timeSlot 3,
+              iSCP 95
+            },
+            {
+              timeSlot 10,
+              iSCP 42
+            },
+            {
+              timeSlot 4,
+              iSCP 0
+            },
+            {
+              timeSlot 0,
+              iSCP 127
+            },
+            {
+              timeSlot 14,
+              iSCP 63
+            }
+          },
+          ul-PhysCH-SF-Variation sf-variation-supported,
+          dCH-Information {
+            diversityIndication combining : {
+              rL-ID 1
+            }
+          },
+          dSCH-InformationResponseList {
+            id 105,
+            criticality ignore,
+            value DSCH-InformationResponse: {
+              {
+                dSCH-ID 1,
+                bindingID 'FFFF'H,
+                transportLayerAddress '11'B
+              },
+              {
+                dSCH-ID 254,
+                bindingID 'FFFF'H,
+                transportLayerAddress '1111111111111111111111111111111'B
+              },
+              {
+                dSCH-ID 63,
+                bindingID 'FFFFFF'H,
+                transportLayerAddress '00'H
+              }
+            }
+          },
+          uSCH-InformationResponseList {
+            id 309,
+            criticality ignore,
+            value USCH-InformationResponse: {
+              {
+                uSCH-ID 254,
+                bindingID 'FFFF'H,
+                transportLayerAddress 'FFFF'H
+              },
+              {
+                uSCH-ID 63,
+                bindingID 'FF'H,
+                transportLayerAddress '11'B
+              },
+              {
+                uSCH-ID 191,
+                bindingID 'FFFFFFFF'H,
+                transportLayerAddress '1111111111111111111111111111111'B
+              }
+            }
+          }
+        }
+      },
+      {
+        id 45,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 191,
+            ddMode tdd
+          },
+          triggeringMessage initiating-message,
+          procedureCriticality notify,
+          transactionID shortTransActionId : 95,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 0,
+              repetitionNumber 191
+            },
+            {
+              iECriticality reject,
+              iE-ID 65535,
+              repetitionNumber 85
+            },
+            {
+              iECriticality ignore,
+              iE-ID 32767,
+              repetitionNumber 0
+            },
+            {
+              iECriticality reject,
+              iE-ID 1,
+              repetitionNumber 255
+            },
+            {
+              iECriticality reject,
+              iE-ID 65534,
+              repetitionNumber 127
+            },
+            {
+              iECriticality notify,
+              iE-ID 16383,
+              repetitionNumber 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

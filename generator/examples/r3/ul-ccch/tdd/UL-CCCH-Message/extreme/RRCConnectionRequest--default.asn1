@@ -1,0 +1,70 @@
+value Class-definitions.UL-CCCH-Message ::= {
+  message rrcConnectionRequest : {
+    initialUE-Identity tmsi-and-LAI : {
+      tmsi 'FFFFFFFF'H,
+      lai {
+        plmn-Identity {
+          mcc {
+            0,
+            9,
+            4
+          },
+          mnc {
+            1,
+            8
+          }
+        },
+        lac 'AAAA'H
+      }
+    },
+    establishmentCause terminatingCauseUnknown,
+    protocolErrorIndicator errorOccurred,
+    measuredResultsOnRACH {
+      currentCell {
+        modeSpecificInfo tdd : {
+          timeslotISCP {
+            0,
+            127
+          },
+          primaryCCPCH-RSCP 0
+        }
+      },
+      monitoredCells {
+        {
+          sfn-SFN-ObsTimeDifference type1 : 16777214,
+          modeSpecificInfo tdd : {
+            cellParametersID 31,
+            primaryCCPCH-RSCP 126
+          }
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 4194303,
+          modeSpecificInfo tdd : {
+            cellParametersID 95,
+            primaryCCPCH-RSCP 31
+          }
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 12582911,
+          modeSpecificInfo tdd : {
+            cellParametersID 42,
+            primaryCCPCH-RSCP 95
+          }
+        },
+        {
+          sfn-SFN-ObsTimeDifference type1 : 5592405,
+          modeSpecificInfo tdd : {
+            cellParametersID 0,
+            primaryCCPCH-RSCP 42
+          }
+        }
+      }
+    },
+    v3d0NonCriticalExtensions {
+      rRCConnectionRequest-v3d0ext {
+        uESpecificBehaviourInformation1idle 'F'H
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

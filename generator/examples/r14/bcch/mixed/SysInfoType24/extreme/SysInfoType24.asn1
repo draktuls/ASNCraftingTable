@@ -1,0 +1,7 @@
+-- Shared FDD/TDD encoding.
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType24; extreme; fdd.
+message InformationElements.SysInfoType24 ::= {
+  dtchTransmissionBlocked 'FFFF'H,
+  expirationTimeFactor 11,
+  nonCriticalExtensions { }
+}

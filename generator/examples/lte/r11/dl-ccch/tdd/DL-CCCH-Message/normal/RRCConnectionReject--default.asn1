@@ -1,0 +1,7 @@
+value EUTRA-RRC-Definitions.DL-CCCH-Message ::= {
+  message c1 : rrcConnectionReject : {
+    criticalExtensions c1 : rrcConnectionReject-r8 : {
+      waitTime 16
+    }
+  }
+}

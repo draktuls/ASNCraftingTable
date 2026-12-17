@@ -1,0 +1,42 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType15-2; extreme; tdd.
+message InformationElements.SysInfoType15-2 ::= {
+  transmissionTOW 1,
+  satID 15,
+  ephemerisParameter {
+    codeOnL2 '00'B,
+    uraIndex 'F'H,
+    satHealth '101010'B,
+    iodc '1111111111'B,
+    l2Pflag '1'B,
+    sf1Revd {
+      reserved1 '00000000000000000000000'B,
+      reserved2 'FFFFFF'H,
+      reserved3 'FFFFFF'H,
+      reserved4 'FFFF'H
+    },
+    t-GD 'FF'H,
+    t-oc 'FFFF'H,
+    af2 'FF'H,
+    af1 '0000'H,
+    af0 '0000000000000000000000'B,
+    c-rs 'FFFF'H,
+    delta-n 'FFFF'H,
+    m0 'FFFFFFFF'H,
+    c-uc '0000'H,
+    e 'AAAAAAAA'H,
+    c-us '0000'H,
+    a-Sqrt 'AAAAAAAA'H,
+    t-oe 'FFFF'H,
+    fitInterval '0'B,
+    aodo '00000'B,
+    c-ic 'FFFF'H,
+    omega0 'FFFFFFFF'H,
+    c-is 'AAAA'H,
+    i0 'AAAAAAAA'H,
+    c-rc 'FFFF'H,
+    omega 'FFFFFFFF'H,
+    omegaDot 'FFFFFF'H,
+    iDot '10101010101010'B
+  },
+  nonCriticalExtensions { }
+}

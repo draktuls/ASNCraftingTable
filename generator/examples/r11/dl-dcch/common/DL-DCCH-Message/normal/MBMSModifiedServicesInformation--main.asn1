@@ -1,0 +1,5 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message mbmsModifiedServicesInformation : {
+    mbmsNumberOfNeighbourCells 0
+  }
+}

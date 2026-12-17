@@ -1,0 +1,15 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib32-v1700 : {
+        satelliteInfoList-v1830 {
+          {
+            carrierFreqList-r18 {
+              63000
+            }
+          }
+        }
+      }
+    }
+  }
+}

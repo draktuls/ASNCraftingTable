@@ -1,0 +1,10 @@
+-- Synthetic offline minimal example; selected schema choices: r5, single-GERANIu-Message
+example HandoverFromUTRANCommand-GERANIu ::= {
+  rrc-TransactionIdentifier 0,
+  handoverFromUTRANCommand-GERANIu r5 : {
+    handoverFromUTRANCommand-GERANIu-r5 {
+      frequency-Band dcs1800BandUsed,
+      geranIu-Message single-GERANIu-Message : { }
+    }
+  }
+}

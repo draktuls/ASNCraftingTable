@@ -1,0 +1,18 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '22334455'H -- "3DU --,
+    rrc-MessageSequenceNumber 0
+  },
+  message ueCapabilityEnquiry : r3 : {
+    ueCapabilityEnquiry-r3 {
+      rrc-TransactionIdentifier 2,
+      capabilityUpdateRequirement {
+        ue-RadioCapabilityFDDUpdateRequirement TRUE,
+        ue-RadioCapabilityTDDUpdateRequirement TRUE,
+        systemSpecificCapUpdateReqList {
+          gsm
+        }
+      }
+    }
+  }
+}

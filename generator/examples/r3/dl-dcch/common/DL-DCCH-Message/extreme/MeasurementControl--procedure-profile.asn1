@@ -1,0 +1,99 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '33445566'H -- 3DUf --,
+    rrc-MessageSequenceNumber 0
+  },
+  message measurementControl : r3 : {
+    measurementControl-r3 {
+      rrc-TransactionIdentifier 3,
+      measurementIdentity 1,
+      measurementCommand setup : intraFrequencyMeasurement : {
+        intraFreqCellInfoList {
+          newIntraFreqCellList {
+            {
+              intraFreqCellID 1,
+              cellInfo {
+                cellIndividualOffset 2,
+                modeSpecificInfo fdd : {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 101
+                  },
+                  readSFN-Indicator FALSE,
+                  tx-DiversityIndicator FALSE
+                }
+              }
+            },
+            {
+              intraFreqCellID 2,
+              cellInfo {
+                cellIndividualOffset -2,
+                modeSpecificInfo fdd : {
+                  primaryCPICH-Info {
+                    primaryScramblingCode 102
+                  },
+                  readSFN-Indicator FALSE,
+                  tx-DiversityIndicator FALSE
+                }
+              }
+            }
+          }
+        },
+        intraFreqMeasQuantity {
+          filterCoefficient fc4,
+          modeSpecificInfo fdd : {
+            intraFreqMeasQuantity-FDD cpich-RSCP
+          }
+        },
+        intraFreqReportingQuantity {
+          activeSetReportingQuantities {
+            dummy noReport,
+            cellIdentity-reportingIndicator TRUE,
+            cellSynchronisationInfoReportingIndicator FALSE,
+            modeSpecificInfo fdd : {
+              cpich-Ec-N0-reportingIndicator TRUE,
+              cpich-RSCP-reportingIndicator TRUE,
+              pathloss-reportingIndicator FALSE
+            }
+          },
+          monitoredSetReportingQuantities {
+            dummy noReport,
+            cellIdentity-reportingIndicator TRUE,
+            cellSynchronisationInfoReportingIndicator FALSE,
+            modeSpecificInfo fdd : {
+              cpich-Ec-N0-reportingIndicator TRUE,
+              cpich-RSCP-reportingIndicator TRUE,
+              pathloss-reportingIndicator FALSE
+            }
+          },
+          detectedSetReportingQuantities {
+            dummy noReport,
+            cellIdentity-reportingIndicator TRUE,
+            cellSynchronisationInfoReportingIndicator FALSE,
+            modeSpecificInfo fdd : {
+              cpich-Ec-N0-reportingIndicator TRUE,
+              cpich-RSCP-reportingIndicator TRUE,
+              pathloss-reportingIndicator FALSE
+            }
+          }
+        },
+        measurementValidity {
+          ue-State cell-DCH
+        },
+        reportCriteria intraFreqReportingCriteria : {
+          eventCriteriaList {
+            {
+              event e1d : NULL,
+              hysteresis 2,
+              timeToTrigger ttt200,
+              reportingCellStatus withinActiveAndOrMonitoredUsedFreq : e3
+            }
+          }
+        }
+      },
+      measurementReportingMode {
+        measurementReportTransferMode acknowledgedModeRLC,
+        periodicalOrEventTrigger eventTrigger
+      }
+    }
+  }
+}

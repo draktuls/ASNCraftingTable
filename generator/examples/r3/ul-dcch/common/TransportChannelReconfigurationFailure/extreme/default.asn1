@@ -1,0 +1,11 @@
+example TransportChannelReconfigurationFailure ::= {
+  rrc-TransactionIdentifier 3,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause messageTypeNonexistent
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

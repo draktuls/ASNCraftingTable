@@ -1,0 +1,6 @@
+example SignallingConnectionReleaseIndication ::= {
+  cn-DomainIdentity ps-domain,
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

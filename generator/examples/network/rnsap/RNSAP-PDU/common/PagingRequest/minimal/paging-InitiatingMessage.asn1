@@ -1,0 +1,39 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 11,
+    ddMode common
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value PagingRequest: {
+    protocolIEs {
+      {
+        id 102,
+        criticality ignore,
+        value PagingArea-PagingRqst: uRA : {
+          uRA-ID 0
+        }
+      },
+      {
+        id 157,
+        criticality ignore,
+        value RNC-ID: 0
+      },
+      {
+        id 155,
+        criticality ignore,
+        value S-RNTI: 0
+      },
+      {
+        id 84,
+        criticality ignore,
+        value IMSI: '00010100000000F1'H
+      },
+      {
+        id 70,
+        criticality ignore,
+        value DRXCycleLengthCoefficient: 3
+      }
+    }
+  }
+}

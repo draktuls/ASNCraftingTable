@@ -1,0 +1,29 @@
+example HandoverFromUTRANFailure ::= {
+  rrc-TransactionIdentifier 2,
+  interRAT-HO-FailureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause informationElementMissing
+    }
+  },
+  interRATMessage gsm : {
+    gsm-MessageList {
+      '1111111111111111111111111111111'B,
+      '00'H
+    }
+  },
+  laterNonCriticalExtensions {
+    v590NonCriticalExtensions {
+      handoverFromUTRANFailure-v590ext {
+        geranIu-MessageList {
+          '11'B
+        }
+      },
+      v860NonCriticalExtensions {
+        handoverFromUTRANFailure-v860ext {
+          eutra-Message 'FFFFFFFFFFFFFFFFFFFF'H
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

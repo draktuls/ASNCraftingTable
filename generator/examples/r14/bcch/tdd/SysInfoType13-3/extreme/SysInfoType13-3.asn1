@@ -1,0 +1,5 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType13-3; extreme; tdd.
+message InformationElements.SysInfoType13-3 ::= {
+  ansi-41-PrivateNeighbourListInfo 'FFFF'H,
+  nonCriticalExtensions { }
+}

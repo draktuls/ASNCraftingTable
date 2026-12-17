@@ -1,0 +1,13 @@
+value RANAP-PDU-Descriptions.RANAP-PDU ::= initiatingMessage : {
+  procedureCode 4,
+  criticality reject,
+  value RelocationCancel: {
+    protocolIEs {
+      {
+        id 4,
+        criticality ignore,
+        value Cause: radioNetwork : 1 -- rab-pre-empted --
+      }
+    }
+  }
+}

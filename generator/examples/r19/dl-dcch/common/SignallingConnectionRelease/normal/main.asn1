@@ -1,0 +1,7 @@
+-- Synthetic offline normal example; selected schema choices: r3
+example SignallingConnectionRelease ::= r3 : {
+  signallingConnectionRelease-r3 {
+    rrc-TransactionIdentifier 0,
+    cn-DomainIdentity cs-domain
+  }
+}

@@ -1,0 +1,14 @@
+example TransportFormatCombinationControl ::= {
+  rrc-TransactionIdentifier 0,
+  modeSpecificInfo fdd : NULL,
+  dpch-TFCS-InUplink allowedTFC-List : {
+    511,
+    1,
+    1022
+  },
+  activationTimeForTFCSubset 191,
+  tfc-ControlDuration tfc-cd8,
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

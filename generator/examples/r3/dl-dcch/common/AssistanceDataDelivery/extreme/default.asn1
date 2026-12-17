@@ -1,0 +1,370 @@
+example AssistanceDataDelivery ::= r3 : {
+  assistanceDataDelivery-r3 {
+    rrc-TransactionIdentifier 3,
+    ue-positioning-GPS-AssistanceData {
+      ue-positioning-GPS-ReferenceTime {
+        gps-Week 1,
+        gps-tow-1msec 604799999,
+        utran-GPSReferenceTime {
+          utran-GPSTimingOfCell {
+            ms-part 0,
+            ls-part 3221225471
+          },
+          modeSpecificInfo fdd : {
+            referenceIdentity {
+              primaryScramblingCode 170
+            }
+          },
+          sfn 4095
+        },
+        sfn-tow-Uncertainty moreThan10,
+        utran-GPS-DriftRate utran-GPSDrift-5,
+        gps-TOW-AssistList {
+          {
+            satID 31,
+            tlm-Message '11111111111111'B,
+            tlm-Reserved '00'B,
+            alert FALSE,
+            antiSpoof TRUE
+          }
+        }
+      },
+      ue-positioning-GPS-ReferenceLocation {
+        ellipsoidPointAltitudeEllipsoide {
+          latitudeSign north,
+          latitude 8388606,
+          longitude -4194305,
+          altitudeDirection height,
+          altitude 1,
+          uncertaintySemiMajor 126,
+          uncertaintySemiMinor 126,
+          orientationMajorAxis 29,
+          uncertaintyAltitude 63,
+          confidence 99
+        }
+      },
+      ue-positioning-GPS-DGPS-Corrections {
+        gps-TOW 201599,
+        statusHealth udre-1-0,
+        dgps-CorrectionSatInfoList {
+          {
+            satID 1,
+            iode 0,
+            udre lessThan1,
+            prc 2046,
+            rrc -64,
+            dummy1 -64,
+            dummy2 -7
+          }
+        }
+      },
+      ue-positioning-GPS-NavigationModel {
+        navigationModelSatInfoList {
+          {
+            satID 0,
+            satelliteStatus es-SN,
+            ephemerisParameter {
+              codeOnL2 '00'B,
+              uraIndex 'F'H,
+              satHealth '111111'B,
+              iodc '0000000000'B,
+              l2Pflag '0'B,
+              sf1Revd {
+                reserved1 '11111111111111111111111'B,
+                reserved2 'FFFFFF'H,
+                reserved3 'FFFFFF'H,
+                reserved4 'FFFF'H
+              },
+              t-GD '00'H,
+              t-oc 'FFFF'H,
+              af2 'FF'H,
+              af1 '0000'H,
+              af0 '1010101010101010101010'B,
+              c-rs '0000'H,
+              delta-n 'FFFF'H,
+              m0 'AAAAAAAA'H,
+              c-uc '0000'H,
+              e 'FFFFFFFF'H,
+              c-us '0000'H,
+              a-Sqrt 'AAAAAAAA'H,
+              t-oe 'FFFF'H,
+              fitInterval '1'B,
+              aodo '11111'B,
+              c-ic 'FFFF'H,
+              omega0 '00000000'H,
+              c-is 'FFFF'H,
+              i0 '00000000'H,
+              c-rc '0000'H,
+              omega '00000000'H,
+              omegaDot '000000'H,
+              iDot '11111111111111'B
+            }
+          },
+          {
+            satID 63,
+            satelliteStatus ns-NN-U,
+            ephemerisParameter {
+              codeOnL2 '00'B,
+              uraIndex 'F'H,
+              satHealth '000000'B,
+              iodc '0000000000'B,
+              l2Pflag '1'B,
+              sf1Revd {
+                reserved1 '11111111111111111111111'B,
+                reserved2 'FFFFFF'H,
+                reserved3 'FFFFFF'H,
+                reserved4 '0000'H
+              },
+              t-GD '00'H,
+              t-oc '0000'H,
+              af2 '00'H,
+              af1 '0000'H,
+              af0 '1111111111111111111111'B,
+              c-rs 'FFFF'H,
+              delta-n '0000'H,
+              m0 'FFFFFFFF'H,
+              c-uc 'AAAA'H,
+              e 'FFFFFFFF'H,
+              c-us '0000'H,
+              a-Sqrt 'FFFFFFFF'H,
+              t-oe 'FFFF'H,
+              fitInterval '1'B,
+              aodo '00000'B,
+              c-ic '0000'H,
+              omega0 '00000000'H,
+              c-is 'FFFF'H,
+              i0 '00000000'H,
+              c-rc 'FFFF'H,
+              omega 'FFFFFFFF'H,
+              omegaDot '000000'H,
+              iDot '11111111111111'B
+            }
+          }
+        }
+      },
+      ue-positioning-GPS-IonosphericModel {
+        alfa0 'FF'H,
+        alfa1 '00'H,
+        alfa2 'AA'H,
+        alfa3 'AA'H,
+        beta0 '00'H,
+        beta1 'FF'H,
+        beta2 'FF'H,
+        beta3 '00'H
+      },
+      ue-positioning-GPS-UTC-Model {
+        a1 'FFFFFF'H,
+        a0 'FFFFFFFF'H,
+        t-ot 'AA'H,
+        wn-t 'FF'H,
+        delta-t-LS 'FF'H,
+        wn-lsf '00'H,
+        dn 'FF'H,
+        delta-t-LSF '00'H
+      },
+      ue-positioning-GPS-Almanac {
+        wn-a 'FF'H,
+        almanacSatInfoList {
+          {
+            dataID 0,
+            satID 15,
+            e 'AAAA'H,
+            t-oa '00'H,
+            deltaI '0000'H,
+            omegaDot '0000'H,
+            satHealth 'FF'H,
+            a-Sqrt '000000'H,
+            omega0 '000000'H,
+            m0 'AAAAAA'H,
+            omega 'FFFFFF'H,
+            af0 '01010101010'B,
+            af1 '01010101010'B
+          },
+          {
+            dataID 2,
+            satID 47,
+            e 'FFFF'H,
+            t-oa '00'H,
+            deltaI '0000'H,
+            omegaDot '0000'H,
+            satHealth 'FF'H,
+            a-Sqrt 'FFFFFF'H,
+            omega0 'FFFFFF'H,
+            m0 'FFFFFF'H,
+            omega '000000'H,
+            af0 '11111111111'B,
+            af1 '11111111111'B
+          }
+        },
+        sv-GlobalHealth 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+      },
+      ue-positioning-GPS-AcquisitionAssistance {
+        gps-ReferenceTime 0,
+        utran-GPSReferenceTime {
+          utran-GPSTimingOfCell {
+            ms-part 341,
+            ls-part 0
+          },
+          modeSpecificInfo fdd : {
+            referenceIdentity {
+              primaryScramblingCode 0
+            }
+          },
+          sfn 2047
+        },
+        satelliteInformationList {
+          {
+            satID 0,
+            doppler0thOrder -1,
+            extraDopplerInfo {
+              doppler1stOrder 21,
+              dopplerUncertainty hz25
+            },
+            codePhase 1,
+            integerCodePhase 0,
+            gps-BitNumber 1,
+            codePhaseSearchWindow w128,
+            azimuthAndElevation {
+              azimuth 23,
+              elevation 1
+            }
+          },
+          {
+            satID 63,
+            doppler0thOrder -2047,
+            extraDopplerInfo {
+              doppler1stOrder -11,
+              dopplerUncertainty hz100
+            },
+            codePhase 1021,
+            integerCodePhase 19,
+            gps-BitNumber 0,
+            codePhaseSearchWindow w3,
+            azimuthAndElevation {
+              azimuth 10,
+              elevation 5
+            }
+          }
+        }
+      },
+      ue-positioning-GPS-Real-timeIntegrity {
+        21
+      }
+    },
+    ue-positioning-OTDOA-AssistanceData-UEB {
+      ue-positioning-OTDOA-ReferenceCellInfo-UEB {
+        sfn 1,
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          }
+        },
+        frequencyInfo {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 16383,
+            uarfcn-DL 16383
+          }
+        },
+        cellPosition ellipsoidPointWithAltitude : {
+          latitudeSign north,
+          latitude 4194303,
+          longitude 8388607,
+          altitudeDirection height,
+          altitude 1
+        },
+        roundTripTime 16383,
+        ue-positioning-IPDL-Paremeters {
+          ip-Spacing e7,
+          ip-Length ipl5,
+          ip-Offset 2,
+          seed 62,
+          burstModeParameters {
+            burstStart 0,
+            burstLength 21,
+            burstFreq 1
+          }
+        }
+      },
+      ue-positioning-OTDOA-NeighbourCellList-UEB {
+        {
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 0
+            }
+          },
+          frequencyInfo {
+            modeSpecificInfo fdd : {
+              uarfcn-UL 16383,
+              uarfcn-DL 16382
+            }
+          },
+          ue-positioning-IPDL-Paremeters {
+            ip-Spacing e10,
+            ip-Length ipl5,
+            ip-Offset 9,
+            seed 31,
+            burstModeParameters {
+              burstStart 15,
+              burstLength 10,
+              burstFreq 16
+            }
+          },
+          sfn-SFN-RelTimeDifference {
+            sfn-Offset 2047,
+            sfn-sfn-Reltimedifference 1
+          },
+          sfn-SFN-Drift sfnsfndrift-10,
+          searchWindowSize c80,
+          relativeNorth 19999,
+          relativeEast 19999,
+          relativeAltitude 0,
+          fineSFN-SFN 14,
+          roundTripTime 16383
+        },
+        {
+          modeSpecificInfo fdd : {
+            primaryCPICH-Info {
+              primaryScramblingCode 511
+            }
+          },
+          frequencyInfo {
+            modeSpecificInfo fdd : {
+              uarfcn-UL 8191,
+              uarfcn-DL 4095
+            }
+          },
+          ue-positioning-IPDL-Paremeters {
+            ip-Spacing e5,
+            ip-Length ipl5,
+            ip-Offset 4,
+            seed 1,
+            burstModeParameters {
+              burstStart 7,
+              burstLength 25,
+              burstFreq 8
+            }
+          },
+          sfn-SFN-RelTimeDifference {
+            sfn-Offset 1,
+            sfn-sfn-Reltimedifference 38398
+          },
+          sfn-SFN-Drift sfnsfndrift25,
+          searchWindowSize c20,
+          relativeNorth -10000,
+          relativeEast -10000,
+          relativeAltitude -3999,
+          fineSFN-SFN 3,
+          roundTripTime 1
+        }
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    assistanceDataDelivery-v3a0ext {
+      sfn-Offset-Validity false
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message cellChangeOrderFromUTRANFailure : r3 : {
+    cellChangeOrderFromUTRANFailure-r3 {
+      rrc-TransactionIdentifier 2,
+      interRAT-ChangeFailureCause protocolError : {
+        diagnosticsType type1 : {
+          protocolErrorCause ie-ValueNotComprehended
+        }
+      }
+    },
+    laterNonCriticalExtensions {
+      nonCriticalExtensions { }
+    }
+  }
+}

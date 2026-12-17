@@ -1,0 +1,22 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= succesfulOutcome : {
+  procedureID {
+    procedureCode 12,
+    ddMode fdd
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value CommonTransportChannelSetupResponse: {
+    protocolIEs {
+      {
+        id 362,
+        criticality ignore,
+        value FACH-CommonTransportChannel-InformationResponse: {
+          {
+            commonTransportChannelID 0
+          }
+        }
+      }
+    }
+  }
+}

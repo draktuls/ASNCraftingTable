@@ -1,0 +1,7 @@
+-- Synthetic offline minimal example; selected schema choices: 
+example PagingType2 ::= {
+  rrc-TransactionIdentifier 0,
+  pagingCause terminatingConversationalCall,
+  cn-DomainIdentity cs-domain,
+  pagingRecordTypeID imsi-GSM-MAP
+}

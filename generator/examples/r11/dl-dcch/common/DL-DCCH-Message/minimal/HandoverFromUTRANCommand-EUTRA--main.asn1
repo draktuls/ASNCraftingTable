@@ -1,0 +1,10 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message handoverFromUTRANCommand-EUTRA : {
+    rrc-TransactionIdentifier 0,
+    criticalExtensions r8 : {
+      handoverFromUTRANCommand-EUTRA-r8 {
+        eutra-Message ''H --  --
+      }
+    }
+  }
+}

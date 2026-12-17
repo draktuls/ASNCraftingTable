@@ -1,0 +1,58 @@
+example RRCConnectionRelease ::= r3 : {
+  rrcConnectionRelease-r3 {
+    rrc-TransactionIdentifier 3,
+    n-308 6,
+    releaseCause congestion,
+    rplmn-information {
+      gsm-BA-Range-List {
+        {
+          gsmLowRangeUARFCN 16382,
+          gsmUpRangeUARFCN 4095
+        },
+        {
+          gsmLowRangeUARFCN 4095,
+          gsmUpRangeUARFCN 12287
+        },
+        {
+          gsmLowRangeUARFCN 12287,
+          gsmUpRangeUARFCN 5461
+        }
+      },
+      fdd-UMTS-Frequency-List {
+        {
+          uarfcn-UL 16383,
+          uarfcn-DL 4095
+        },
+        {
+          uarfcn-UL 8191,
+          uarfcn-DL 12287
+        }
+      },
+      tdd-UMTS-Frequency-List {
+        {
+          uarfcn-Nt 12287
+        },
+        {
+          uarfcn-Nt 5461
+        }
+      },
+      cdma2000-UMTS-Frequency-List {
+        {
+          band-Class '11111'B,
+          cdma-Freq '11111111111'B
+        },
+        {
+          band-Class '00000'B,
+          cdma-Freq '00000000000'B
+        },
+        {
+          band-Class '11111'B,
+          cdma-Freq '11111111111'B
+        }
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

@@ -1,0 +1,28 @@
+value NBIOT-RRC-Definitions.BCCH-DL-SCH-Message-NB ::= {
+  message c1 : systemInformation-r13 : {
+    criticalExtensions systemInformation-r13 : {
+      sib-TypeAndInfo-r13 {
+        sib33-v1800 : {
+          neighSatelliteInfoList-r18 {
+            {
+              satelliteId-r18 0,
+              ephemerisInfo-r18 stateVectors-r18 : {
+                positionX-r17 27600000,
+                positionY-r17 100000,
+                positionZ-r17 200000,
+                velocityVX-r17 50000,
+                velocityVY-r17 125000,
+                velocityVZ-r17 -10000
+              },
+              nta-CommonParameters-r18 {
+                nta-Common-r18 10000,
+                nta-CommonDrift-r18 10,
+                nta-CommonDriftVariation-r18 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

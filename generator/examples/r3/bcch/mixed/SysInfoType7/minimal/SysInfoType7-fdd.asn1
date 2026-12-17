@@ -1,0 +1,10 @@
+-- FDD member of a mixed-mode pair.
+-- R3 3GPP TS 25.331 V3.21.0 BCCH codec fixture; SysInfoType7; minimal; fdd.
+message InformationElements.SysInfoType7 ::= {
+  modeSpecificInfo fdd : {
+    ul-Interference -110
+  },
+  prach-Information-SIB5-List {
+    1
+  }
+}

@@ -1,0 +1,8 @@
+example URAUpdateConfirm-CCCH ::= later-than-r3 : {
+  u-RNTI {
+    srnc-Identity '000'H,
+    s-RNTI 'FFFFF'H
+  },
+  rrc-TransactionIdentifier 2,
+  criticalExtensions { }
+}

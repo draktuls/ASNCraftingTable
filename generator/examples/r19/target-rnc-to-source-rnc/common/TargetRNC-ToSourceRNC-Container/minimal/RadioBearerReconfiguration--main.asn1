@@ -1,0 +1,21 @@
+value Internode-definitions.TargetRNC-ToSourceRNC-Container ::= radioBearerReconfiguration : r3 : {
+  radioBearerReconfiguration-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rb-InformationReconfigList {
+      {
+        rb-Identity 1
+      }
+    },
+    modeSpecificPhysChInfo fdd : { },
+    dl-InformationPerRL-List {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 0
+          }
+        }
+      }
+    }
+  }
+}

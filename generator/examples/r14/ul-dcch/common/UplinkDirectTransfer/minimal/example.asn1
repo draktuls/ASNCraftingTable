@@ -1,0 +1,4 @@
+example UplinkDirectTransfer ::= {
+  cn-DomainIdentity cs-domain,
+  nas-Message '00'H
+}

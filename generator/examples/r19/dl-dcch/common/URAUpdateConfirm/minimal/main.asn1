@@ -1,0 +1,7 @@
+-- Synthetic offline minimal example; selected schema choices: r3
+example URAUpdateConfirm ::= r3 : {
+  uraUpdateConfirm-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH
+  }
+}

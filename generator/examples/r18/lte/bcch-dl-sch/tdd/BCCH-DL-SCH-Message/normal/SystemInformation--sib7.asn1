@@ -1,0 +1,28 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib7 : {
+          t-ReselectionGERAN 0,
+          carrierFreqsInfoList {
+            {
+              carrierFreqs {
+                startingARFCN 512,
+                bandIndicator dcs1800,
+                followingARFCNs explicitListOfARFCNs : {
+                  0
+                }
+              },
+              commonInfo {
+                ncc-Permitted '00'H,
+                q-RxLevMin 0,
+                threshX-High 0,
+                threshX-Low 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

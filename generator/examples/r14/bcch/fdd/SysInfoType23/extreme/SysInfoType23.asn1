@@ -1,0 +1,39 @@
+-- R14 3GPP TS 25.331 V14.5.0 BCCH codec fixture; SysInfoType23; extreme; fdd.
+message InformationElements.SysInfoType23 ::= {
+  wlanRepresentation wlanOffloadInformationForAll : {
+    wlanOffloadConfig {
+      threshServingRSCP {
+        threshServingLow -37,
+        threshServingHigh -14
+      },
+      threshServingECNO {
+        threshServingLow2 -18,
+        threshServingHigh2 -1
+      },
+      threshChannelUtilization {
+        threshChannelUtilizationLow 0,
+        threshChannelUtilizationHigh 191
+      },
+      threshBackhaulBandwidth {
+        threshBackhaulDLBandwidthLow r4294967296,
+        threshBackhaulDLBandwidthHigh r4,
+        threshBackhaulULBandwidthLow r16777216,
+        threshBackhaulULBandwidthHigh r65536
+      },
+      threshBeaconRSSI {
+        threshBeaconRSSILow 63,
+        threshBeaconRSSIHigh 85
+      },
+      offloadPreferenceIndicator '0000'H,
+      t-SteeringWLAN 0
+    },
+    wlanIdentifierList {
+      {
+        ssid 'FFFFFFFFFFFFFFFF'H,
+        bssid 'FFFFFFFFFFFF'H,
+        hessid 'FFFFFFFFFFFF'H
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

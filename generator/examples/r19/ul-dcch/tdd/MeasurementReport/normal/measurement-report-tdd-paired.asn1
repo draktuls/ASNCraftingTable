@@ -1,0 +1,11 @@
+example MeasurementReport ::= {
+  measurementIdentity 1,
+  measuredResults intraFreqMeasuredResultsList : {
+    {
+      modeSpecificInfo tdd : {
+        cellParametersID 42,
+        pathloss 57
+      }
+    }
+  }
+}

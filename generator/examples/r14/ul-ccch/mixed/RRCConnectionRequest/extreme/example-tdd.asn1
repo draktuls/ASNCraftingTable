@@ -1,0 +1,230 @@
+message PDU-definitions.RRCConnectionRequest ::= {
+  initialUE-Identity tmsi-and-LAI : {
+    tmsi 'FFFFFFFF'H,
+    lai {
+      plmn-Identity {
+        mcc {
+          0,
+          9,
+          4
+        },
+        mnc {
+          1,
+          8
+        }
+      },
+      lac 'AAAA'H
+    }
+  },
+  establishmentCause delayTolerantAccess,
+  protocolErrorIndicator errorOccurred,
+  measuredResultsOnRACH {
+    currentCell {
+      modeSpecificInfo tdd : {
+        timeslotISCP {
+          0,
+          127
+        },
+        primaryCCPCH-RSCP 0
+      }
+    },
+    monitoredCells {
+      {
+        sfn-SFN-ObsTimeDifference type1 : 16777214,
+        modeSpecificInfo tdd : {
+          cellParametersID 31,
+          primaryCCPCH-RSCP 126
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 4194303,
+        modeSpecificInfo tdd : {
+          cellParametersID 95,
+          primaryCCPCH-RSCP 31
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 12582911,
+        modeSpecificInfo tdd : {
+          cellParametersID 42,
+          primaryCCPCH-RSCP 95
+        }
+      },
+      {
+        sfn-SFN-ObsTimeDifference type1 : 5592405,
+        modeSpecificInfo tdd : {
+          cellParametersID 0,
+          primaryCCPCH-RSCP 42
+        }
+      }
+    }
+  },
+  v3d0NonCriticalExtensions {
+    rRCConnectionRequest-v3d0ext {
+      uESpecificBehaviourInformation1idle 'F'H
+    },
+    v4b0NonCriticalExtensions {
+      rrcConnectionRequest-v4b0ext {
+        accessStratumReleaseIndicator rel-7
+      },
+      v590NonCriticalExtensions {
+        rrcConnectionRequest-v590ext {
+          predefinedConfigStatusInfo TRUE
+        },
+        v690NonCriticalExtensions {
+          rrcConnectionRequest-v690ext {
+            ueCapabilityIndication hsdch,
+            measuredResultsOnRACHinterFreq {
+              interFreqCellIndication-SIB11 1,
+              interFreqCellIndication-SIB12 1,
+              interFreqRACHRepCellsList {
+                15,
+                1,
+                30,
+                7,
+                23,
+                10
+              }
+            },
+            domainIndicator cs-domain : {
+              csCallType video
+            }
+          },
+          v6b0NonCriticalExtensions {
+            rrcConnectionRequest-v6b0ext {
+              mbmsSelectedServices {
+                mbms-SelectedServicesList {
+                  64,
+                  32,
+                  2,
+                  63,
+                  16,
+                  48,
+                  22,
+                  1
+                },
+                modificationPeriodIdentity 0
+              }
+            },
+            v6e0NonCriticalExtensions {
+              rrcConnectionRequest-v6e0ext {
+                supportForFDPCH true
+              },
+              v770NonCriticalExtensions {
+                rrcConnectionRequest-v770ext {
+                  ueMobilityStateIndicator high-MobilityDetected,
+                  hspdschReception-CellFach true,
+                  mac-ehsSupport true,
+                  discontinuousDpcchTransmission true
+                },
+                v7b0NonCriticalExtensions {
+                  rrcConnectionRequest-v7b0ext {
+                    supportForE-FDPCH true
+                  },
+                  v860NonCriticalExtensions {
+                    rrcConnectionRequest-v860ext {
+                      supportOfCommonEDCH true,
+                      multiCellSupport true,
+                      pre-redirectionInfo {
+                        supportEUTRA-FDD FALSE,
+                        supportEUTRA-TDD FALSE
+                      },
+                      supportOfMACiis true,
+                      supportOfSPSOperation true
+                    },
+                    v7e0NonCriticalExtensions {
+                      rrcConnectionRequest-v7e0ext {
+                        supportForCSVoiceoverHSPA true
+                      },
+                      v7g0NonCriticalExtensions {
+                        rrcConnectionRequest-v7g0ext {
+                          measuredResultsOnRACH-v7g0ext {
+                            currentCell-DeltaRSCP {
+                              deltaRSCP -2
+                            },
+                            monitoredCellRACH-List-v7g0ext {
+                              {
+                                deltaRSCP -5
+                              },
+                              {
+                                deltaRSCP -1
+                              },
+                              {
+                                deltaRSCP -3
+                              },
+                              {
+                                deltaRSCP -4
+                              },
+                              {
+                                deltaRSCP -2
+                              },
+                              {
+                                deltaRSCP -4
+                              }
+                            }
+                          }
+                        },
+                        v920NonCriticalExtensions {
+                          rrcConnectionRequest-v920ext {
+                            supportOfDualCellMIMO true
+                          },
+                          v940NonCriticalExtensions {
+                            rrcConnectionRequest-v940ext {
+                              systemInformationContainerStoredIndicator true
+                            },
+                            va40NonCriticalExtensions {
+                              rrcConnectionRequest-va40ext {
+                                supportOfMoreThanTwoCellsOrMIMO4x4 lowerRate,
+                                supportOf1stFrequencyBand true,
+                                supportOf2ndFrequencyBand true
+                              },
+                              v9b0NonCriticalExtensions {
+                                rrcConnectionRequest-v9b0ext {
+                                  cSFBIndication true
+                                },
+                                vb50NonCriticalExtensions {
+                                  rrcConnectionRequest-vb50ext {
+                                    measuredResultsOnRACHEUTRAFreq {
+                                      eutraFrequencyIndication-SIB19 0,
+                                      eutraFrequencyIndicator '0'H
+                                    }
+                                  },
+                                  vc50NonCriticalExtensions {
+                                    rrcConnectionRequest-vc50ext {
+                                      measuredResultsOnRACH {
+                                        measuredResultsNonUsedFreq {
+                                          interFreqRACHRepCellsList {
+                                            0,
+                                            79,
+                                            39,
+                                            1,
+                                            78,
+                                            19,
+                                            59,
+                                            26
+                                          }
+                                        },
+                                        measuredResultsEUTRAFreq {
+                                          eutraFrequencyIndicator 'A'H
+                                        }
+                                      }
+                                    },
+                                    nonCriticalExtensions { }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

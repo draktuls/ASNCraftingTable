@@ -1,0 +1,9 @@
+example RRCConnectionSetupComplete ::= {
+  rrc-TransactionIdentifier 0,
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value '00000'H
+    }
+  }
+}

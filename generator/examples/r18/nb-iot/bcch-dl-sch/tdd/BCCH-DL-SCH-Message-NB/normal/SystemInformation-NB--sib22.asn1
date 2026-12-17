@@ -1,0 +1,21 @@
+value NBIOT-RRC-Definitions.BCCH-DL-SCH-Message-NB ::= {
+  message c1 : systemInformation-r13 : {
+    criticalExtensions systemInformation-r13 : {
+      sib-TypeAndInfo-r13 {
+        sib22-v1430 : {
+          dl-ConfigList-r14 {
+            {
+              dl-CarrierConfig-r14 {
+                dl-CarrierFreq-r14 {
+                  carrierFreq-r13 38950
+                },
+                downlinkBitmapNonAnchor-r14 useNoBitmap-r14 : NULL,
+                dl-GapNonAnchor-r14 useNoGap-r14 : NULL
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+-- Reject transaction 1 with diagnostics for a missing required information element.
+message PDU-definitions.SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause protocolError : {
+    diagnosticsType type1 : {
+      protocolErrorCause informationElementMissing
+    }
+  }
+}

@@ -1,0 +1,33 @@
+message PDU-definitions.RRCConnectionReject ::= r3 : {
+  rrcConnectionReject-r3 {
+    initialUE-Identity tmsi-and-LAI : {
+      tmsi 'AAAAAAAA'H,
+      lai {
+        plmn-Identity {
+          mcc {
+            0,
+            9,
+            4
+          },
+          mnc {
+            2,
+            6,
+            3
+          }
+        },
+        lac 'FFFF'H
+      }
+    },
+    rrc-TransactionIdentifier 3,
+    rejectionCause congestion,
+    waitTime 15,
+    redirectionInfo frequencyInfo : {
+      modeSpecificInfo tdd : {
+        uarfcn-Nt 4095
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

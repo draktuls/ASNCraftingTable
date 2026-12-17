@@ -1,0 +1,6 @@
+value Class-definitions.UL-DCCH-Message ::= {
+  message securityModeFailure : {
+    rrc-TransactionIdentifier 1,
+    failureCause incompatibleSimultaneousReconfiguration : NULL
+  }
+}

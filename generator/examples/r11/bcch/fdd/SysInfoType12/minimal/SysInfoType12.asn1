@@ -1,0 +1,8 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType12; minimal; fdd.
+message InformationElements.SysInfoType12 ::= {
+  measurementControlSysInfo {
+    use-of-HCS hcs-not-used : {
+      cellSelectQualityMeasure cpich-RSCP : { }
+    }
+  }
+}

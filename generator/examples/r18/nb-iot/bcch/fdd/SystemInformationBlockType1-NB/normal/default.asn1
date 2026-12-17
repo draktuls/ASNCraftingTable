@@ -1,0 +1,41 @@
+value NBIOT-RRC-Definitions.SystemInformationBlockType1-NB ::= {
+  hyperSFN-MSB-r13 '00'H,
+  cellAccessRelatedInfo-r13 {
+    plmn-IdentityList-r13 {
+      {
+        plmn-Identity-r13 {
+          mcc {
+            0,
+            0,
+            1
+          },
+          mnc {
+            0,
+            1
+          }
+        },
+        cellReservedForOperatorUse-r13 notReserved
+      }
+    },
+    trackingAreaCode-r13 '1234'H,
+    cellIdentity-r13 '1234567'H,
+    cellBarred-r13 notBarred,
+    intraFreqReselection-r13 allowed
+  },
+  cellSelectionInfo-r13 {
+    q-RxLevMin-r13 -46,
+    q-QualMin-r13 -19
+  },
+  freqBandIndicator-r13 3,
+  schedulingInfoList-r13 {
+    {
+      si-Periodicity-r13 rf256,
+      si-RepetitionPattern-r13 every2ndRF,
+      sib-MappingInfo-r13 {
+        sibType3-NB-r13
+      },
+      si-TB-r13 b680
+    }
+  },
+  si-WindowLength-r13 ms160
+}

@@ -1,0 +1,21 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType4; normal; tdd.
+message InformationElements.SysInfoType4 ::= {
+  cellIdentity '0000000'H,
+  cellSelectReselectInfo {
+    cellSelectQualityMeasure cpich-Ec-N0 : { },
+    modeSpecificInfo tdd : {
+      q-RxlevMin -36
+    },
+    q-Hyst-l-S 0,
+    t-Reselection-S 0,
+    maxAllowedUL-TX-Power 0
+  },
+  cellAccessRestriction {
+    cellBarred barred : {
+      intraFreqCellReselectionInd allowed,
+      t-Barred s80
+    },
+    cellReservedForOperatorUse notReserved,
+    cellReservationExtension notReserved
+  }
+}

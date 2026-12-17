@@ -1,0 +1,3 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType9 ::= {
+  hnb-Name '486F6D654E6F64652D4131'H -- HomeNode-A1 --
+}

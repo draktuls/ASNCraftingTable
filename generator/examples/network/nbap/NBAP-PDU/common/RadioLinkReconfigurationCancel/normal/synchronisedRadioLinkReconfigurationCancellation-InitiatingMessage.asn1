@@ -1,0 +1,18 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 29,
+    ddMode common
+  },
+  criticality ignore,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationCancel: {
+    protocolIEs {
+      {
+        id 143,
+        criticality ignore,
+        value NodeB-CommunicationContextID: 0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+value NR-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation : {
+      sib-TypeAndInfo {
+        sib4 : {
+          interFreqCarrierFreqList {
+            {
+              dl-CarrierFreq 640000,
+              ssbSubcarrierSpacing kHz30,
+              deriveSSB-IndexFromCell FALSE,
+              q-RxLevMin -46,
+              t-ReselectionNR 0,
+              threshX-HighP 0,
+              threshX-LowP 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

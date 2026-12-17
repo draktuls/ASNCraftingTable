@@ -1,0 +1,88 @@
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoType16; minimal; tdd.
+message InformationElements.SysInfoType16 ::= {
+  preDefinedRadioConfiguration {
+    predefinedRB-Configuration {
+      re-EstablishmentTimer useT314,
+      srb-InformationList {
+        {
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      },
+      rb-InformationList {
+        {
+          rb-Identity 1,
+          rlc-InfoChoice rlc-Info : { },
+          rb-MappingInfo {
+            { }
+          }
+        }
+      }
+    },
+    preDefTransChConfiguration {
+      ul-CommonTransChInfo { },
+      ul-AddReconfTrChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 1,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 1,
+              crc-Size crc0
+            }
+          }
+        }
+      },
+      dl-CommonTransChInfo {
+        modeSpecificInfo tdd : { }
+      },
+      dl-TrChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 1,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size bitMode : sizeType1 : 0,
+                numberOfTbSizeList {
+                  zero : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType noCoding : NULL,
+              rateMatchingAttribute 1,
+              crc-Size crc0
+            }
+          }
+        }
+      }
+    },
+    preDefPhyChConfiguration {
+      ul-DPCH-InfoPredef {
+        ul-DPCH-PowerControlInfo tdd : {
+          dpch-ConstantValue -35
+        },
+        modeSpecificInfo tdd : {
+          commonTimeslotInfo {
+            secondInterleavingMode frameRelated,
+            puncturingLimit pl0-40
+          }
+        }
+      }
+    }
+  }
+}

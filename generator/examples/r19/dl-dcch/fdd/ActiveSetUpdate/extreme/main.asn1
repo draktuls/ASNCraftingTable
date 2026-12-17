@@ -1,0 +1,388 @@
+-- Synthetic offline extreme example; selected schema choices: r3, fdd, sf4, sf4, sf4, sf4, sf4, sf4, sf4, fdd, sf4, sf4, fdd, sf4, sf4, sf4, sf4, sf4, sf4, fdd, sf4, sf4, sf4, fdd, sf4, fdd, sf4, sf4, sf4, sf4, sf4, sf4, sf4, sf4, fdd, sf4, sf4, sf4, sf4
+example ActiveSetUpdate ::= r3 : {
+  activeSetUpdate-r3 {
+    rrc-TransactionIdentifier 1,
+    activationTime 1,
+    newU-RNTI {
+      srnc-Identity 'FFF'H,
+      s-RNTI '00000'H
+    },
+    cn-InformationInfo {
+      plmn-Identity {
+        mcc {
+          2,
+          6,
+          3
+        },
+        mnc {
+          9,
+          4
+        }
+      },
+      cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFF'H,
+      cn-DomainInformationList {
+        {
+          cn-DomainIdentity cs-domain,
+          cn-DomainSpecificNAS-Info 'FFFFFFFFFFFFFFFF'H
+        }
+      }
+    },
+    maxAllowedUL-TX-Power -9,
+    rl-AdditionInformationList {
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 170
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 149,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 15,
+            channelisationCode 0
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 2,
+              sf-AndCodeNumber sf4 : 3,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 3,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 0
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 74,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 8,
+            channelisationCode 255
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            }
+          },
+          tpc-CombinationIndex 1,
+          closedLoopTimingAdjMode slot2
+        },
+        dummy TRUE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 511
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst shallNotBeUsed,
+          dpch-FrameOffset 1,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 2,
+            channelisationCode 127
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 0,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 255
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 148,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 14,
+            channelisationCode 1
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 5,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 1
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst shallNotBeUsed,
+          dpch-FrameOffset 37,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 4,
+            channelisationCode 254
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 2,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 510
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 111,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 11,
+            channelisationCode 63
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 15,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 8,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 2,
+              sf-AndCodeNumber sf4 : 3,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 14,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            }
+          },
+          tpc-CombinationIndex 1,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      },
+      {
+        primaryCPICH-Info {
+          primaryScramblingCode 127
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 49,
+          secondaryCPICH-Info {
+            secondaryDL-ScramblingCode 5,
+            channelisationCode 191
+          },
+          dl-ChannelisationCodeList {
+            {
+              secondaryScramblingCode 4,
+              sf-AndCodeNumber sf4 : 1,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 11,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            },
+            {
+              secondaryScramblingCode 5,
+              sf-AndCodeNumber sf4 : 0,
+              scramblingCodeChange codeChange
+            },
+            {
+              secondaryScramblingCode 1,
+              sf-AndCodeNumber sf4 : 2,
+              scramblingCodeChange noCodeChange
+            }
+          },
+          tpc-CombinationIndex 4,
+          closedLoopTimingAdjMode slot1
+        },
+        dummy FALSE
+      }
+    },
+    rl-RemovalInformationList {
+      {
+        primaryScramblingCode 510
+      },
+      {
+        primaryScramblingCode 127
+      },
+      {
+        primaryScramblingCode 383
+      },
+      {
+        primaryScramblingCode 170
+      }
+    },
+    tx-DiversityMode noDiversity
+  },
+  laterNonCriticalExtensions {
+    v4b0NonCriticalExtensions {
+      activeSetUpdate-v4b0ext {
+        cell-id-PerRL-List {
+          '0000000'H,
+          'FFFFFFF'H,
+          '0000000'H,
+          '0000000'H,
+          'AAAAAAA'H,
+          'FFFFFFF'H
+        }
+      },
+      v590NonCriticalExtensions {
+        activeSetUpdate-v590ext {
+          dpc-Mode singleTPC,
+          dl-TPC-PowerOffsetPerRL-List {
+            {
+              powerOffsetTPC-pdpdch 23
+            },
+            {
+              powerOffsetTPC-pdpdch 6
+            },
+            {
+              powerOffsetTPC-pdpdch 18
+            },
+            {
+              powerOffsetTPC-pdpdch 8
+            },
+            {
+              powerOffsetTPC-pdpdch 0
+            },
+            {
+              powerOffsetTPC-pdpdch 24
+            },
+            {
+              powerOffsetTPC-pdpdch 12
+            }
+          }
+        },
+        v690NonCriticalExtensions {
+          activeSetUpdate-v690ext {
+            primary-plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

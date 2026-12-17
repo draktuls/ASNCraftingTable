@@ -1,0 +1,9 @@
+example SystemInformationChangeIndication ::= {
+  bcch-ModificationInfo {
+    mib-ValueTag 7,
+    bcch-ModificationTime 0
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

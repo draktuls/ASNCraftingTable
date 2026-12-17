@@ -1,0 +1,18 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= unsuccesfulOutcome : {
+  procedureID {
+    procedureCode 32,
+    ddMode common
+  },
+  criticality reject,
+  messageDiscriminator common,
+  transactionID shortTransActionId : 1,
+  value SystemInformationUpdateFailure: {
+    protocolIEs {
+      {
+        id 13,
+        criticality ignore,
+        value Cause: radioNetwork : unknown-C-ID
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+example MBMSCommonPTMRBInformation ::= {
+  mbms-CommonRBInformationList {
+    {
+      commonRBIdentity 16,
+      pdcp-Info {
+        pdcp-PDU-Header present
+      },
+      rlc-Info {
+        dl-UM-RLC-LI-size size7
+      }
+    }
+  },
+  mbms-TranspChInfoForEachTrCh {
+    {
+      commonTrChIdentity 16,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType1 : 0,
+            numberOfTbSizeList {
+              zero : NULL
+            },
+            logicalChannelList allSizes : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType noCoding : NULL,
+          rateMatchingAttribute 128,
+          crc-Size crc12
+        }
+      }
+    }
+  },
+  mbms-PhyChInformationList {
+    {
+      mbms-CommonPhyChIdentity 16,
+      secondaryCCPCHInfo-MBMS {
+        modeSpecificInfo fdd : {
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf4 : 0
+        }
+      }
+    }
+  }
+}

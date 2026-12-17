@@ -1,0 +1,8 @@
+value Class-definitions.DL-DCCH-Message ::= {
+  message uraUpdateConfirm : r3 : {
+    uraUpdateConfirm-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-FACH
+    }
+  }
+}

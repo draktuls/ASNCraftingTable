@@ -1,0 +1,11 @@
+value NR-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation : {
+    sib-TypeAndInfo {
+      sib21-v1700 : {
+        mbs-FSAI-IntraFreq-r17 {
+          '000000'H
+        }
+      }
+    }
+  }
+}

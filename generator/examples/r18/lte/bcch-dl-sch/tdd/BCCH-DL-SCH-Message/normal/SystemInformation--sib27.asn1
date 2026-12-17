@@ -1,0 +1,16 @@
+value EUTRA-RRC-Definitions.BCCH-DL-SCH-Message ::= {
+  message c1 : systemInformation : {
+    criticalExtensions systemInformation-r8 : {
+      sib-TypeAndInfo {
+        sib27-v1610 : {
+          carrierFreqListNBIOT-r16 {
+            {
+              carrierFreq-r16 1234,
+              carrierFreqOffset-r16 v-0dot5
+            }
+          }
+        }
+      }
+    }
+  }
+}

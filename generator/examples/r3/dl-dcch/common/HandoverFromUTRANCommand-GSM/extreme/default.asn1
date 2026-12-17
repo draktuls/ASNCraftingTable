@@ -1,0 +1,21 @@
+example HandoverFromUTRANCommand-GSM ::= r3 : {
+  handoverFromUTRANCommand-GSM-r3 {
+    rrc-TransactionIdentifier 2,
+    activationTime 63,
+    toHandoverRAB-Info {
+      rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+      cn-DomainIdentity cs-domain,
+      nas-Synchronisation-Indicator 'F'H,
+      re-EstablishmentTimer useT314
+    },
+    frequency-band dcs1800BandUsed,
+    gsm-message gsm-MessageList : {
+      gsm-Messages {
+        '00'H
+      }
+    }
+  },
+  laterNonCriticalExtensions {
+    nonCriticalExtensions { }
+  }
+}

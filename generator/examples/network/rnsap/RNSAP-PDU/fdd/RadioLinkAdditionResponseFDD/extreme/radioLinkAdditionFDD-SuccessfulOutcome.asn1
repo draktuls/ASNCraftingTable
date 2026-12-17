@@ -1,0 +1,330 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= successfulOutcome : {
+  procedureID {
+    procedureCode 14,
+    ddMode fdd
+  },
+  criticality reject,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionResponseFDD: {
+    protocolIEs {
+      {
+        id 134,
+        criticality ignore,
+        value RL-InformationResponseList-RL-AdditionRspFDD: {
+          {
+            id 130,
+            criticality ignore,
+            value RL-InformationResponseItem-RL-AdditionRspFDD: {
+              rL-ID 15,
+              rL-Set-ID 15,
+              uRA-Information {
+                uRA-ID 1,
+                multipleURAsIndicator multiple-URAs-exist,
+                rNCsWithCellsInTheAccessedURA-List {
+                  {
+                    rNC-ID 1365
+                  },
+                  {
+                    rNC-ID 0
+                  },
+                  {
+                    rNC-ID 4095
+                  }
+                }
+              },
+              sAI {
+                pLMN-Identity '00F110'H,
+                lAC 'FFFF'H,
+                sAC 'FFFF'H
+              },
+              gA-Cell {
+                {
+                  cell-GAIgeographicalCoordinate {
+                    latitudeSign north,
+                    latitude 8388607,
+                    longitude -8388608
+                  }
+                },
+                {
+                  cell-GAIgeographicalCoordinate {
+                    latitudeSign north,
+                    latitude 4194303,
+                    longitude 8388607
+                  }
+                },
+                {
+                  cell-GAIgeographicalCoordinate {
+                    latitudeSign north,
+                    latitude 1,
+                    longitude -1
+                  }
+                }
+              },
+              gA-AccessPointPosition {
+                geographicalCoordinate {
+                  latitudeSign north,
+                  latitude 2796202,
+                  longitude -1
+                }
+              },
+              received-total-wide-band-power 155,
+              not-Used-secondary-CCPCH-Info NULL,
+              dl-CodeInformation {
+                id 54,
+                criticality ignore,
+                value FDD-DL-CodeInformation: {
+                  {
+                    dl-ScramblingCode 3,
+                    fDD-DL-ChannelisationCodeNumber 511,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information code-change
+                  },
+                  {
+                    dl-ScramblingCode 11,
+                    fDD-DL-ChannelisationCodeNumber 255,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information nocode-change
+                  },
+                  {
+                    dl-ScramblingCode 5,
+                    fDD-DL-ChannelisationCodeNumber 1,
+                    transmission-Gap-Pattern-Sequence-ScramblingCode-Information code-change
+                  }
+                }
+              },
+              diversityIndication combining : {
+                rL-ID 23
+              },
+              sSDT-SupportIndicator sSDT-not-supported,
+              minUL-SIR 109,
+              maxUL-SIR 172,
+              closedlooptimingadjustmentmode adj-1-slot,
+              maximumAllowedULTxPower 33,
+              maximumDLTxPower 150,
+              minimumDLTxPower -100,
+              neighbouring-UMTS-CellInformation {
+                {
+                  id 95,
+                  criticality ignore,
+                  value Neighbouring-UMTS-CellInformationItem: {
+                    rNC-ID 1365,
+                    cN-PS-DomainIdentifier {
+                      pLMN-Identity '00F110'H,
+                      lAC 'FFFF'H,
+                      rAC 'FF'H
+                    },
+                    cN-CS-DomainIdentifier {
+                      pLMN-Identity '00F110'H,
+                      lAC 'FFFF'H
+                    },
+                    neighbouring-FDD-CellInformation {
+                      {
+                        c-ID 1,
+                        uARFCNforNu 12287,
+                        uARFCNforNd 1,
+                        frameOffset 1,
+                        primaryScramblingCode 383,
+                        primaryCPICH-Power 350,
+                        cellIndividualOffset -7,
+                        txDiversityIndicator true,
+                        sTTD-SupportIndicator sTTD-Supported,
+                        closedLoopMode1-SupportIndicator closedLoop-Mode1-Supported,
+                        not-used-closedLoopMode2-SupportIndicator NULL
+                      }
+                    },
+                    neighbouring-TDD-CellInformation {
+                      {
+                        c-ID 0,
+                        uARFCNforNt 1,
+                        frameOffset 1,
+                        cellParameterID 126,
+                        syncCase 2,
+                        timeSlot 14,
+                        sCH-TimeSlot 2,
+                        sCTD-Indicator active,
+                        cellIndividualOffset -10,
+                        dPCHConstantValue -9,
+                        pCCPCH-Power -150
+                      },
+                      {
+                        c-ID 65535,
+                        uARFCNforNt 16382,
+                        frameOffset 254,
+                        cellParameterID 31,
+                        syncCase 1,
+                        timeSlot 7,
+                        sCH-TimeSlot 0,
+                        sCTD-Indicator active,
+                        cellIndividualOffset 10,
+                        dPCHConstantValue 9,
+                        pCCPCH-Power 400
+                      },
+                      {
+                        c-ID 32767,
+                        uARFCNforNt 4095,
+                        frameOffset 63,
+                        cellParameterID 95,
+                        syncCase 1,
+                        timeSlot 1,
+                        sCH-TimeSlot 6,
+                        sCTD-Indicator active,
+                        cellIndividualOffset -7,
+                        dPCHConstantValue -5,
+                        pCCPCH-Power 125
+                      },
+                      {
+                        c-ID 1,
+                        uARFCNforNt 12287,
+                        frameOffset 191,
+                        cellParameterID 42,
+                        syncCase 1,
+                        timeSlot 13,
+                        sCH-TimeSlot 3,
+                        sCTD-Indicator inactive,
+                        cellIndividualOffset -20,
+                        dPCHConstantValue 5,
+                        pCCPCH-Power -149
+                      },
+                      {
+                        c-ID 65534,
+                        uARFCNforNt 5461,
+                        frameOffset 85,
+                        cellParameterID 0,
+                        syncCase 1,
+                        timeSlot 3,
+                        sCH-TimeSlot 1,
+                        sCTD-Indicator active,
+                        cellIndividualOffset 20,
+                        dPCHConstantValue -4,
+                        pCCPCH-Power 399
+                      },
+                      {
+                        c-ID 16383,
+                        uARFCNforNt 0,
+                        frameOffset 0,
+                        cellParameterID 127,
+                        syncCase 1,
+                        timeSlot 10,
+                        sCH-TimeSlot 5,
+                        sCTD-Indicator inactive,
+                        cellIndividualOffset 0,
+                        dPCHConstantValue -10,
+                        pCCPCH-Power -13
+                      }
+                    }
+                  }
+                }
+              },
+              neighbouring-GSM-CellInformation {
+                id 13,
+                criticality ignore,
+                value Neighbouring-GSM-CellInformationIEs: {
+                  {
+                    cGI {
+                      lAI {
+                        pLMN-Identity '00F110'H,
+                        lAC 'FFFF'H
+                      },
+                      cI 'FFFF'H
+                    },
+                    cellIndividualOffset 19,
+                    bSIC {
+                      nCC '000'B,
+                      bCC '111'B
+                    },
+                    band-Indicator dcs1800Band,
+                    bCCH-ARFCN 255
+                  },
+                  {
+                    cGI {
+                      lAI {
+                        pLMN-Identity '00F110'H,
+                        lAC 'FFFF'H
+                      },
+                      cI 'FFFF'H
+                    },
+                    cellIndividualOffset -10,
+                    bSIC {
+                      nCC '010'B,
+                      bCC '000'B
+                    },
+                    band-Indicator dcs1800Band,
+                    bCCH-ARFCN 767
+                  },
+                  {
+                    cGI {
+                      lAI {
+                        pLMN-Identity '00F110'H,
+                        lAC 'FFFF'H
+                      },
+                      cI 'FFFF'H
+                    },
+                    cellIndividualOffset 10,
+                    bSIC {
+                      nCC '111'B,
+                      bCC '111'B
+                    },
+                    band-Indicator dcs1800Band,
+                    bCCH-ARFCN 341
+                  },
+                  {
+                    cGI {
+                      lAI {
+                        pLMN-Identity '00F110'H,
+                        lAC 'FFFF'H
+                      },
+                      cI 'FFFF'H
+                    },
+                    cellIndividualOffset -7,
+                    bSIC {
+                      nCC '111'B,
+                      bCC '000'B
+                    },
+                    band-Indicator dcs1800Band,
+                    bCCH-ARFCN 0
+                  }
+                }
+              },
+              pC-Preamble 2,
+              sRB-Delay 1,
+              primaryCPICH-Power -99
+            }
+          }
+        }
+      },
+      {
+        id 20,
+        criticality ignore,
+        value CriticalityDiagnostics: {
+          procedureID {
+            procedureCode 85,
+            ddMode fdd
+          },
+          triggeringMessage outcome,
+          procedureCriticality reject,
+          transactionID shortTransActionId : 1,
+          iEsCriticalityDiagnostics {
+            {
+              iECriticality ignore,
+              iE-ID 65535,
+              repetitionNumber 63
+            },
+            {
+              iECriticality reject,
+              iE-ID 32767,
+              repetitionNumber 191
+            },
+            {
+              iECriticality ignore,
+              iE-ID 1,
+              repetitionNumber 85
+            },
+            {
+              iECriticality reject,
+              iE-ID 65534,
+              repetitionNumber 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

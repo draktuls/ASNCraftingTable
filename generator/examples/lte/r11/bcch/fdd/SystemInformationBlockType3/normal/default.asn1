@@ -1,0 +1,15 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType3 ::= {
+  cellReselectionInfoCommon {
+    q-Hyst dB8
+  },
+  cellReselectionServingFreqInfo {
+    threshServingLow 0,
+    cellReselectionPriority 0
+  },
+  intraFreqCellReselectionInfo {
+    q-RxLevMin -46,
+    presenceAntennaPort1 FALSE,
+    neighCellConfig '00'B,
+    t-ReselectionEUTRA 0
+  }
+}

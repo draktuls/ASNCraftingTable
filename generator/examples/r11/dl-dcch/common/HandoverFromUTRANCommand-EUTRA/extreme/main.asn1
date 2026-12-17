@@ -1,0 +1,24 @@
+example HandoverFromUTRANCommand-EUTRA ::= {
+  rrc-TransactionIdentifier 0,
+  criticalExtensions r8 : {
+    handoverFromUTRANCommand-EUTRA-r8 {
+      activationTime 255,
+      toHandoverRAB-Info {
+        {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator '0'H,
+          re-EstablishmentTimer useT314
+        },
+        {
+          rab-Identity gsm-MAP-RAB-Identity : 'FF'H,
+          cn-DomainIdentity cs-domain,
+          nas-Synchronisation-Indicator 'F'H,
+          re-EstablishmentTimer useT314
+        }
+      },
+      eutra-Message 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+    },
+    nonCriticalExtensions { }
+  }
+}

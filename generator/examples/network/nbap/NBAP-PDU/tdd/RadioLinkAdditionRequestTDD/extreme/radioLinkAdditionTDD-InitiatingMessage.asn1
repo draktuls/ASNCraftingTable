@@ -1,0 +1,1203 @@
+value NBAP-PDU-Descriptions.NBAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 23,
+    ddMode tdd
+  },
+  criticality reject,
+  messageDiscriminator dedicated,
+  transactionID shortTransActionId : 1,
+  value RadioLinkAdditionRequestTDD: {
+    protocolIEs {
+      {
+        id 143,
+        criticality reject,
+        value NodeB-CommunicationContextID: 349525
+      },
+      {
+        id 227,
+        criticality reject,
+        value RL-Information-RL-AdditionRqstTDD: {
+          rL-ID 15,
+          c-ID 32767,
+          frameOffset 85,
+          diversityControlField must,
+          initial-DL-Transmission-Power -349,
+          maximumDL-Power 149,
+          minimumDL-Power -225,
+          dL-TimeSlotISCPInfo {
+            {
+              timeSlot 14,
+              dL-TimeslotISCP 0
+            },
+            {
+              timeSlot 7,
+              dL-TimeslotISCP 91
+            },
+            {
+              timeSlot 1,
+              dL-TimeslotISCP 45
+            },
+            {
+              timeSlot 13,
+              dL-TimeslotISCP 1
+            },
+            {
+              timeSlot 3,
+              dL-TimeslotISCP 90
+            },
+            {
+              timeSlot 10,
+              dL-TimeslotISCP 22
+            }
+          }
+        }
+      },
+      {
+        id 285,
+        criticality reject,
+        value UL-CCTrCH-InformationList-RL-AdditionRqstTDD: {
+          {
+            cCTrCH-ID 14,
+            uL-DPCH-Information {
+              id 289,
+              criticality notify,
+              value UL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v16,
+                repetitionLength 63,
+                tdd-DPCHOffset initialOffset : 127,
+                uL-Timeslot-Information {
+                  {
+                    timeSlot 10,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 7
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode8div4
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode1div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 4,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 1
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 0,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode8div4
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 14,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode16div15
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 3,
+            uL-DPCH-Information {
+              id 289,
+              criticality notify,
+              value UL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v4,
+                repetitionLength 32,
+                tdd-DPCHOffset initialOffset : 1,
+                uL-Timeslot-Information {
+                  {
+                    timeSlot 10,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 7
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode8div4
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode1div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 4,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 1
+                    },
+                    tFCI-Presence present,
+                    uL-Code-InformationList {
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        id 73,
+        criticality reject,
+        value DL-CCTrCH-InformationList-RL-AdditionRqstTDD: {
+          {
+            cCTrCH-ID 14,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v2,
+                repetitionLength 32,
+                tdd-DPCHOffset initialOffset : 0,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 13,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 11
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 3,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 5
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 3,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v16,
+                repetitionLength 2,
+                tdd-DPCHOffset initialOffset : 255,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 11,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v4,
+                repetitionLength 62,
+                tdd-DPCHOffset initialOffset : 127,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 13,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 11
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 3,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 5
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 10,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 0
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode8div4
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode1div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 4,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 15
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 0,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 7
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 5,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v1,
+                repetitionLength 16,
+                tdd-DPCHOffset initialOffset : 1,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 0,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v64,
+                repetitionLength 47,
+                tdd-DPCHOffset initialOffset : 254,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 13,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 11
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 3,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 5
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 10,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 0
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode8div4
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode1div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 4,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 15
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 15,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v8,
+                repetitionLength 21,
+                tdd-DPCHOffset initialOffset : 63,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 13,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 11
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 7,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v2,
+                repetitionLength 1,
+                tdd-DPCHOffset initialOffset : 191,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            cCTrCH-ID 1,
+            dL-DPCH-Information {
+              id 77,
+              criticality notify,
+              value DL-DPCH-InformationItem-RL-AdditionRqstTDD: {
+                repetitionPeriod v32,
+                repetitionLength 63,
+                tdd-DPCHOffset initialOffset : 85,
+                dL-Timeslot-Information {
+                  {
+                    timeSlot 7,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 14
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 1,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v16,
+                      midambleAllocationMode ueSpecificMidamble : 3
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 13,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 11
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 3,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 5
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 10,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 0
+                    },
+                    tFCI-Presence not-present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode8div4
+                      },
+                      {
+                        dPCH-ID 179,
+                        tdd-ChannelisationCode chCode1div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 4,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 15
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 0,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v8,
+                      midambleAllocationMode ueSpecificMidamble : 7
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      }
+                    }
+                  },
+                  {
+                    timeSlot 14,
+                    midambleShiftAndBurstType type1 : {
+                      midambleConfigurationBurstType1And3 v4,
+                      midambleAllocationMode ueSpecificMidamble : 1
+                    },
+                    tFCI-Presence present,
+                    dL-Code-Information {
+                      {
+                        dPCH-ID 79,
+                        tdd-ChannelisationCode chCode16div16
+                      },
+                      {
+                        dPCH-ID 0,
+                        tdd-ChannelisationCode chCode16div1
+                      },
+                      {
+                        dPCH-ID 239,
+                        tdd-ChannelisationCode chCode2div1
+                      },
+                      {
+                        dPCH-ID 119,
+                        tdd-ChannelisationCode chCode16div15
+                      },
+                      {
+                        dPCH-ID 1,
+                        tdd-ChannelisationCode chCode8div1
+                      },
+                      {
+                        dPCH-ID 238,
+                        tdd-ChannelisationCode chCode16div8
+                      },
+                      {
+                        dPCH-ID 59,
+                        tdd-ChannelisationCode chCode8div4
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

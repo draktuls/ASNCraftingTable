@@ -1,0 +1,14 @@
+value NBIOT-RRC-Definitions.SystemInformation-NB ::= {
+  criticalExtensions systemInformation-r13 : {
+    sib-TypeAndInfo-r13 {
+      sib16-r13 : {
+        timeInfo-r11 {
+          timeInfoUTC-r11 123456789,
+          dayLightSavingTime-r11 '00'B,
+          leapSeconds-r11 18,
+          localTimeOffset-r11 0
+        }
+      }
+    }
+  }
+}

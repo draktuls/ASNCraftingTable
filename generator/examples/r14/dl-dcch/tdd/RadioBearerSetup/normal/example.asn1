@@ -1,0 +1,39 @@
+example RadioBearerSetup ::= r3 : {
+  radioBearerSetup-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rab-InformationSetupList {
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '05'H,
+          cn-DomainIdentity ps-domain,
+          re-EstablishmentTimer useT315
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 5,
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat8,
+                transmissionWindowSize tw512,
+                timerRST tr400,
+                max-RST rst8
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery FALSE,
+                receivingWindowSize rw512,
+                dl-RLC-StatusInfo {
+                  missingPDU-Indicator FALSE
+                }
+              }
+            },
+            rb-MappingInfo {
+              { }
+            }
+          }
+        }
+      }
+    },
+    modeSpecificPhysChInfo tdd : NULL
+  }
+}

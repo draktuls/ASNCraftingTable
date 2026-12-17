@@ -1,0 +1,5 @@
+-- Synthetic offline minimal example for PhysicalChannelReconfigurationFailure; opaque NAS/integrity fields are placeholders where applicable.
+-- Selected CHOICE: PhysicalChannelReconfigurationFailure.failureCause -> configurationUnsupported.
+example PhysicalChannelReconfigurationFailure ::= {
+  failureCause configurationUnsupported : NULL
+}

@@ -1,0 +1,29 @@
+value EUTRA-RRC-Definitions.SystemInformation ::= {
+  criticalExtensions systemInformation-r8 : {
+    sib-TypeAndInfo {
+      sib18-v1250 : {
+        commConfig-r12 {
+          commRxPool-r12 {
+            {
+              sc-CP-Len-r12 normal,
+              sc-Period-r12 sf120,
+              sc-TF-ResourceConfig-r12 {
+                prb-Num-r12 50,
+                prb-Start-r12 0,
+                prb-End-r12 0,
+                offsetIndicator-r12 small-r12 : 0,
+                subframeBitmap-r12 bs4-r12 : '0'H
+              },
+              data-CP-Len-r12 normal,
+              dataHoppingConfig-r12 {
+                hoppingParameter-r12 0,
+                numSubbands-r12 ns2,
+                rb-Offset-r12 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

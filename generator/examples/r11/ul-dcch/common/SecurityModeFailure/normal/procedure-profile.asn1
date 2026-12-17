@@ -1,0 +1,5 @@
+-- Reject transaction 1 during an incompatible simultaneous security reconfiguration.
+message PDU-definitions.SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause incompatibleSimultaneousReconfiguration : NULL
+}

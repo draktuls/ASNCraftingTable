@@ -1,0 +1,13 @@
+example MBMSAccessInformation ::= {
+  mbms-ServiceAccessInfoList {
+    {
+      shortTransmissionID 1,
+      accessprobabilityFactor-Idle apf0,
+      mbms-ConnectedModeCountingScope {
+        countingForUraPCH FALSE,
+        countingForCellPCH FALSE,
+        countingForCellFACH FALSE
+      }
+    }
+  }
+}

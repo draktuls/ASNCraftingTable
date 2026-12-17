@@ -1,0 +1,17 @@
+value RNSAP-PDU-Descriptions.RNSAP-PDU ::= initiatingMessage : {
+  procedureID {
+    procedureCode 22,
+    ddMode common
+  },
+  criticality ignore,
+  transactionID shortTransActionId : 1,
+  value RadioLinkReconfigurationCommit: {
+    protocolIEs {
+      {
+        id 8,
+        criticality ignore,
+        value CFN: 0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+value EUTRA-RRC-Definitions.SystemInformationBlockType33-r18 ::= {
+  neighSatelliteInfoList-r18 {
+    {
+      satelliteId-r18 7,
+      ephemerisInfo-r18 stateVectors-r18 : {
+        positionX-r17 12345,
+        positionY-r17 23456,
+        positionZ-r17 34567,
+        velocityVX-r17 12,
+        velocityVY-r17 -7,
+        velocityVZ-r17 3
+      },
+      nta-CommonParameters-r18 {
+        nta-Common-r18 120,
+        nta-CommonDrift-r18 3,
+        nta-CommonDriftVariation-r18 1
+      }
+    }
+  },
+  neighValidityDuration-r18 s40
+}

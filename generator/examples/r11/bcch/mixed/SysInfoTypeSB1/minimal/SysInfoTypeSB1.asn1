@@ -1,0 +1,14 @@
+-- Shared FDD/TDD encoding.
+-- R11 3GPP TS 25.331 V11.18.0 BCCH codec fixture; SysInfoTypeSB1; minimal; fdd.
+message InformationElements.SysInfoTypeSB1 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep4 : 0
+        }
+      }
+    }
+  }
+}
