@@ -80,16 +80,16 @@ int main(void) {
         for release in ('r19', 'r14', 'r11'):
             setup = 'hspa-r11' if release == 'r11' else 'hspa-r12'
             for channel, relative in (
-                ('ccch', f'dl-ccch/fdd/RRCConnectionSetup/normal/{setup}.asn1'),
-                ('dcch', 'dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1'),
-                ('dcch', 'dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1'),
+                ('ccch', f'umts/dl-ccch/fdd/RRCConnectionSetup/normal/{setup}.asn1'),
+                ('dcch', 'umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1'),
+                ('dcch', 'umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1'),
             ):
                 fixture = PRODUCT / 'examples' / release / relative
                 flags = [] if channel == 'dcch' and release == 'r19' else ['--rrc-release', release]
                 raw = subprocess.check_output([str(isolated), channel, str(fixture), *flags, '--format', 'raw'],
                                               cwd=directory, env=env, timeout=60)
                 check_wire(fixture, raw, pdu=True)
-        uplink = PRODUCT / 'examples/r3/ul-dcch/fdd/RRCConnectionSetupComplete/normal/worked.asn1'
+        uplink = PRODUCT / 'examples/r3/umts/ul-dcch/fdd/RRCConnectionSetupComplete/normal/worked.asn1'
         pdu = directory / 'uplink.uper'
         subprocess.run([str(isolated), 'ul-dcch', str(uplink),
                         '-o', str(pdu), '--format', 'raw'], cwd=directory, env=env, check=True, timeout=60)
@@ -115,7 +115,7 @@ int main(void) {
                                  capture_output=True, text=True, check=True, timeout=60)
         assert 'large : 512' in decoded.stdout
         sib = directory / 'information block.asn1'
-        sib.write_text((PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1').read_text())
+        sib.write_text((PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1').read_text())
         bcch_folder = directory / 'BCCH buffers'
         subprocess.run([str(isolated), 'bcch', str(sib), '--start-sfn', '100', '--out-dir', str(bcch_folder)],
                        cwd=directory, env=env, capture_output=True, text=True, check=True, timeout=60)
@@ -125,15 +125,15 @@ int main(void) {
         recovered = directory / 'recovered SIB5.uper'
         subprocess.run([str(isolated), 'bcch-reassemble', str(bcch_folder / 'messages.json'), '-o', str(recovered)],
                        cwd=directory, env=env, capture_output=True, text=True, check=True, timeout=60)
-        check_wire(PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1', recovered.read_bytes())
+        check_wire(PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1', recovered.read_bytes())
         rejected_folder = directory / 'must not exist'
-        oversized = subprocess.run([str(isolated), 'bcch', str(PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/extreme/SysInfoType5.asn1'),
+        oversized = subprocess.run([str(isolated), 'bcch', str(PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/extreme/SysInfoType5.asn1'),
                                     '--out-dir', str(rejected_folder)], cwd=directory, env=env,
                                    capture_output=True, text=True, timeout=60)
         assert oversized.returncode != 0 and 'only 16' in oversized.stderr and not rejected_folder.exists()
         for channel, relative, payload_type in (
-                ('ccch', 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1', 'RRCConnectionSetup'),
-                ('dcch', 'examples/r19/dl-dcch/tdd/RadioBearerSetup/normal/tutorial-rb5.asn1', 'RadioBearerSetup')):
+                ('ccch', 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1', 'RRCConnectionSetup'),
+                ('dcch', 'examples/r19/umts/dl-dcch/tdd/RadioBearerSetup/normal/tutorial-rb5.asn1', 'RadioBearerSetup')):
             original = PRODUCT / relative
             local_source = directory / (payload_type + ' value.asn1')
             local_source.write_bytes(original.read_bytes())
@@ -158,8 +158,8 @@ int main(void) {
                 assert bytes(namespace['message']) == raw_run.stdout
                 assert namespace['message_bits'] == meta['bits']
             bad_out = directory / (channel + ' wrong channel')
-            wrong_source = PRODUCT / ('examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1' if channel == 'ccch'
-                                      else 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1')
+            wrong_source = PRODUCT / ('examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1' if channel == 'ccch'
+                                      else 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1')
             rejected = subprocess.run([str(isolated), channel, str(wrong_source), '--out-dir', str(bad_out)],
                                       cwd=directory, env=env, capture_output=True, text=True, timeout=60)
             assert rejected.returncode != 0 and 'not a payload' in rejected.stderr and not bad_out.exists()
@@ -216,7 +216,7 @@ int main(void) {
                                       '--out-dir', str(rejected_dir)], cwd=directory, env=env,
                                      capture_output=True, text=True, timeout=60)
             assert rejected.returncode != 0 and 'ASCII decimal digits' in rejected.stderr and not rejected_dir.exists()
-        assert setup_source.read_bytes() == (PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_bytes()
+        assert setup_source.read_bytes() == (PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_bytes()
         radio_args = ['--srnc-identity', '1', '--s-rnti', '1', '--c-rnti', '1', '--transaction-id', '0']
         radio_out = directory / 'SRNC and RNTI override'
         subprocess.run([str(isolated), 'ccch', str(setup_source), '--imsi', requested_imsi,
@@ -318,7 +318,7 @@ int main(void) {
         from asn1_value import encode_value
         rejected_transport_cases = 0
         for kind in ('RRCConnectionSetup', 'SysInfoType5'):
-            release_channel = 'r3/dl-ccch' if kind == 'RRCConnectionSetup' else 'r19/bcch'
+            release_channel = 'r3/umts/dl-ccch' if kind == 'RRCConnectionSetup' else 'r19/umts/bcch'
             original = PRODUCT / f'examples/{release_channel}/fdd/{kind}/normal' / (
                 'r3-authored.asn1' if kind == 'RRCConnectionSetup' else 'SysInfoType5.asn1')
             _, obj = parse_value(original.read_text())

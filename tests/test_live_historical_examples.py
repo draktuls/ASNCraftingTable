@@ -8,9 +8,9 @@ from asn1_value import ROOT, parse_value
 from live_coder_codec import decode, edit, encode
 
 CORPORA = {
-    "lte-r11": ROOT / "generator" / "examples" / "lte" / "r11",
-    "nb-iot-r13": ROOT / "generator" / "examples" / "nb-iot" / "r13",
-    "nr-r15": ROOT / "generator" / "examples" / "nr" / "r15",
+    "lte-r11": ROOT / "generator" / "examples" / "r11" / "lte",
+    "nb-iot-r13": ROOT / "generator" / "examples" / "r13" / "nb-iot",
+    "nr-r15": ROOT / "generator" / "examples" / "r15" / "nr",
 }
 
 

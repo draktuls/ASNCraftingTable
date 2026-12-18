@@ -6,9 +6,9 @@ the sizeable generated modules at startup.
 """
 
 SCHEMA_PATHS = {
-    'r3': 'r3', 'r11': 'r11', 'r14': 'r14', 'r19': 'r19',
-    'lte-r11': 'lte/r11', 'lte-r18': 'r18/lte', 'nb-iot-r13': 'nb-iot/r13',
-    'nb-iot-r18': 'r18/nb-iot', 'nr-r15': 'nr/r15', 'nr-r18': 'r18/nr',
+    'r3': 'r3/umts', 'r11': 'r11/umts', 'r14': 'r14/umts', 'r19': 'r19/umts',
+    'lte-r11': 'r11/lte', 'lte-r18': 'r18/lte', 'nb-iot-r13': 'r13/nb-iot',
+    'nb-iot-r18': 'r18/nb-iot', 'nr-r15': 'r15/nr', 'nr-r18': 'r18/nr',
 }
 SCHEMA_LABELS = {
     'r3': 'UMTS Release 3', 'r11': 'UMTS Release 11',

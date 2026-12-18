@@ -30,7 +30,7 @@ class RRCExampleTests(unittest.TestCase):
         indexed = {r['path'] for r in self.examples}
         pdus = {r['pdu_path'] for r in self.examples if 'pdu_path' in r}
         sources = {p.relative_to(PRODUCT).as_posix() for release in SCHEMAS
-                   for p in (PRODUCT / RRC_ROOT / release).rglob('*') if p.is_file()}
+                   for p in (PRODUCT / RRC_ROOT / release / 'umts').rglob('*') if p.is_file()}
         self.assertEqual(len(indexed), len(self.examples))
         self.assertEqual(len(pdus), sum(r['container'] is not None for r in self.examples))
         self.assertFalse(indexed & pdus)
@@ -41,7 +41,7 @@ class RRCExampleTests(unittest.TestCase):
                     for profile in (('normal',) if channel == 'codec' else PROFILES)}
         self.assertEqual(present, expected)
         for row in self.examples:
-            path = RRC_ROOT.joinpath(row['release'], row['channel'], row['duplex'], row['type'],
+            path = RRC_ROOT.joinpath(row['release'], 'umts', row['channel'], row['duplex'], row['type'],
                                      row['profile'], row['variant'] + '.asn1')
             self.assertEqual(row['path'], path.as_posix())
 
@@ -164,7 +164,7 @@ class RRCExampleTests(unittest.TestCase):
         name = 'System-Information-Container'
         row = self.example(type=name, duplex='fdd')
         _, obj = parse_value((PRODUCT / row['path']).read_text(encoding='utf-8'), name)
-        source = PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/extreme/SysInfoType5.asn1'
+        source = PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/extreme/SysInfoType5.asn1'
         large_sib = encode_value(source.read_text())[0]
         self.assertGreater(len(large_sib), 127)
         obj.set_val(dict(obj.get_val(), sysInfoType5=large_sib))

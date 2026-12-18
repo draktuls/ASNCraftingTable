@@ -30,10 +30,11 @@ def build_release(product, release):
     messages = release_messages(release)
     containers = release_containers(release)
     existing_pdus = set()
-    for path in sorted((product / RRC_ROOT / release).rglob('*.asn1')):
+    for path in sorted((product / RRC_ROOT / release / 'umts').rglob('*.asn1')):
         relative = path.relative_to(product)
         try:
-            if len(relative.parts) == 7 and relative.parts[4] == containers.get(relative.parts[2]):
+            if (len(relative.parts) == 8 and relative.parts[2] == 'umts'
+                    and relative.parts[5] == containers.get(relative.parts[3])):
                 existing_pdus.add(relative.as_posix())
                 continue
             row = rrc_example_encoding(product, relative, include_wire=True)

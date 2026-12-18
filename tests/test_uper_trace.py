@@ -29,7 +29,7 @@ class UperTraceTests(unittest.TestCase):
                           fields["NumberOfTransportBlocks.large"]["end"]), (2, 11))
 
     def test_optional_bitmap_exposes_each_presence_bit(self):
-        path = (Path(__file__).resolve().parents[1] / "generator" / "examples" / "r19" /
+        path = (Path(__file__).resolve().parents[1] / "generator" / "examples" / "r19" / "umts" /
                 "dl-dcch" / "fdd" / "RadioBearerSetup" / "normal" / "tutorial-rb5.asn1")
         result = encode(path.read_text(encoding="utf-8"), schema_release="r19")
         flags = [field for field in result["fields"] if field["name"].endswith(" presence")]

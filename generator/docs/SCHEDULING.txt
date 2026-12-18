@@ -45,7 +45,7 @@ segment needs the padding specified by section 12.1 of TS 25.331. It checks the
 The 1.7 FDD plan advances the changed SIB5's reference value tag and the parent
 MIB value tag from 1 to 2. Live system-information modifications still require
 the network's value-tag/modification-time procedure or fresh UE acquisition.
-The ASN.1 files in examples/r19/bcch/ are block payloads. Use
+The ASN.1 files in examples/r19/umts/bcch/ are block payloads. Use
 generator bcch with --schedule to turn one into SystemInformation-BCH or
 SystemInformation2-BCH messages. See BCCH.txt for the 246-bit transport / 31-byte storage distinction.
 

@@ -82,7 +82,7 @@ class RNTITests(unittest.TestCase):
                 self.assertEqual(result['transaction_id'], 0)
 
     def test_full_urnti_components_preservation_and_bit_boundaries(self):
-        text = (PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/minimal/r3-authored.asn1').read_text()
+        text = (PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/minimal/r3-authored.asn1').read_text()
         for srnc, srnti in ((0, 0), (1, 1), (0xABC, 0x54321), (0xFFF, 0xFFFFF)):
             parts, meta = encode_value(text, engine='compare', srnc_identity=srnc, s_rnti=srnti)
             combined, _ = encode_value(text, engine='compare', u_rnti=(srnc << 20) | srnti)
@@ -121,7 +121,7 @@ class RNTITests(unittest.TestCase):
         self.assertTrue(encode_value(text, engine='compare', address_u_rnti=0x00100001)[1]['match'])
 
     def test_wrapping_raw_hex_and_existing_ccch_with_all_overrides(self):
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         expected, _ = encode_value(source.read_text(), engine='compare', imsi='001010123456789', **SETTINGS)
         with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
@@ -138,11 +138,11 @@ class RNTITests(unittest.TestCase):
                 self.assertEqual(unwrap_payload(data, 'ccch')[0], expected)
                 wrapped.append(data)
             self.assertTrue(all(data == wrapped[0] for data in wrapped))
-            existing = PRODUCT / 'examples/r3/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1'
+            existing = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1'
             self.assertEqual(encode_value(existing.read_text(), engine='compare', imsi='001010123456789', **SETTINGS)[0], wrapped[0])
 
     def test_dcch_optional_allocations_and_capitalized_c_rnti(self):
-        source = PRODUCT / 'examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1'
+        source = PRODUCT / 'examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1'
         data, meta, _ = wrap_file(source, 'dcch', u_rnti=0x00100001, c_rnti=1, transaction_id=3)
         self.assertTrue(meta['match'])
         payload, _, _ = unwrap_payload(data, 'dcch')
@@ -154,7 +154,7 @@ class RNTITests(unittest.TestCase):
         self.assertTrue(meta['rnti_fields']['c_rnti'][0].endswith('.new-C-RNTI'))
 
     def test_cli_aliases_edited_recipe_native_frontend_and_invalid_output(self):
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         options = ['--srnc-id', '1', '--s-rnti', '0x1', '--c-rnti', '0001', '--rrc-transaction-id', '0']
         with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()

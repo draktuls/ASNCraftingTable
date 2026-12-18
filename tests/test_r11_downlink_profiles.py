@@ -5,7 +5,7 @@ from asn1_value import ROOT, decode_value, encode_value, parse_value
 from generator_pkg.downlink import wrap_file
 import rrc_r11_ref
 
-PROFILES = ROOT / 'generator/examples/r11/dl-ccch/fdd/RRCConnectionSetup/normal'
+PROFILES = ROOT / 'generator/examples/r11/umts/dl-ccch/fdd/RRCConnectionSetup/normal'
 
 
 def body(value):

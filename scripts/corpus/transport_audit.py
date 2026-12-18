@@ -25,7 +25,7 @@ def main():
         records.append({'path': row['path'], 'type': row['type'], 'bits': meta['bits'],
                         'encoders_match': meta['match'], **meta['transport_config_audit']})
     rejected = []
-    for kind, profile in (('RRCConnectionSetup', 'r3/dl-ccch'), ('SysInfoType5', 'r19/bcch')):
+    for kind, profile in (('RRCConnectionSetup', 'r3/umts/dl-ccch'), ('SysInfoType5', 'r19/umts/bcch')):
         source = PRODUCT / f'examples/{profile}/fdd/{kind}/normal' / (
             'r3-authored.asn1' if kind == 'RRCConnectionSetup' else 'SysInfoType5.asn1')
         _, obj = parse_value(source.read_text())
@@ -44,7 +44,7 @@ def main():
             raise AssertionError(f'{kind} old invalid combination was accepted')
     # The normal SIB5 bytes also cross-decode through the original R99 schema.
     import rrc_r3_ref
-    sib5 = encode_value((PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1').read_text())[0]
+    sib5 = encode_value((PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1').read_text())[0]
     ref = rrc_r3_ref.R3Ref_InformationElements.SysInfoType5
     ref.from_uper(sib5)
     assert ref.to_uper() == sib5

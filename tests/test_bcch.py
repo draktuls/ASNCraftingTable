@@ -32,7 +32,7 @@ class BCCHTests(unittest.TestCase):
                         self.assertEqual(consumed, 246)
 
     def test_normal_sib5_loses_only_outer_per_padding(self):
-        path = ROOT / 'generator/examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1'
+        path = ROOT / 'generator/examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1'
         data, bits, name, _ = load_block(path)
         packets, manifest = wrap_block(data, bits, name, schedule=ROOT / 'generator/reference/r19/bcch/schedules/fdd/schedule.json')
         self.assertEqual((bits, len(packets)), (398, 2))

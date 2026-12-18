@@ -24,7 +24,7 @@
         0,
         2
       ],
-      "source": "examples/r19/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1"
+      "source": "examples/r19/umts/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1"
     },
     {
       "type": "SysInfoTypeSB1",
@@ -34,7 +34,7 @@
         4,
         6
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoTypeSB1/normal/SysInfoTypeSB1.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoTypeSB1/normal/SysInfoTypeSB1.asn1",
       "seg_count": 2,
       "first_sfn": 4,
       "first_start_ms": 40,
@@ -52,7 +52,7 @@
         12,
         14
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoTypeSB2/normal/SysInfoTypeSB2.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoTypeSB2/normal/SysInfoTypeSB2.asn1",
       "seg_count": 2,
       "first_sfn": 12,
       "first_start_ms": 120,
@@ -69,7 +69,7 @@
       "segment_sfn": [
         20
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType1/normal/SysInfoType1.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType1/normal/SysInfoType1.asn1",
       "seg_count": 1,
       "first_sfn": 20,
       "first_start_ms": 200,
@@ -85,7 +85,7 @@
       "segment_sfn": [
         22
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType2/normal/SysInfoType2.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType2/normal/SysInfoType2.asn1",
       "seg_count": 1,
       "first_sfn": 22,
       "first_start_ms": 220,
@@ -101,7 +101,7 @@
       "segment_sfn": [
         28
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType3/normal/SysInfoType3.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType3/normal/SysInfoType3.asn1",
       "seg_count": 1,
       "first_sfn": 28,
       "first_start_ms": 280,
@@ -117,7 +117,7 @@
       "segment_sfn": [
         30
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType4/normal/SysInfoType4.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType4/normal/SysInfoType4.asn1",
       "seg_count": 1,
       "first_sfn": 30,
       "first_start_ms": 300,
@@ -134,7 +134,7 @@
         36,
         38
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1",
       "seg_count": 2,
       "first_sfn": 36,
       "first_start_ms": 360,
@@ -151,7 +151,7 @@
       "segment_sfn": [
         44
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType6/normal/SysInfoType6.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType6/normal/SysInfoType6.asn1",
       "seg_count": 1,
       "first_sfn": 44,
       "first_start_ms": 440,
@@ -167,7 +167,7 @@
       "segment_sfn": [
         46
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType7/normal/SysInfoType7.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType7/normal/SysInfoType7.asn1",
       "seg_count": 1,
       "first_sfn": 46,
       "first_start_ms": 460,
@@ -183,7 +183,7 @@
       "segment_sfn": [
         52
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType11/normal/SysInfoType11.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType11/normal/SysInfoType11.asn1",
       "seg_count": 1,
       "first_sfn": 52,
       "first_start_ms": 520,
@@ -199,7 +199,7 @@
       "segment_sfn": [
         54
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType11bis/normal/SysInfoType11bis.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType11bis/normal/SysInfoType11bis.asn1",
       "seg_count": 1,
       "first_sfn": 54,
       "first_start_ms": 540,
@@ -215,7 +215,7 @@
       "segment_sfn": [
         60
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType11ter/normal/SysInfoType11ter.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType11ter/normal/SysInfoType11ter.asn1",
       "seg_count": 1,
       "first_sfn": 60,
       "first_start_ms": 600,
@@ -231,7 +231,7 @@
       "segment_sfn": [
         62
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType12/normal/SysInfoType12.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType12/normal/SysInfoType12.asn1",
       "seg_count": 1,
       "first_sfn": 62,
       "first_start_ms": 620,
@@ -247,7 +247,7 @@
       "segment_sfn": [
         68
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType13/normal/SysInfoType13.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType13/normal/SysInfoType13.asn1",
       "seg_count": 1,
       "first_sfn": 68,
       "first_start_ms": 680,
@@ -263,7 +263,7 @@
       "segment_sfn": [
         70
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType13-1/normal/SysInfoType13-1.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType13-1/normal/SysInfoType13-1.asn1",
       "seg_count": 1,
       "first_sfn": 70,
       "first_start_ms": 700,
@@ -279,7 +279,7 @@
       "segment_sfn": [
         76
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType13-2/normal/SysInfoType13-2.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType13-2/normal/SysInfoType13-2.asn1",
       "seg_count": 1,
       "first_sfn": 76,
       "first_start_ms": 760,
@@ -295,7 +295,7 @@
       "segment_sfn": [
         78
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType13-3/normal/SysInfoType13-3.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType13-3/normal/SysInfoType13-3.asn1",
       "seg_count": 1,
       "first_sfn": 78,
       "first_start_ms": 780,
@@ -311,7 +311,7 @@
       "segment_sfn": [
         84
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType13-4/normal/SysInfoType13-4.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType13-4/normal/SysInfoType13-4.asn1",
       "seg_count": 1,
       "first_sfn": 84,
       "first_start_ms": 840,
@@ -327,7 +327,7 @@
       "segment_sfn": [
         86
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15/normal/SysInfoType15.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15/normal/SysInfoType15.asn1",
       "seg_count": 1,
       "first_sfn": 86,
       "first_start_ms": 860,
@@ -343,7 +343,7 @@
       "segment_sfn": [
         92
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15bis/normal/SysInfoType15bis.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15bis/normal/SysInfoType15bis.asn1",
       "seg_count": 1,
       "first_sfn": 92,
       "first_start_ms": 920,
@@ -359,7 +359,7 @@
       "segment_sfn": [
         94
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-1/normal/SysInfoType15-1.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-1/normal/SysInfoType15-1.asn1",
       "seg_count": 1,
       "first_sfn": 94,
       "first_start_ms": 940,
@@ -377,7 +377,7 @@
         102,
         108
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-2/normal/SysInfoType15-2.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-2/normal/SysInfoType15-2.asn1",
       "seg_count": 3,
       "first_sfn": 100,
       "first_start_ms": 1000,
@@ -395,7 +395,7 @@
       "segment_sfn": [
         110
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-3/normal/SysInfoType15-3.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-3/normal/SysInfoType15-3.asn1",
       "seg_count": 1,
       "first_sfn": 110,
       "first_start_ms": 1100,
@@ -411,7 +411,7 @@
       "segment_sfn": [
         116
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-4/normal/SysInfoType15-4.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-4/normal/SysInfoType15-4.asn1",
       "seg_count": 1,
       "first_sfn": 116,
       "first_start_ms": 1160,
@@ -427,7 +427,7 @@
       "segment_sfn": [
         118
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-5/normal/SysInfoType15-5.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-5/normal/SysInfoType15-5.asn1",
       "seg_count": 1,
       "first_sfn": 118,
       "first_start_ms": 1180,
@@ -443,7 +443,7 @@
       "segment_sfn": [
         124
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-6/normal/SysInfoType15-6.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-6/normal/SysInfoType15-6.asn1",
       "seg_count": 1,
       "first_sfn": 124,
       "first_start_ms": 1240,
@@ -459,7 +459,7 @@
       "segment_sfn": [
         126
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-7/normal/SysInfoType15-7.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-7/normal/SysInfoType15-7.asn1",
       "seg_count": 1,
       "first_sfn": 126,
       "first_start_ms": 1260,
@@ -475,7 +475,7 @@
       "segment_sfn": [
         132
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType15-8/normal/SysInfoType15-8.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType15-8/normal/SysInfoType15-8.asn1",
       "seg_count": 1,
       "first_sfn": 132,
       "first_start_ms": 1320,
@@ -491,7 +491,7 @@
       "segment_sfn": [
         134
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType16/normal/SysInfoType16.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType16/normal/SysInfoType16.asn1",
       "seg_count": 1,
       "first_sfn": 134,
       "first_start_ms": 1340,
@@ -507,7 +507,7 @@
       "segment_sfn": [
         140
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType18/normal/SysInfoType18.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType18/normal/SysInfoType18.asn1",
       "seg_count": 1,
       "first_sfn": 140,
       "first_start_ms": 1400,
@@ -523,7 +523,7 @@
       "segment_sfn": [
         142
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType19/normal/SysInfoType19.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType19/normal/SysInfoType19.asn1",
       "seg_count": 1,
       "first_sfn": 142,
       "first_start_ms": 1420,
@@ -539,7 +539,7 @@
       "segment_sfn": [
         148
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType20/normal/SysInfoType20.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType20/normal/SysInfoType20.asn1",
       "seg_count": 1,
       "first_sfn": 148,
       "first_start_ms": 1480,
@@ -555,7 +555,7 @@
       "segment_sfn": [
         150
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType21/normal/SysInfoType21.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType21/normal/SysInfoType21.asn1",
       "seg_count": 1,
       "first_sfn": 150,
       "first_start_ms": 1500,
@@ -571,7 +571,7 @@
       "segment_sfn": [
         156
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType22/normal/SysInfoType22.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType22/normal/SysInfoType22.asn1",
       "seg_count": 1,
       "first_sfn": 156,
       "first_start_ms": 1560,
@@ -587,7 +587,7 @@
       "segment_sfn": [
         158
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType23/normal/SysInfoType23.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType23/normal/SysInfoType23.asn1",
       "seg_count": 1,
       "first_sfn": 158,
       "first_start_ms": 1580,
@@ -603,7 +603,7 @@
       "segment_sfn": [
         164
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType24/normal/SysInfoType24.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType24/normal/SysInfoType24.asn1",
       "seg_count": 1,
       "first_sfn": 164,
       "first_start_ms": 1640,
@@ -619,7 +619,7 @@
       "segment_sfn": [
         166
       ],
-      "source": "examples/r19/bcch/fdd/SysInfoType25/normal/SysInfoType25.asn1",
+      "source": "examples/r19/umts/bcch/fdd/SysInfoType25/normal/SysInfoType25.asn1",
       "seg_count": 1,
       "first_sfn": 166,
       "first_start_ms": 1660,

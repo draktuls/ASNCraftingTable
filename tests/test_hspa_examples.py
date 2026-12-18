@@ -11,8 +11,8 @@ from generator_pkg.setup import release_body
 from generator_pkg.transport import walk
 
 
-SETUP = ROOT / 'generator/examples/r19/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1'
-BEARERS = ROOT / 'generator/examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1'
+SETUP = ROOT / 'generator/examples/r19/umts/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1'
+BEARERS = ROOT / 'generator/examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1'
 CS_BEARERS = BEARERS.with_name('hspa-cs-tm.asn1')
 
 

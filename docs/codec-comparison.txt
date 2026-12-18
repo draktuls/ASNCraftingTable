@@ -10,7 +10,7 @@ It accepts one ASN.1 value in the compiled R19 schema. For example:
     blocks NumberOfTransportBlocks ::= large : 512
 
 Encode the editable SIB5 example and require matching PyCrate/asn1c output:
-    .\build\native-win32\asn1_value.exe encode .\generator\examples\r19\bcch\fdd\SysInfoType5\normal\SysInfoType5--codec-sib5.asn1 -o .\build\sib5-from-text.uper --engine compare
+    .\build\native-win32\asn1_value.exe encode .\generator\examples\r19\umts\bcch\fdd\SysInfoType5\normal\SysInfoType5--codec-sib5.asn1 -o .\build\sib5-from-text.uper --engine compare
 
 Decode the bytes back to an ASN.1 value:
     .\build\native-win32\asn1_value.exe decode .\build\sib5-from-text.uper --type SysInfoType5 -o .\build\sib5-roundtrip.asn1

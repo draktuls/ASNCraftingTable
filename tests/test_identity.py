@@ -65,7 +65,7 @@ class IdentityTests(unittest.TestCase):
                 self.assertEqual(bits, result['bits'])
 
     def test_temporary_identity_is_replaced_by_the_imsi_choice(self):
-        text = (PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_text()
+        text = (PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_text()
         _, obj = parse_value(text)
         value = copy.deepcopy(obj.get_val())
         temporary = ('tmsi-and-LAI', {'tmsi': (0xDEADBEEF, 32), 'lai': {
@@ -96,7 +96,7 @@ class IdentityTests(unittest.TestCase):
             self.assertEqual(result['imsi'], IMSI)
 
     def test_asn1_binary_hex_inputs_recompute_lengths_after_override(self):
-        source_text = (PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_text()
+        source_text = (PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1').read_text()
         source, before = encode_value(source_text, engine='compare', imsi='000001')
         expected, after = encode_value(source_text, engine='compare', imsi=IMSI)
         self.assertNotEqual(before['bits'], after['bits'])
@@ -135,7 +135,7 @@ class IdentityTests(unittest.TestCase):
             wrap_payload(b'\0', 'RadioBearerSetup', 'dcch', imsi=IMSI)
 
     def test_cli_encode_ccch_add_srb_and_errors_before_output(self):
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         original = source.read_bytes()
         with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
@@ -153,7 +153,7 @@ class IdentityTests(unittest.TestCase):
             sentinel = folder / 'existing.bin'
             sentinel.write_bytes(b'unchanged')
             for command, path, imsi in [('encode', source, '12345'), ('ccch', source, 'bad'),
-                    ('encode', PRODUCT / 'examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1', IMSI)]:
+                    ('encode', PRODUCT / 'examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1', IMSI)]:
                 out = folder / 'must-not-exist'
                 with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
                     main([command, str(path), '--imsi', imsi, '-o', str(sentinel), '--out-dir', str(out)])
@@ -166,7 +166,7 @@ class IdentityTests(unittest.TestCase):
         native = native_executable('asn1_value')
         if not native.is_file():
             self.skipTest('Build the original C value frontend first')
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
             self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))

@@ -2,18 +2,18 @@ BCCH wrapping and segmentation - ASN Crafting Table 1.0.0
 
 The generator bcch command wraps one information block in one or more BCCH messages.
 
-The generator infers the schema from examples/<release>/bcch/. For a copied
+The generator infers the schema from examples/<release>/umts/bcch/. For a copied
 file or a raw input, pass --schema-release r3, r11, r14 or r19. Use --duplex
 tdd for a TDD schedule. A schedule must match the block and its segment count.
 The supplied acquisition plans describe the corresponding R19 examples.
 
 From this product directory:
     ./generator list --container bcch --release r11 --duplex fdd --profile normal
-    ./generator bcch examples/r3/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output-r3
-    ./generator bcch examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule reference/r19/bcch/schedules/fdd/schedule.json --out-dir output-bcch
+    ./generator bcch examples/r3/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output-r3
+    ./generator bcch examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule reference/r19/bcch/schedules/fdd/schedule.json --out-dir output-bcch
 
 Raw UPER/hex input:
-./generator encode examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format raw -o SysInfoType5.bin
+./generator encode examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format raw -o SysInfoType5.bin
     ./generator bcch SysInfoType5.bin --type SysInfoType5 --start-sfn 100 --out-dir output-bcch
     ./generator bcch input.hex --input-format hex --type SysInfoType5 --bits 398 --sfns 100,102 --out-dir output-bcch
 

@@ -48,7 +48,7 @@ def main():
         relative = f'r3/dl-ccch/wrapped/{row["duplex"]}/{row["profile"]}/{variant}'
         save('ccch', relative, source.read_text(encoding='utf-8'), source=row['path'])
         check_wire(source, bytes.fromhex(entries[-1]['hex']), pdu=True)
-    for source in sorted((PRODUCT / 'examples/r19/dl-dcch').glob('*/*/normal/bundle-*.asn1')):
+    for source in sorted((PRODUCT / 'examples/r19/umts/dl-dcch').glob('*/*/normal/bundle-*.asn1')):
         mode, name = source.parts[-4:-2]
         variant = source.stem.removeprefix('bundle-')
         folder = 'shared' if mode == 'common' else mode

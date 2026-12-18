@@ -33,13 +33,13 @@ Windows. Run from the extracted generator directory.
 
     ./generator --help
     ./generator list --duplex fdd --profile normal
-    ./generator encode examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output
-    ./generator encode examples/r3/dl-ccch/tdd/RRCConnectionSetup/normal/r3-authored.asn1 --format c
+    ./generator encode examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output
+    ./generator encode examples/r3/umts/dl-ccch/tdd/RRCConnectionSetup/normal/r3-authored.asn1 --format c
     ./generator decode output/SysInfoType5.bin --type SysInfoType5 -o decoded.asn1
     ./generator validate --all
-    ./generator bcch examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule reference/r19/bcch/schedules/fdd/schedule.json --out-dir output-bcch
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir output-ccch
-    ./generator dcch examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir output-dcch
+    ./generator bcch examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule reference/r19/bcch/schedules/fdd/schedule.json --out-dir output-bcch
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir output-ccch
+    ./generator dcch examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir output-dcch
 
 Run these commands from this product directory, or use absolute paths.
 generator bcch wraps an information block in one or more BCCH/BCH messages.
@@ -77,8 +77,8 @@ unsigned char and no extra NUL terminator, preserving bytes above 0x7F.
 
 Examples
 
-examples/<release>/bcch/<mode>/<block>/<profile>/<variant>.asn1
-examples/<release>/dl-ccch/<mode>/RRCConnectionSetup/<profile>/<variant>.asn1
+examples/<release>/umts/bcch/<mode>/<block>/<profile>/<variant>.asn1
+examples/<release>/umts/dl-ccch/<mode>/RRCConnectionSetup/<profile>/<variant>.asn1
 
 Releases r3, r11, r14 and r19 use fdd, tdd and mixed modes and minimal,
 normal and extreme profiles. Each includes the SIBs, MIB and scheduling
@@ -120,7 +120,7 @@ are codec references, not claims of valid serving-FDD provisioning.
 
 MIB and time of reception
 
-examples\r19\bcch contains the MasterInformationBlock, SB1/SB2 and
+examples\r19\umts\bcch contains the MasterInformationBlock, SB1/SB2 and
 TDD SB3 values. The corresponding schedule.csv and schedule.json files are
 under reference\r19\bcch\schedules. They advertise every
 active, applicable normal SIB in the catalog without placing more than eight
@@ -153,8 +153,8 @@ add-srb and data-bearer commands and separate RadioBearerSetup examples.
 
 Set the subscriber IMSI
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
-    ./generator encode examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
+    ./generator encode examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
 
 --imsi takes 6..15 ASCII decimal digits, including leading zeros. It sets the
 selected InitialUE-Identity to imsi and leaves the source file intact. It also
@@ -166,7 +166,7 @@ README.md and docs\DOWNLINK.txt for details and metadata fields.
 
 Set SRNC, RNTIs and transaction ID
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Use the C-RNTI actually allocated to the UE. SRNC=1/S-RNTI=1 gives U-RNTI
 0x00100001. The normal template already has those SRNC/S-RNTI values, but uses
@@ -179,7 +179,7 @@ RRC setup release selection
 For a Release 11 UE, use --rrc-release r11 and the setup and bearer inputs
 under examples\r11. See reference\r11\README.md for the commands.
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
 
 The default R3 profile checks each setup against the original R99 schema.
 Use --rrc-release r14 with the inputs in reference\r14\README.md for

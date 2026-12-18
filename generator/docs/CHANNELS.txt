@@ -1,9 +1,9 @@
 RLC, MAC, transport and PHY channel tutorial
 
 Use the normal example as the editable starting point:
-    examples\r3\dl-ccch\fdd\RRCConnectionSetup\normal\r3-authored.asn1
+    examples\r3\umts\dl-ccch\fdd\RRCConnectionSetup\normal\r3-authored.asn1
 or:
-    examples\r3\dl-ccch\tdd\RRCConnectionSetup\normal\r3-authored.asn1
+    examples\r3\umts\dl-ccch\tdd\RRCConnectionSetup\normal\r3-authored.asn1
 
 The normal examples use the r3 branch of RRCConnectionSetup. For FDD HSDPA
 and HSUPA, open ../reference/r19/README.md and select --rrc-release r19 when
@@ -46,7 +46,7 @@ not automatically require a new spreading code or a new timeslot.
 The minimal/normal setup has three SRBs on DCH1. This command adds SRB4 without
 changing transport formats or PHY resources:
 
-    ./generator add-srb examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --id 4 --transport 1 --mode am -o setup-four-srbs.asn1
+    ./generator add-srb examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --id 4 --transport 1 --mode am -o setup-four-srbs.asn1
     ./generator encode setup-four-srbs.asn1 --out-dir output-four-srbs
 
 For TDD use the TDD input and --duplex tdd. Reusing --id replaces that SRB.

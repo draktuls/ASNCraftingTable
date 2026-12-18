@@ -11,7 +11,7 @@ An offline ASN.1 workbench and CLI for cellular radio protocols. The live browse
 
 - The live workbench supports UMTS TS 25.331 Releases '99, 11, 14 and 19 (default 19), LTE Releases 11 and 18, NB-IoT Releases 13 and 18, and 5G NR Releases 15 and 18. R18 is the default for LTE, NB-IoT and NR. The workbench uses PyCrate for these standards.
 - UMTS RRC schemas for the `generator` CLI, including PyCrate and asn1c comparison for supported Release 19 types.
-- Workbench examples for LTE R11, NB-IoT R13 and NR R15 under `generator/examples/{lte/r11,nb-iot/r13,nr/r15}`, plus 520 Release 18 examples under `generator/examples/r18/`.
+- Workbench examples use release-first folders: UMTS R11 is under `generator/examples/r11/umts`, LTE R11 under `generator/examples/r11/lte`, NB-IoT R13 under `generator/examples/r13/nb-iot`, and NR R15 under `generator/examples/r15/nr`. Release 18 examples are under `generator/examples/r18/`.
 - Editable FDD, TDD and mixed examples with minimal, normal and extreme profiles.
 - BCCH scheduling and reassembly, plus CCCH and DCCH channel wrappers.
 - CLI network signalling for RANAP, NBAP, RNSAP, HNBAP and RUA using APER, and MAP/TCAP using BER.
@@ -32,7 +32,7 @@ From the extracted folder, try the CLI. On Windows, use `./generator.exe` in pla
 
 ```sh
 ./generator --help
-./generator encode examples/r19/codec/common/NumberOfTransportBlocks/normal/large.asn1 --engine compare --format hex
+./generator encode examples/r19/umts/codec/common/NumberOfTransportBlocks/normal/large.asn1 --engine compare --format hex
 ```
 
 The example prints `fdc0`. Keep `examples/` and `reference/` beside the executables.

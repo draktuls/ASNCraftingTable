@@ -17,7 +17,7 @@ EXAMPLES = ROOT / 'generator/examples'
 
 class Release11Tests(unittest.TestCase):
     def test_full_capability_information_preserves_embedded_uper(self):
-        source = EXAMPLES / 'r11/ul-dcch/common/UECapabilityInformation/extreme/procedure-profile.asn1'
+        source = EXAMPLES / 'r11/umts/ul-dcch/common/UECapabilityInformation/extreme/procedure-profile.asn1'
         payload, info = encode_value(source.read_text(), engine='compare', rrc_release='r11')
         self.assertTrue(info['match'])
         check_wire(source, payload)
@@ -34,9 +34,9 @@ class Release11Tests(unittest.TestCase):
     def test_setup_and_bearers_decode_in_release_11(self):
         import rrc_r11_ref
         for folder, name, channel, container, bits in (
-            (EXAMPLES / 'r11/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r11.asn1', 'RRCConnectionSetup', 'ccch', 'DL-CCCH-Message', 1365),
-            (EXAMPLES / 'r11/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1', 'RadioBearerSetup', 'dcch', 'DL-DCCH-Message', 379),
-            (EXAMPLES / 'r11/dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1', 'RadioBearerSetup', 'dcch', 'DL-DCCH-Message', 388),
+            (EXAMPLES / 'r11/umts/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r11.asn1', 'RRCConnectionSetup', 'ccch', 'DL-CCCH-Message', 1365),
+            (EXAMPLES / 'r11/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1', 'RadioBearerSetup', 'dcch', 'DL-DCCH-Message', 379),
+            (EXAMPLES / 'r11/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1', 'RadioBearerSetup', 'dcch', 'DL-DCCH-Message', 388),
         ):
             with self.subTest(folder=folder, name=name):
                 data, info, _ = wrap_file(folder, channel, rrc_release='r11')
@@ -51,7 +51,7 @@ class Release11Tests(unittest.TestCase):
     def test_shared_broadcast_vectors(self):
         folder = REFERENCE / 'r19/bcch/hspa'
         for name, subdir in [('SysInfoType5', 'sib5-bcch'), ('MasterInformationBlock', 'mib-bcch')]:
-            source = EXAMPLES / 'r11/bcch/fdd' / name / 'normal' / (name + '--hspa-r11.asn1')
+            source = EXAMPLES / 'r11/umts/bcch/fdd' / name / 'normal' / (name + '--hspa-r11.asn1')
             data, info = encode_value(source.read_text(), engine='compare', rrc_release='r11')
             packets, report = wrap_block(data, info['bits'], name, schedule=folder / 'schedule.json', rrc_release='r11')
             self.assertEqual(report['source_release_audit']['standard'], '3GPP TS 25.331 V11.18.0')
@@ -64,8 +64,8 @@ class Release11Tests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(wire).hexdigest(), expected[subdir])
 
     def test_rejects_newer_critical_extensions_and_enumerators(self):
-        for folder, name, channel in [(EXAMPLES / 'r19/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1', 'RRCConnectionSetup', 'ccch'),
-                                      (EXAMPLES / 'r14/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1', 'RadioBearerSetup', 'dcch')]:
+        for folder, name, channel in [(EXAMPLES / 'r19/umts/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1', 'RRCConnectionSetup', 'ccch'),
+                                      (EXAMPLES / 'r14/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1', 'RadioBearerSetup', 'dcch')]:
             with TemporaryDirectory() as temp:
                 raw = Path(temp) / 'input.uper'
                 release = 'r19' if name == 'RRCConnectionSetup' else None

@@ -5,16 +5,16 @@ Every release in the examples tree includes editable ASN.1 payloads and complete
 Network-interface PDUs for RANAP, NBAP, RNSAP, HNBAP, RUA and MAP/TCAP are under `examples/network/`. [Network signalling examples](network/README.md)
 
 ```text
-examples/<release>/<channel>/<category>/<message-type>/<profile>/<variant>.asn1
-examples/<release>/<channel>/<category>/<container-type>/<profile>/<message-type>--<variant>.asn1
+examples/<release>/umts/<channel>/<category>/<message-type>/<profile>/<variant>.asn1
+examples/<release>/umts/<channel>/<category>/<container-type>/<profile>/<message-type>--<variant>.asn1
 ```
 
 | Release | Air-interface message pairs | Internode message pairs | Transparent messages | Information blocks | Complete ASN.1 PDUs | Reference index |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Release ’99 (`r3`) | 69 | 9 | 3 | [30](../examples/r3/bcch/) | 406 | [Index](r3/rrc/index.json) |
-| Release 11 (`r11`) | 85 | 10 | 4 | [40](../examples/r11/bcch/) | 460 | [Index](r11/rrc/index.json) |
-| Release 14 (`r14`) | 86 | 10 | 4 | [45](../examples/r14/bcch/) | 433 | [Index](r14/rrc/index.json) |
-| Release 19 (`r19`) | 86 | 10 | 4 | [45](../examples/r19/bcch/) | 473 | [Index](r19/rrc/index.json) |
+| Release ’99 (`r3`) | 69 | 9 | 3 | [30](../examples/r3/umts/bcch/) | 406 | [Index](r3/rrc/index.json) |
+| Release 11 (`r11`) | 85 | 10 | 4 | [40](../examples/r11/umts/bcch/) | 460 | [Index](r11/rrc/index.json) |
+| Release 14 (`r14`) | 86 | 10 | 4 | [45](../examples/r14/umts/bcch/) | 433 | [Index](r14/rrc/index.json) |
+| Release 19 (`r19`) | 86 | 10 | 4 | [45](../examples/r19/umts/bcch/) | 473 | [Index](r19/rrc/index.json) |
 
 A message pair is a payload type and its channel or internode envelope. For example, `RadioBearerSetup` has a DL-DCCH form and a target-RNC-to-source-RNC form. Some payload types have a nested CHOICE, including the Release 11 FDD cell update and UE information response. Release ’99 also has an active `SystemInformation-FACH` choice. [3GPP TS 25.331](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1180)
 
@@ -39,8 +39,8 @@ Run the commands from `generator/`.
 Use `--kind container --type DL-DCCH-Message` to select one container type. `encode` returns UPER for the type declared in the file. To extract the inner payload, pass the complete PDU to `unwrap` and specify its channel.
 
 ```text
-./generator encode ./examples/r19/dl-dcch/fdd/DL-DCCH-Message/normal/RadioBearerSetup--am.asn1 --format hex
-./generator unwrap ./examples/r19/dl-dcch/fdd/DL-DCCH-Message/normal/RadioBearerSetup--am.asn1 --channel dl-dcch --format hex
+./generator encode ./examples/r19/umts/dl-dcch/fdd/DL-DCCH-Message/normal/RadioBearerSetup--am.asn1 --format hex
+./generator unwrap ./examples/r19/umts/dl-dcch/fdd/DL-DCCH-Message/normal/RadioBearerSetup--am.asn1 --channel dl-dcch --format hex
 ```
 
 The generator infers the schema from a path in `examples/`. Use `--schema-release` for copied files and when decoding raw UPER. Use the channel or internode name as the command to wrap a payload. The historical schemas use PyCrate. Release 19 also compares against asn1c.

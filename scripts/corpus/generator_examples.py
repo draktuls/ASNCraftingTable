@@ -25,11 +25,13 @@ def profile_path(type_name, duplex, profile, suffix=''):
     stem = type_name if channel == 'bcch' else 'r3-authored'
     if type_name == 'DL-CCCH-Message':
         stem = 'RRCConnectionSetup--' + stem
-    return Path('examples') / release / channel / duplex / type_name / profile / (stem + suffix + '.asn1')
+    return Path('examples') / release / 'umts' / channel / duplex / type_name / profile / (stem + suffix + '.asn1')
 
 
 def reference_source(relative):
-    _, release, channel, duplex, name, profile, filename = relative.parts
+    _, release, standard, channel, duplex, name, profile, filename = relative.parts
+    if standard != 'umts':
+        raise ValueError(f'Unexpected standard in UMTS corpus path: {relative}')
     if channel == 'dl-dcch':
         return Path('reference/r19/dl-dcch/tutorial') / f'RadioBearerSetup-RB5-{duplex}.asn1'
     suffix = Path(filename).stem.split('r3-authored')[-1] if channel == 'dl-ccch' else Path(filename).stem[len(name):]
@@ -179,7 +181,7 @@ def main():
     for duplex in ('fdd', 'tdd'):
         value = data_bearer(duplex=duplex)
         save('RadioBearerSetup', 'PDU-definitions', value, 'tutorial', duplex,
-             Path(f'examples/r19/dl-dcch/{duplex}/RadioBearerSetup/normal/tutorial-rb5.asn1'))
+             Path(f'examples/r19/umts/dl-dcch/{duplex}/RadioBearerSetup/normal/tutorial-rb5.asn1'))
     catalog = {'product': PRODUCT_NAME, 'version': VERSION, 'specification': '3GPP TS 25.331 V19.0.1',
                'provenance': json.loads((ROOT / 'build/provenance.json').read_text()),
                'profiles': {'minimal': 'Mandatory fields, smallest constrained values; explicit RRC channel recipes.',

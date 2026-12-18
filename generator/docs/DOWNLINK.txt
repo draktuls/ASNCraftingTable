@@ -2,10 +2,10 @@ Downlink CCCH and DCCH wrappers - ASN Crafting Table 1.0.0
 
 Run from the generator directory, or use absolute input/output paths:
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir output-ccch
-    ./generator ccch examples/r3/dl-ccch/tdd/RRCConnectionSetup/extreme/r3-authored.asn1 --format c
-    ./generator dcch examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir output-dcch
-    ./generator dcch examples/r19/dl-dcch/tdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --format python-bytes
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir output-ccch
+    ./generator ccch examples/r3/umts/dl-ccch/tdd/RRCConnectionSetup/extreme/r3-authored.asn1 --format c
+    ./generator dcch examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir output-dcch
+    ./generator dcch examples/r19/umts/dl-dcch/tdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --format python-bytes
 
 The generator executable includes Python, PyCrate, the ASN.1 schemas and the
 asn1c reference codec.
@@ -22,7 +22,7 @@ wrong logical channel, or supplying an already wrapped message, is rejected.
 Use a typed ASN.1 value assignment, or --type for a bare ASN.1 value. Binary
 and hexadecimal UPER payloads are accepted too:
 
-./generator encode examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --format raw -o RRCConnectionSetup.bin
+./generator encode examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --format raw -o RRCConnectionSetup.bin
     ./generator ccch RRCConnectionSetup.bin --type RRCConnectionSetup --out-dir output-ccch
     ./generator dcch payload.hex --type RadioBearerSetup --input-format hex --out-dir output-dcch
 
@@ -34,9 +34,9 @@ decoded R19 value. Inputs must contain exactly one canonical UPER value.
 
 Set the subscriber IMSI
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
-    ./generator encode examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
-    ./generator encode examples/r3/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1 --imsi 001010123456789 --out-dir output-existing-ccch
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
+    ./generator encode examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
+    ./generator encode examples/r3/umts/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1 --imsi 001010123456789 --out-dir output-existing-ccch
 
 --imsi takes 6..15 ASCII decimal digits and preserves leading zeros. It selects
 InitialUE-Identity.imsi in the actual message, replacing any previous initial
@@ -65,7 +65,7 @@ https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/14.07.00_60/ts_123003v
 
 Set SRNC, RNTIs and transaction ID
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Use the allocated C-RNTI. --srnc-identity / --srnc-id (12 bits) and --s-rnti
 (20 bits) set new-U-RNTI. Alternatively use --u-rnti (32 bits); for SRNC=1 and
@@ -130,12 +130,12 @@ The recovered bytes/meaningful lengths equal those of the original payload.
 
 Examples and validation
 
-examples/r3/dl-ccch contains the minimal/normal/extreme RRCConnectionSetup
+examples/r3/umts/dl-ccch contains the minimal/normal/extreme RRCConnectionSetup
 R3 recipes for FDD, TDD and mixed. The mixed
 policy remains paired FDD/TDD where mode CHOICEs are exclusive. These wrappers
 also match the pre-existing DL-CCCH catalog reference bytes exactly.
 
-examples/r19/dl-dcch contains RadioBearerSetup for AM/UM/TM RLC in FDD/TDD,
+examples/r19/umts/dl-dcch contains RadioBearerSetup for AM/UM/TM RLC in FDD/TDD,
 and mode-independent DownlinkDirectTransfer samples for CS/PS domains. The
 NAS bytes are illustrative opaque data, not a complete NAS attach procedure.
 build/generated/reference/downlink-index.json locates all bundles. build/generated/docs/DOWNLINK-VALIDATION.json records independent

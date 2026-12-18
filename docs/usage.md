@@ -4,7 +4,7 @@ ASN Crafting Table has a multistandard live workbench and a UMTS-specific `gener
 
 ## Use the multistandard live workbench
 
-Start `ASN-Crafting-Table` as described below. In either session choose a Standard and Release, then enter an ASN.1 assignment or select a type and enter its value. Type search and examples follow that session's schema. LTE Release 11, NB-IoT Release 13 and NR Release 15 examples are under `examples/lte/r11`, `examples/nb-iot/r13` and `examples/nr/r15`. Release 18 examples are under `examples/r18/lte`, `examples/r18/nb-iot` and `examples/r18/nr`, in addition to UMTS examples. Automatic field differences are available when both sessions use the same schema, module and type.
+Start `ASN-Crafting-Table` as described below. In either session choose a Standard and Release, then enter an ASN.1 assignment or select a type and enter its value. Type search and examples follow that session's schema. LTE Release 11, NB-IoT Release 13 and NR Release 15 examples are under `examples/r11/lte`, `examples/r13/nb-iot` and `examples/r15/nr`. Release 18 examples are under `examples/r18/lte`, `examples/r18/nb-iot` and `examples/r18/nr`, in addition to UMTS examples. Automatic field differences are available when both sessions use the same schema, module and type.
 
 ## Install the portable release
 
@@ -47,7 +47,7 @@ The commands below work in both shells. The extracted release folder contains `g
 The shipped input declares one ASN.1 value and its type.
 
 ```text
-./generator encode examples/r19/codec/common/NumberOfTransportBlocks/normal/large.asn1 --out-dir output/blocks --format hex
+./generator encode examples/r19/umts/codec/common/NumberOfTransportBlocks/normal/large.asn1 --out-dir output/blocks --format hex
 ./generator decode output/blocks/transport-blocks.bin --type NumberOfTransportBlocks
 ```
 
@@ -64,7 +64,7 @@ Use `-o` to save binary data directly. Include the meaningful bit count when pas
 
 ## Work with a message from the catalog
 
-Copy `examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1` to `my-sib5.asn1` in the current directory.
+Copy `examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1` to `my-sib5.asn1` in the current directory.
 
 ```text
 ./generator list --duplex fdd --profile normal
@@ -84,13 +84,13 @@ Use `list --protocol all --profile normal` to browse network signalling examples
 These examples use the shipped normal FDD schedule and payloads.
 
 ```text
-./generator bcch ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/bcch
+./generator bcch ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/bcch
 ./generator bcch-reassemble ./output/bcch/messages.json -o ./output/recovered-sib5.uper
 
-./generator ccch ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir ./output/ccch
+./generator ccch ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir ./output/ccch
 ./generator downlink-unwrap ./output/ccch/DL-CCCH-Message.bin --channel ccch --out-dir ./output/setup
 
-./generator dcch ./examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir ./output/dcch
+./generator dcch ./examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir ./output/dcch
 ./generator downlink-unwrap ./output/dcch/DL-DCCH-Message.bin --channel dcch --out-dir ./output/bearer
 ```
 
@@ -107,9 +107,9 @@ For enhanced downlink access on CCCH, the [common HS-DSCH broadcast example](../
 The [FDD HSPA configuration](../generator/reference/r19/README.md) includes an initial connection setup with uplink E-DCH and downlink HS-DSCH, a packet-switched bearer setup for UM and AM traffic, and a circuit-switched bearer setup for TM traffic. To encode the three channel PDUs from the portable directory, run
 
 ```text
-./generator ccch ./examples/r19/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1 --rrc-release r19 --out-dir ./output/hspa-setup
-./generator dcch ./examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1 --out-dir ./output/hspa-bearers
-./generator dcch ./examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1 --out-dir ./output/tm-bearer
+./generator ccch ./examples/r19/umts/dl-ccch/fdd/RRCConnectionSetup/normal/hspa-r12.asn1 --rrc-release r19 --out-dir ./output/hspa-setup
+./generator dcch ./examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1 --out-dir ./output/hspa-bearers
+./generator dcch ./examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-cs-tm.asn1 --out-dir ./output/tm-bearer
 ```
 
 ### Messages after connection setup
@@ -117,7 +117,7 @@ The [FDD HSPA configuration](../generator/reference/r19/README.md) includes an i
 Use `ccch` for the network's `RRCConnectionSetup`, `dcch` for subsequent network commands, and `ul-dcch` for dedicated messages from the UE. The [Release ’99](../generator/reference/r3/README.md) and [Release 11](../generator/reference/r11/README.md#bearer-reconfiguration-and-nas-transfer) examples include editable ASN.1 payloads and PDUs for bearer reconfiguration and pre-Security Mode NAS transfers. To wrap and extract the UE's setup completion from the portable directory, run
 
 ```text
-./generator ul-dcch examples/r3/ul-dcch/fdd/RRCConnectionSetupComplete/normal/worked.asn1 --out-dir output/uplink --format hex
+./generator ul-dcch examples/r3/umts/ul-dcch/fdd/RRCConnectionSetupComplete/normal/worked.asn1 --out-dir output/uplink --format hex
 ./generator unwrap output/uplink/UL-DCCH-Message.bin --channel ul-dcch -o output/recovered-complete.uper --format raw
 ```
 

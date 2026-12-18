@@ -90,10 +90,10 @@ class LiveCodecTests(unittest.TestCase):
 
     def test_round_trips_independent_vectors_for_supported_releases(self):
         vectors = {
-            "r3": ("ul-dcch/common/UplinkDirectTransfer/normal/procedure.asn1", "UplinkDirectTransfer"),
-            "r11": ("ul-dcch/common/UplinkDirectTransfer/normal/authentication.asn1", "UplinkDirectTransfer"),
-            "r14": ("dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1", "RadioBearerSetup"),
-            "r19": ("dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1", "RadioBearerSetup"),
+            "r3": ("umts/ul-dcch/common/UplinkDirectTransfer/normal/procedure.asn1", "UplinkDirectTransfer"),
+            "r11": ("umts/ul-dcch/common/UplinkDirectTransfer/normal/authentication.asn1", "UplinkDirectTransfer"),
+            "r14": ("umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1", "RadioBearerSetup"),
+            "r19": ("umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1", "RadioBearerSetup"),
         }
         for release, (relative_path, type_name) in vectors.items():
             with self.subTest(release=release):
@@ -165,7 +165,7 @@ class LiveCodecTests(unittest.TestCase):
                          fields["NumberOfTransportBlocks.one"]["end"])
 
     def test_optional_presence_and_distinct_nested_list_values_have_exact_ranges(self):
-        path = ROOT / "generator" / "examples" / "r14" / "dl-dcch" / "fdd" / "RadioBearerSetup" / "normal" / "hspa-ps.asn1"
+        path = ROOT / "generator" / "examples" / "r14" / "umts" / "dl-dcch" / "fdd" / "RadioBearerSetup" / "normal" / "hspa-ps.asn1"
         result = encode(path.read_text(encoding="utf-8"), schema_release="r14")
         by_path = {field["path"]: field for field in result["fields"]}
         identity_fields = [field for field in result["fields"]

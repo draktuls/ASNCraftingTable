@@ -18,7 +18,7 @@ PRODUCT = ROOT / 'generator'
 class DownlinkTests(unittest.TestCase):
     def test_ul_dcch_round_trip_and_direction(self):
         name = 'SecurityModeComplete'
-        source = PRODUCT / 'examples/r3/ul-dcch/common/SecurityModeComplete/normal/procedure.asn1'
+        source = PRODUCT / 'examples/r3/umts/ul-dcch/common/SecurityModeComplete/normal/procedure.asn1'
         pdu, meta, _ = wrap_file(source, 'ul-dcch', integrity_mac=b'\x55\x66\x77\x88',
                                  integrity_sequence=0)
         check_wire(source, pdu, pdu=True)
@@ -29,7 +29,7 @@ class DownlinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not a payload of DL-DCCH-Message'):
             wrap_file(source, 'dcch')
         with self.assertRaisesRegex(ValueError, 'not a payload of UL-DCCH-Message'):
-            wrap_file(PRODUCT / 'examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1', 'ul-dcch')
+            wrap_file(PRODUCT / 'examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1', 'ul-dcch')
 
     def cross_decode(self, data, result):
         der, bits = Bridge(fixed=True).decode(result['type'], data)
@@ -77,7 +77,7 @@ class DownlinkTests(unittest.TestCase):
                     self.cross_decode(data, result)
 
     def test_raw_hex_asn1_inputs_and_all_exported_forms(self):
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         expected, meta, _ = wrap_file(source, 'ccch')
         with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp)
@@ -127,7 +127,7 @@ class DownlinkTests(unittest.TestCase):
                 unwrap_payload(data, channel)
 
     def test_incorrect_bits_padding_and_integrity_fail_before_writing(self):
-        source = PRODUCT / 'examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
+        source = PRODUCT / 'examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1'
         payload, meta = encode_value("v DownlinkDirectTransfer ::= r3 : { downlinkDirectTransfer-r3 { rrc-TransactionIdentifier 2, cn-DomainIdentity ps-domain, nas-Message '0080FF'H } }", engine='compare')
         self.assertNotEqual(meta['padding_bits'], 0)
         for data, bits in [(payload, meta['bits'] + 1), (payload + b'\0', None),

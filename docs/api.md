@@ -2,7 +2,7 @@
 
 ## Live workbench HTTP API
 
-The browser workbench and its local JSON API support `schema_release='r3'`, `'r11'`, `'r14'`, `'r19'`, `'lte-r11'`, `'lte-r18'`, `'nb-iot-r13'`, `'nb-iot-r18'`, `'nr-r15'` and `'nr-r18'`. The live workbench uses PyCrate for these schemas. The separate `generator` RRC CLI and native asn1c comparison remain UMTS-specific. The workbench defaults to UMTS R19, and each other standard defaults to R18. Each session independently selects Standard and Release. Older schema examples are under `examples/lte/r11`, `examples/nb-iot/r13` and `examples/nr/r15`. Release 18 examples are under `examples/r18/{lte,nb-iot,nr}`.
+The browser workbench and its local JSON API support `schema_release='r3'`, `'r11'`, `'r14'`, `'r19'`, `'lte-r11'`, `'lte-r18'`, `'nb-iot-r13'`, `'nb-iot-r18'`, `'nr-r15'` and `'nr-r18'`. The live workbench uses PyCrate for these schemas. The separate `generator` RRC CLI and native asn1c comparison remain UMTS-specific. The workbench defaults to UMTS R19, and each other standard defaults to R18. Each session independently selects Standard and Release. Examples are organized by release and then standard: UMTS R11 is under `examples/r11/umts`, LTE R11 under `examples/r11/lte`, NB-IoT R13 under `examples/r13/nb-iot`, and NR R15 under `examples/r15/nr`. Release 18 examples are under `examples/r18/lte`, `examples/r18/nb-iot` and `examples/r18/nr`.
 
 The live server exposes `GET /api/types?schema_release=lte-r11`, `GET /api/examples?schema_release=nr-r18` and `POST /api/encode`. Start the workbench on its default loopback address, then run:
 
@@ -104,13 +104,13 @@ On failure, `subprocess.run(..., check=True)` raises `CalledProcessError`. Inspe
 
 ## SIB5 round trip
 
-Run this example from a prepared source checkout with `src` on the Python import path. It reads the [SIB5 input](../generator/examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5--codec-sib5.asn1), then checks the PyCrate round trip.
+Run this example from a prepared source checkout with `src` on the Python import path. It reads the [SIB5 input](../generator/examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5--codec-sib5.asn1), then checks the PyCrate round trip.
 
 ```python
 from pathlib import Path
 from asn1_value import decode_value, encode_value
 
-source = Path("generator/examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5--codec-sib5.asn1")
+source = Path("generator/examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5--codec-sib5.asn1")
 payload, meta = encode_value(source.read_text(encoding="utf-8"), type_name="SysInfoType5")
 decoded = decode_value(payload, meta["type"], module=meta["module"])
 recovered, recovered_meta = encode_value(decoded)

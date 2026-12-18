@@ -1,9 +1,9 @@
 # UMTS Release 19 RRC examples
 
-Each of the 86 active air-interface message pairs in the pinned schema has a `minimal`, `normal`, and `extreme` example. The corpus covers 12 logical-channel containers, ten internode message pairs, and four standalone messages. Browse the [editable information blocks](../../../examples/r19/bcch/) and [reference schedules](../bcch/schedules/). [All supported releases](../../README.md) · [3GPP TS 25.331 V19.0.1](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1180)
+Each of the 86 active air-interface message pairs in the pinned schema has a `minimal`, `normal`, and `extreme` example. The corpus covers 12 logical-channel containers, ten internode message pairs, and four standalone messages. Browse the [editable information blocks](../../../examples/r19/umts/bcch/) and [reference schedules](../bcch/schedules/). [All supported releases](../../README.md) · [3GPP TS 25.331 V19.0.1](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=1180)
 
 ```text
-examples/r19/<container>/<category>/<ASN.1 message type>/<profile>/<variant>.asn1
+examples/r19/umts/<container>/<category>/<ASN.1 message type>/<profile>/<variant>.asn1
 ```
 
 `common` groups profiles usable across duplex modes at the message-family level. `fdd` and `tdd` group profiles for a specific serving mode. `mixed` covers paired radio modes and inter-RAT measurements or mobility. Additional mode-specific variants sit under the profile they exercise.
@@ -20,16 +20,16 @@ These are messages to explore in the generator once a connection and core-networ
 
 | Procedure | Downlink | Uplink |
 | --- | --- | --- |
-| Access-stratum security | [SecurityModeCommand](../../../examples/r19/dl-dcch/common/SecurityModeCommand/normal/) | [SecurityModeComplete](../../../examples/r19/ul-dcch/common/SecurityModeComplete/normal/), [SecurityModeFailure](../../../examples/r19/ul-dcch/common/SecurityModeFailure/normal/) |
-| UE capability | [UECapabilityEnquiry](../../../examples/r19/dl-dcch/common/UECapabilityEnquiry/normal/) | [UECapabilityInformation](../../../examples/r19/ul-dcch/common/UECapabilityInformation/normal/) |
-| Measurements | [FDD MeasurementControl](../../../examples/r19/dl-dcch/fdd/MeasurementControl/) | [MeasurementReport](../../../examples/r19/ul-dcch/common/MeasurementReport/), [MeasurementControlFailure](../../../examples/r19/ul-dcch/common/MeasurementControlFailure/) |
-| TDD pathloss measurement | [MeasurementControl](../../../examples/r19/dl-dcch/tdd/MeasurementControl/normal/) | [MeasurementReport](../../../examples/r19/ul-dcch/tdd/MeasurementReport/normal/) |
-| Bearer counter check | [CounterCheck](../../../examples/r19/dl-dcch/common/CounterCheck/normal/paired.asn1) | [Matching and differing counter responses](../../../examples/r19/ul-dcch/common/CounterCheckResponse/normal/) |
-| Radio-link recovery over CCCH | [CellUpdateConfirm-CCCH](../../../examples/r19/dl-ccch/fdd/CellUpdateConfirm-CCCH/normal/radiolink-failure.asn1) | [CellUpdate](../../../examples/r19/ul-ccch/common/CellUpdate/normal/radiolink-failure.asn1) |
-| Bearer setup, reconfiguration, and release | [FDD RadioBearerSetup](../../../examples/r19/dl-dcch/fdd/RadioBearerSetup/), [RadioBearerReconfiguration](../../../examples/r19/dl-dcch/fdd/RadioBearerReconfiguration/), [RadioBearerRelease](../../../examples/r19/dl-dcch/fdd/RadioBearerRelease/) | The `Complete` and `Failure` examples in [UL-DCCH](../../../examples/r19/ul-dcch/common/) |
-| FDD active set update | [ActiveSetUpdate](../../../examples/r19/dl-dcch/fdd/ActiveSetUpdate/normal/) | [ActiveSetUpdateComplete](../../../examples/r19/ul-dcch/fdd/ActiveSetUpdateComplete/normal/), [ActiveSetUpdateFailure](../../../examples/r19/ul-dcch/fdd/ActiveSetUpdateFailure/normal/) |
-| UE diagnostics | [UEInformationRequest](../../../examples/r19/dl-dcch/common/UEInformationRequest/normal/) | [UEInformationResponse](../../../examples/r19/ul-dcch/common/UEInformationResponse/normal/) |
-| Connection release | [RRCConnectionRelease](../../../examples/r19/dl-dcch/common/RRCConnectionRelease/normal/) | [RRCConnectionReleaseComplete](../../../examples/r19/ul-dcch/common/RRCConnectionReleaseComplete/normal/) |
+| Access-stratum security | [SecurityModeCommand](../../../examples/r19/umts/dl-dcch/common/SecurityModeCommand/normal/) | [SecurityModeComplete](../../../examples/r19/umts/ul-dcch/common/SecurityModeComplete/normal/), [SecurityModeFailure](../../../examples/r19/umts/ul-dcch/common/SecurityModeFailure/normal/) |
+| UE capability | [UECapabilityEnquiry](../../../examples/r19/umts/dl-dcch/common/UECapabilityEnquiry/normal/) | [UECapabilityInformation](../../../examples/r19/umts/ul-dcch/common/UECapabilityInformation/normal/) |
+| Measurements | [FDD MeasurementControl](../../../examples/r19/umts/dl-dcch/fdd/MeasurementControl/) | [MeasurementReport](../../../examples/r19/umts/ul-dcch/common/MeasurementReport/), [MeasurementControlFailure](../../../examples/r19/umts/ul-dcch/common/MeasurementControlFailure/) |
+| TDD pathloss measurement | [MeasurementControl](../../../examples/r19/umts/dl-dcch/tdd/MeasurementControl/normal/) | [MeasurementReport](../../../examples/r19/umts/ul-dcch/tdd/MeasurementReport/normal/) |
+| Bearer counter check | [CounterCheck](../../../examples/r19/umts/dl-dcch/common/CounterCheck/normal/paired.asn1) | [Matching and differing counter responses](../../../examples/r19/umts/ul-dcch/common/CounterCheckResponse/normal/) |
+| Radio-link recovery over CCCH | [CellUpdateConfirm-CCCH](../../../examples/r19/umts/dl-ccch/fdd/CellUpdateConfirm-CCCH/normal/radiolink-failure.asn1) | [CellUpdate](../../../examples/r19/umts/ul-ccch/common/CellUpdate/normal/radiolink-failure.asn1) |
+| Bearer setup, reconfiguration, and release | [FDD RadioBearerSetup](../../../examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/), [RadioBearerReconfiguration](../../../examples/r19/umts/dl-dcch/fdd/RadioBearerReconfiguration/), [RadioBearerRelease](../../../examples/r19/umts/dl-dcch/fdd/RadioBearerRelease/) | The `Complete` and `Failure` examples in [UL-DCCH](../../../examples/r19/umts/ul-dcch/common/) |
+| FDD active set update | [ActiveSetUpdate](../../../examples/r19/umts/dl-dcch/fdd/ActiveSetUpdate/normal/) | [ActiveSetUpdateComplete](../../../examples/r19/umts/ul-dcch/fdd/ActiveSetUpdateComplete/normal/), [ActiveSetUpdateFailure](../../../examples/r19/umts/ul-dcch/fdd/ActiveSetUpdateFailure/normal/) |
+| UE diagnostics | [UEInformationRequest](../../../examples/r19/umts/dl-dcch/common/UEInformationRequest/normal/) | [UEInformationResponse](../../../examples/r19/umts/ul-dcch/common/UEInformationResponse/normal/) |
+| Connection release | [RRCConnectionRelease](../../../examples/r19/umts/dl-dcch/common/RRCConnectionRelease/normal/) | [RRCConnectionReleaseComplete](../../../examples/r19/umts/ul-dcch/common/RRCConnectionReleaseComplete/normal/) |
 
 Success and failure responses are alternatives. FDD and TDD channel resources, RLC AM/UM/TM setup, release extensions, broadcast segmentation, and nested message choices receive their own representative coverage. The FDD measurement profiles include periodic RSCP and event 1d reports with a shared measurement identity. For a copied HSPA connection setup, pass `--rrc-release r19` when encoding or wrapping it.
 
@@ -49,7 +49,7 @@ Run the commands from `generator/`.
 Use `encode` for the standalone value and the channel name as a command to produce a complete PDU. Pass the channel to `unwrap` to recover the standalone value. The shorter `ccch` and `dcch` commands are aliases for `dl-ccch` and `dl-dcch`. The `bcch-bch` and `bcch-bch2` commands wrap an already structured `SystemInformation` message. Use `bcch` to segment a SIB using its schedule.
 
 ```text
-./generator ul-ccch examples/r19/ul-ccch/fdd/CellUpdateFDD-r11/normal/default.asn1 --out-dir output/cell-update
+./generator ul-ccch examples/r19/umts/ul-ccch/fdd/CellUpdateFDD-r11/normal/default.asn1 --out-dir output/cell-update
 ./generator unwrap output/cell-update/UL-CCCH-Message.bin --channel ul-ccch --format hex
 ```
 

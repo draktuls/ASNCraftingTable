@@ -1,6 +1,6 @@
 # ASN Crafting Table 1.0.0
 
-Encode UMTS ASN.1 message values into UPER bytes and wrap or unwrap channel and internode containers. The RRC generator supports the pinned Release '99, 11, 14 and 19 schemas, with asn1c comparison for supported Release 19 types. The CLI also supports network signalling. The separate two-session browser workbench uses PyCrate for LTE R11/R18, NB-IoT R13/R18 and 5G NR R15/R18. Workbench examples are packaged under `examples/{lte/r11,nb-iot/r13,nr/r15}` and `examples/r18/{lte,nb-iot,nr}`.
+Encode UMTS ASN.1 message values into UPER bytes and wrap or unwrap channel and internode containers. The RRC generator supports the pinned Release '99, 11, 14 and 19 schemas, with asn1c comparison for supported Release 19 types. The CLI also supports network signalling. The separate two-session browser workbench uses PyCrate for LTE R11/R18, NB-IoT R13/R18 and 5G NR R15/R18. Workbench examples are packaged under `examples/{r11/lte,r13/nb-iot,r15/nr}` and `examples/r18/{lte,nb-iot,nr}`.
 
 ## Start here
 
@@ -19,7 +19,7 @@ Every command in this guide runs from that directory in PowerShell or a Linux sh
 ```text
 ./generator --help
 ./generator --version
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir ./output/sib5 --name sib5
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir ./output/sib5 --name sib5
 ```
 
 Open `output/sib5`. It contains the same encoded buffer in every requested representation. The command compares both UPER encoders by default; its metadata contains `"match": true` on success. An error returns a nonzero exit code.
@@ -63,12 +63,12 @@ For this value both encoders produce hex `fdc0`, with 11 meaningful bits and fiv
 A value assignment declares its type. A bare value such as `large : 512` needs `--type NumberOfTransportBlocks`. `--module` selects the ASN.1 module if a type name is ambiguous.
 
 ```text
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format hex
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format c --name sib5
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format char
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format python-list
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format python-bytes
-./generator encode ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 -o ./sib5.uper --format hex
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format hex
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format c --name sib5
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format char
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format python-list
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format python-bytes
+./generator encode ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 -o ./sib5.uper --format hex
 ```
 
 `--format all` is the default and prints every text format. `--out-dir` creates its directory and writes all seven files using the input filename stem:
@@ -118,7 +118,7 @@ Raw UPER does not identify its ASN.1 type. Supply the type of the actual bytes, 
 
 ```text
 ./generator decode ./output/sib5/SysInfoType5.bin --type SysInfoType5 -o ./output/sib5/decoded.asn1
-./generator validate ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1
+./generator validate ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1
 ./generator validate --all
 ```
 
@@ -132,12 +132,12 @@ Raw UPER does not identify its ASN.1 type. Supply the type of the actual bytes, 
 ./generator list --duplex mixed --profile extreme --json
 ```
 
-Every release uses `examples/<release>/<channel>/<fdd|tdd|mixed>/<type>/<minimal|normal|extreme>/<variant>.asn1` for information blocks and RRC connections. Browse [R3](examples/r3/), [R11](examples/r11/), [R14](examples/r14/) or [R19](examples/r19/). Use `bcch` for standalone SIBs, the MIB and scheduling blocks. Use `dl-ccch` for connection setup and its outer PDU. Schema additions appear from the first supported release that defines them.
+Every release uses `examples/<release>/umts/<channel>/<fdd|tdd|mixed>/<type>/<minimal|normal|extreme>/<variant>.asn1` for information blocks and RRC connections. Browse [R3](examples/r3/umts/), [R11](examples/r11/umts/), [R14](examples/r14/umts/) or [R19](examples/r19/umts/). Use `bcch` for standalone SIBs, the MIB and scheduling blocks. Use `dl-ccch` for connection setup and its outer PDU. Schema additions appear from the first supported release that defines them.
 
 ```text
 ./generator list --release r11 --container bcch --duplex mixed --profile normal
-./generator encode examples/r3/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output/r3
-./generator bcch examples/r14/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output/r14
+./generator encode examples/r3/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output/r3
+./generator bcch examples/r14/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --out-dir output/r14
 ```
 
 - **Minimal:** mandatory fields with small values and list lengths; RRC setup retains an explicit channel configuration.
@@ -151,8 +151,8 @@ FDD and TDD are exclusive in some CHOICEs, so `mixed` contains a shared value wh
 Use a block payload as input, and a matching schedule when available:
 
 ```text
-./generator bcch ./examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/bcch
-./generator bcch ./examples/r19/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/mib-bcch
+./generator bcch ./examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/bcch
+./generator bcch ./examples/r19/umts/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1 --schedule ./reference/r19/bcch/schedules/fdd/schedule.json --out-dir ./output/mib-bcch
 ```
 
 The normal FDD SIB5 has 398 meaningful bits and becomes two BCCH messages. Every BCH message has **246 meaningful bits in 31 storage bytes**, with two final storage-padding bits. Each segment has its own binary, hex, C/Python, metadata and ASN.1 files. `messages.*` contains combined buffers; `messages.json` records segment order and SFNs. `source.uper` preserves the original block bytes.
@@ -164,12 +164,12 @@ Inspect a message and reassemble the original block:
 ./generator bcch-reassemble ./output/bcch/messages.json -o ./output/recovered-sib5.uper
 ```
 
-For TDD, use the matching `examples/r19/bcch/tdd` and `reference/r19/bcch/schedules/tdd` inputs and pass `--duplex tdd`. BCH2 uses the type `BCCH-BCH2-Message` when decoding. The wrapper selects BCH2 for SB3 or from the supplied schedule.
+For TDD, use the matching `examples/r19/umts/bcch/tdd` and `reference/r19/bcch/schedules/tdd` inputs and pass `--duplex tdd`. BCH2 uses the type `BCCH-BCH2-Message` when decoding. The wrapper selects BCH2 for SB3 or from the supplied schedule.
 
 Raw UPER or hex can also be wrapped. Supply a type if no sibling generator metadata file supplies it:
 
 ```text
-./generator encode examples/r19/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format raw -o SysInfoType5.bin
+./generator encode examples/r19/umts/bcch/fdd/SysInfoType5/normal/SysInfoType5.asn1 --format raw -o SysInfoType5.bin
 ./generator bcch SysInfoType5.bin --type SysInfoType5 --start-sfn 100 --out-dir ./output/bcch-raw
 ```
 
@@ -182,8 +182,8 @@ Find the MIB and scheduling block values under `reference/r19/bcch/schedules` an
 Wrap the **inner** message. The program selects the correct ASN.1 message CHOICE and removes the inner encoding's final padding before inserting it.
 
 ```text
-./generator ccch ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir ./output/ccch
-./generator dcch ./examples/r19/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir ./output/dcch
+./generator ccch ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --out-dir ./output/ccch
+./generator dcch ./examples/r19/umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1 --out-dir ./output/dcch
 ```
 
 Outputs are named `DL-CCCH-Message.*` and `DL-DCCH-Message.*`. They include every buffer representation and the wrapped `.asn1` value. The wrappers support five active CCCH choices and 31 active DCCH choices. Wrong-channel inputs, reserved choices and already wrapped inputs are rejected.
@@ -204,9 +204,9 @@ These are variable-length RRC logical-channel PDUs. RLC segmentation, MAC header
 Pass `--imsi` to personalize the initial UE identity without editing a template:
 
 ```text
-./generator ccch ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/ccch-imsi
-./generator encode ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/setup-imsi
-./generator encode ./examples/r3/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/existing-ccch-imsi
+./generator ccch ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/ccch-imsi
+./generator encode ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/setup-imsi
+./generator encode ./examples/r3/umts/dl-ccch/fdd/DL-CCCH-Message/normal/RRCConnectionSetup--r3-authored.asn1 --imsi 001010123456789 --out-dir ./output/existing-ccch-imsi
 ```
 
 The first command produces the complete CCCH PDU; the second produces a raw RRCConnectionSetup payload. The third edits the identity inside an existing ASN.1 CCCH container. Use your subscriber's digits in place of the example value. Leading zeros are preserved; pass plain decimal digits, without a `0x` prefix, spaces or separators.
@@ -218,7 +218,7 @@ The argument accepts **6..15 ASCII decimal digits**: six is the supplied R19 ASN
 The CCCH wrapper accepts the override with ASN.1, binary or hex payload input:
 
 ```text
-./generator encode examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --format raw -o RRCConnectionSetup.bin
+./generator encode examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --format raw -o RRCConnectionSetup.bin
 ./generator ccch RRCConnectionSetup.bin --type RRCConnectionSetup --imsi 001010123456789 --out-dir ./output/ccch-raw-imsi
 ```
 
@@ -231,8 +231,8 @@ Use the same initial identity that the UE used in RRCConnectionRequest. If that 
 For SRNC `1`, S-RNTI `1`, transaction ID `0` and an allocated C-RNTI of `1`:
 
 ```text
-./generator ccch ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir ./output/ccch-ids
-./generator encode ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir ./output/setup-ids
+./generator ccch ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir ./output/ccch-ids
+./generator encode ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir ./output/setup-ids
 ```
 
 Combine these with `--imsi` when personalizing the initial identity too. The same flags work with `add-srb` and, where the fields exist, the DCCH wrapper. They accept decimal or `0x` hexadecimal values and reject values outside their bit widths.
@@ -261,7 +261,7 @@ For Release 14, pass `--rrc-release r14` to `encode`, `validate`, `decode`, or a
 The default setup profile validates the original R3 structure against TS 25.331 V3.21.0. Its `rrc_release_audit` records the historical wire match. Select `--rrc-release r19` when encoding or wrapping the [FDD HSPA configuration](reference/r19/README.md). That profile carries the authored critical extension in the V19.0.1 schema.
 
 ```text
-./generator ccch ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir ./output/r3
+./generator ccch ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir ./output/r3
 ```
 
 Use your actual IMSI and allocated identities. All authored setups now default to SRNC/S-RNTI/C-RNTI `1` and transaction `0`. FDD timing is explicit. The extreme setup adds four SRBs/DCHs but omits later extensions and feature groups requiring an unprovided capability or procedure context. Its old DL rate-matching restriction was ASN.1-encodable but prohibited by the R99 UE action; it is now removed and rejected.
@@ -275,7 +275,7 @@ Read [R3-SETUP.txt](docs/R3-SETUP.txt), `build/generated/docs/R3-AUDIT.json`, an
 Add SRB4 to an existing r3 setup, then wrap it in CCCH:
 
 ```text
-./generator add-srb ./examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --id 4 --transport 1 --mode am -o ./setup-four-srbs.asn1
+./generator add-srb ./examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --id 4 --transport 1 --mode am -o ./setup-four-srbs.asn1
 ./generator ccch ./setup-four-srbs.asn1 --out-dir ./output/setup-four-srbs
 ```
 

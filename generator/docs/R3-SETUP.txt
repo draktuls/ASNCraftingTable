@@ -114,7 +114,7 @@ Usage
 
 From the generator directory (use your actual IMSI and allocated identities):
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
 
 For the raw inner message, use generator encode with the same arguments.
 Use the tdd source for TDD; --dpch-offset-chips is FDD-only and must be omitted

@@ -176,7 +176,7 @@ class TransportTests(unittest.TestCase):
             self.assertEqual(output.read_text(), 'keep original output')
 
     def test_changed_fdd_broadcast_payload_has_new_value_tags(self):
-        _, obj = parse_value((ROOT / 'generator/examples/r19/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1').read_text())
+        _, obj = parse_value((ROOT / 'generator/examples/r19/umts/bcch/fdd/MasterInformationBlock/normal/MasterInformationBlock.asn1').read_text())
         mib = obj.get_val()
         self.assertEqual(mib['mib-ValueTag'], 2)
         reference = next(r for r in mib['sibSb-ReferenceList'] if r['sibSb-Type'][0] == 'sysInfoType5')

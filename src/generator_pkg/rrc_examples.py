@@ -35,10 +35,10 @@ def release_messages(release):
 def example_release(path, product):
     """Infer the release of an input under the public examples tree."""
     try:
-        release, channel, duplex, _, profile, _ = path.resolve().relative_to(product / RRC_ROOT).parts
+        release, standard, channel, duplex, _, profile, _ = path.resolve().relative_to(product / RRC_ROOT).parts
     except ValueError:
         return None
-    if release in SCHEMAS and duplex in CATEGORIES and profile in PROFILES:
+    if standard == 'umts' and release in SCHEMAS and duplex in CATEGORIES and profile in PROFILES:
         if channel in ('transparent', 'bcch', 'codec') or channel in release_containers(release):
             return release
     return None
@@ -81,7 +81,10 @@ def verify_container_example(text, row):
 
 def rrc_example_encoding(product, relative, *, include_wire=False):
     relative = Path(relative)
-    release, channel, duplex, type_name, profile, filename = relative.relative_to(RRC_ROOT).parts
+    parts = relative.relative_to(RRC_ROOT).parts
+    if len(parts) != 7 or parts[1] != 'umts':
+        raise ValueError(f'Invalid UMTS RRC example path: {relative.as_posix()}')
+    release, _, channel, duplex, type_name, profile, filename = parts
     if release not in SCHEMAS or duplex not in CATEGORIES or profile not in PROFILES or relative.suffix != '.asn1':
         raise ValueError(f'Invalid RRC example path: {relative.as_posix()}')
     if type_name not in release_messages(release).get(channel, ()):

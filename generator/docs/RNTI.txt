@@ -4,7 +4,7 @@ Quick start for SRNC=1, S-RNTI=1 and transaction ID=0
 
 From the generator directory, if the allocated C-RNTI is also 1:
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Append --imsi with the actual initial identity from the UE's connection request
 if the template's IMSI differs. All overrides can be combined. FDD, TDD and
@@ -12,7 +12,7 @@ mixed R3 setup examples accept the same options. Use --rrc-release r19 with the 
 
 For raw RRCConnectionSetup output instead of a complete CCCH container:
 
-    ./generator encode examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-setup-ids
+    ./generator encode examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-setup-ids
 
 The resulting setup contains:
 
@@ -58,7 +58,7 @@ U-RNTI = (SRNC identity << 20) | S-RNTI
 For SRNC=1 and S-RNTI=1, U-RNTI is 0x00100001 (decimal 1048577), not integer 1.
 The equivalent command is:
 
-    ./generator ccch examples/r3/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --u-rnti 0x00100001 --c-rnti 1 --transaction-id 0 --out-dir output-combined-id
+    ./generator ccch examples/r3/umts/dl-ccch/fdd/RRCConnectionSetup/normal/r3-authored.asn1 --u-rnti 0x00100001 --c-rnti 1 --transaction-id 0 --out-dir output-combined-id
 
 Do not supply --u-rnti together with --srnc-identity/--s-rnti. This combination
 is rejected rather than resolving conflicting values implicitly.

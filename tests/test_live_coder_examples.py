@@ -36,7 +36,7 @@ class ExampleIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             for profile, value in (("normal", "1"), ("extreme", "7")):
-                path = root / "r19" / "dl-dcch" / "fdd" / "RadioBearerSetup" / profile / "sample.asn1"
+                path = root / "r19" / "umts" / "dl-dcch" / "fdd" / "RadioBearerSetup" / profile / "sample.asn1"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(f"message PDU-definitions.RadioBearerSetup ::= {value}\n", encoding="utf-8")
             with mock.patch.object(examples, "_roots", return_value=[("dir", root)]):
@@ -55,9 +55,9 @@ class ExampleIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             archive_path = Path(temp) / "rrc-examples.zip"
             with ZipFile(archive_path, "w", ZIP_DEFLATED) as archive:
-                archive.writestr("r11/ul-dcch/normal/sample.asn1", "message InformationElements.UplinkDirectTransfer ::= NULL\n")
+                archive.writestr("r11/umts/ul-dcch/fdd/UplinkDirectTransfer/normal/sample.asn1", "message InformationElements.UplinkDirectTransfer ::= NULL\n")
                 archive.writestr("network/rua/RUA-PDU.asn1", "message RUA-PDU ::= NULL\n")
-                archive.writestr("r19/../../outside.asn1", "not allowed\n")
+                archive.writestr("r19/umts/../../outside.asn1", "not allowed\n")
             with mock.patch.object(examples, "_roots", return_value=[("zip", archive_path)]):
                 result = examples.search_examples(query="UplinkDirectTransfer", limit=10)
                 self.assertEqual(result["total"], 1)

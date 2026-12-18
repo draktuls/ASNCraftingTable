@@ -27,16 +27,25 @@ class BuildTests(unittest.TestCase):
             ])
             with tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
-                for folder in ("lte/r11", "nb-iot/r13", "nr/r15", "r18/lte", "r18/nb-iot", "r18/nr"):
+                for folder in ("r11/umts", "r11/lte", "r3/umts", "r14/umts", "r19/umts",
+                               "r13/nb-iot", "r15/nr", "r18/lte", "r18/nb-iot", "r18/nr"):
                     path = root / folder / "sample.asn1"
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text("x")
+                for folder in ("lte/r11", "nb-iot/r13", "nr/r15"):
+                    path = root / folder / "legacy.asn1"
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("legacy")
                 paths = build.live_example_paths(root)
                 self.assertEqual({path.relative_to(root).as_posix() for path in paths}, {
-                    "lte/r11/sample.asn1",
-                    "nb-iot/r13/sample.asn1", "nr/r15/sample.asn1",
+                    "r11/umts/sample.asn1", "r11/lte/sample.asn1", "r3/umts/sample.asn1",
+                    "r14/umts/sample.asn1", "r19/umts/sample.asn1",
+                    "r13/nb-iot/sample.asn1", "r15/nr/sample.asn1",
                     "r18/lte/sample.asn1", "r18/nb-iot/sample.asn1", "r18/nr/sample.asn1",
                 })
+                actual = {p.relative_to(root).as_posix() for p in paths}
+                self.assertFalse(any(path.startswith(("lte/r11/", "nb-iot/r13/", "nr/r15/"))
+                                     for path in actual))
                 self.assertNotIn("rrc_lte-r18_ref", " ".join(imports))
                 self.assertNotIn("rrc_nr-r18_ref", " ".join(imports))
         finally:

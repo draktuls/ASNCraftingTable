@@ -23,7 +23,7 @@ class UperEditTests(unittest.TestCase):
         self.assertNotIn("text", result)
 
     def test_raw_assignment_edit_preserves_comment_format_and_other_fields(self):
-        path = (ROOT / "generator" / "examples" / "r19" / "dl-dcch" / "fdd" /
+        path = (ROOT / "generator" / "examples" / "r19" / "umts" / "dl-dcch" / "fdd" /
                 "RadioBearerSetup" / "normal" / "tutorial-rb5.asn1")
         text = path.read_text(encoding="utf-8")
         new_text = text.replace("rrc-TransactionIdentifier 0,",
@@ -38,7 +38,7 @@ class UperEditTests(unittest.TestCase):
                               )["edit"]["current"], "3")
 
     def test_edit_parses_updated_source_once_and_reuses_it_for_encoding(self):
-        path = (ROOT / "generator" / "examples" / "r19" / "dl-dcch" / "fdd" /
+        path = (ROOT / "generator" / "examples" / "r19" / "umts" / "dl-dcch" / "fdd" /
                 "RadioBearerSetup" / "normal" / "tutorial-rb5.asn1")
         text = path.read_text(encoding="utf-8")
         with mock.patch.object(uper_edit, "parse_value", wraps=parse_value) as parsed:
@@ -59,7 +59,7 @@ class UperEditTests(unittest.TestCase):
         self.assertEqual(result["hex"], "c000")
 
     def test_nested_repeated_list_item_edits_only_requested_path(self):
-        path = (ROOT / "generator" / "examples" / "r14" / "dl-dcch" / "fdd" /
+        path = (ROOT / "generator" / "examples" / "r14" / "umts" / "dl-dcch" / "fdd" /
                 "RadioBearerSetup" / "normal" / "hspa-ps.asn1")
         text = path.read_text(encoding="utf-8")
         field_path = next(field["path"] for field in encode(text, schema_release="r14")["fields"]
@@ -86,7 +86,7 @@ class UperEditTests(unittest.TestCase):
                               if field["path"].endswith(".small")), "12")
 
     def test_optional_presence_can_add_and_remove_schema_default(self):
-        path = (ROOT / "generator" / "examples" / "r19" / "dl-dcch" / "fdd" /
+        path = (ROOT / "generator" / "examples" / "r19" / "umts" / "dl-dcch" / "fdd" /
                 "RadioBearerSetup" / "normal" / "tutorial-rb5.asn1")
         text = path.read_text(encoding="utf-8")
         source = encode(text)
@@ -126,10 +126,10 @@ class UperEditTests(unittest.TestCase):
 
     def test_edit_by_enumeration_works_for_every_schema_release(self):
         examples = {
-            "r3": ("ul-dcch/common/UplinkDirectTransfer/normal/procedure.asn1", "UplinkDirectTransfer"),
-            "r11": ("ul-dcch/common/UplinkDirectTransfer/normal/authentication.asn1", "UplinkDirectTransfer"),
-            "r14": ("dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1", "RadioBearerSetup"),
-            "r19": ("dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1", "RadioBearerSetup"),
+            "r3": ("umts/ul-dcch/common/UplinkDirectTransfer/normal/procedure.asn1", "UplinkDirectTransfer"),
+            "r11": ("umts/ul-dcch/common/UplinkDirectTransfer/normal/authentication.asn1", "UplinkDirectTransfer"),
+            "r14": ("umts/dl-dcch/fdd/RadioBearerSetup/normal/hspa-ps.asn1", "RadioBearerSetup"),
+            "r19": ("umts/dl-dcch/fdd/RadioBearerSetup/normal/tutorial-rb5.asn1", "RadioBearerSetup"),
         }
         for release, (relative, type_name) in examples.items():
             with self.subTest(release=release):
@@ -148,7 +148,7 @@ class UperEditTests(unittest.TestCase):
                                       if field["path"] == target["path"]), new_value)
 
     def test_octet_edit_metadata_matches_accepted_literal(self):
-        path = (ROOT / "generator" / "examples" / "r11" / "ul-dcch" / "common" /
+        path = (ROOT / "generator" / "examples" / "r11" / "umts" / "ul-dcch" / "common" /
                 "UplinkDirectTransfer" / "normal" / "authentication.asn1")
         result = encode(path.read_text(encoding="utf-8"), schema_release="r11")
         field = next(field for field in result["fields"] if field["name"] == "nas-Message")
@@ -157,7 +157,7 @@ class UperEditTests(unittest.TestCase):
         self.assertIn("0x", field["edit"]["input_hint"])
 
     def test_bit_string_edit_and_invalid_fixed_length(self):
-        path = (ROOT / "generator" / "examples" / "r19" / "ul-dcch" / "fdd" /
+        path = (ROOT / "generator" / "examples" / "r19" / "umts" / "ul-dcch" / "fdd" /
                 "RRCConnectionSetupComplete" / "extreme" / "main.asn1")
         text = path.read_text(encoding="utf-8")
         result = encode(text, schema_release="r19")
@@ -172,7 +172,7 @@ class UperEditTests(unittest.TestCase):
             edit(text=text, schema_release="r19", path=field_path, value="'1'B")
 
     def test_octet_string_edit_and_invalid_minimum_length(self):
-        path = (ROOT / "generator" / "examples" / "r11" / "ul-dcch" / "common" /
+        path = (ROOT / "generator" / "examples" / "r11" / "umts" / "ul-dcch" / "common" /
                 "UplinkDirectTransfer" / "normal" / "authentication.asn1")
         text = path.read_text(encoding="utf-8")
         field = next(field for field in encode(text, schema_release="r11")["fields"]

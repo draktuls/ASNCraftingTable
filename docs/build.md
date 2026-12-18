@@ -66,7 +66,7 @@ Native output is under `build/native-win32/` or `build/native-linux/`. For a sep
 
 ## Launch the workbench
 
-The live workbench uses PyCrate schemas for UMTS R3/R11/R14/R19, LTE R11/R18, NB-IoT R13/R18 and 5G NR R15/R18. Its two sessions select Standard and Release independently. Release 19 is the UMTS default and R18 is the default for LTE, NB-IoT and NR. The portable workbench includes earlier schema examples under `examples/{lte/r11,nb-iot/r13,nr/r15}` and Release 18 examples under `examples/r18/{lte,nb-iot,nr}`. The `generator` CLI and native `asn1c` bridge remain UMTS-specific.
+The live workbench uses PyCrate schemas for UMTS R3/R11/R14/R19, LTE R11/R18, NB-IoT R13/R18 and 5G NR R15/R18. Its two sessions select Standard and Release independently. Release 19 is the UMTS default and R18 is the default for LTE, NB-IoT and NR. The portable workbench includes earlier schema examples under `examples/{r11/lte,r13/nb-iot,r15/nr}` and Release 18 examples under `examples/r18/{lte,nb-iot,nr}`. The `generator` CLI and native `asn1c` bridge remain UMTS-specific.
 
 From the repository root after building, launch the packaged workbench.
 
@@ -95,7 +95,7 @@ Replace the example address with one assigned to your computer. Non-loopback bin
 The adjacent `generator` executable provides the CLI. Append `.exe` on Windows. Run commands from the portable folder to use its bundled examples.
 
 ```text
-./generator encode examples/r19/codec/common/NumberOfTransportBlocks/normal/large.asn1 --format hex
+./generator encode examples/r19/umts/codec/common/NumberOfTransportBlocks/normal/large.asn1 --format hex
 ./generator validate --all
 ```
 
